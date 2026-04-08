@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戏·源 - 黄梅戏历史沿革 | 黄梅戏数字艺术馆</title>
+	
+	<!-- 外部样式 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- 历史页面特有样式 -->
+	<style>
+		/* ======================
+           页面布局与容器
+        ====================== */
+        .timeline-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .timeline-main {
+            position: relative;
+            padding-left: 150px;
+        }
+        
+        .timeline-main::before {
+            content: '';
+            position: absolute;
+            left: 140px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+/* ======================
+   调整面包屑与内容间距 - 仅本页面有效
+====================== */
+
+/* 方法1：减小面包屑的下边距 */
+.breadcrumb {
+    margin-bottom: 0rem !important; /* 原来是2-3rem */
+}
+       /* ======================
+           时间线项目
+        ====================== */
+        .timeline-item-full {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 40px;
+        }
+        
+        .timeline-year-full {
+            position: absolute;
+            left: -150px;
+            top: 0;
+            width: 130px;
+            text-align: right;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            padding-right: 20px;
+        }
+        
+        .timeline-content-full {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-color);
+            position: relative;
+        }
+        
+        .timeline-content-full::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px white;
+        }
+        
+        .timeline-content-full h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .timeline-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+         /* ======================
+           人物卡片
+        ====================== */
+        .figures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .figure-card-full {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .figure-card-full:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .figure-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .figure-info {
+            padding: 1.5rem;
+        }
+        
+        .figure-info h3 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .figure-period {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .figure-contribution {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        /* ======================
+           响应式设计
+        ====================== */
+        @media (max-width: 1024px) {
+            .origin-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .origin-text {
+                padding-right: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-main {
+                padding-left: 0;
+            }
+            
+            .timeline-main::before {
+                left: 20px;
+            }
+            
+            .timeline-year-full {
+                position: relative;
+                left: 0;
+                top: 0;
+                width: auto;
+                text-align: left;
+                margin-bottom: 1rem;
+                padding-right: 0;
+                padding-left: 40px;
+            }
+            
+            .timeline-item-full {
+                padding-left: 50px;
+            }
+            
+            .timeline-content-full::before {
+                left: 5px;
+            }
+            
+            .origin-map {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .timeline-container {
+                padding: 1rem;
+            }
+            
+            .origin-section {
+                padding: 1.5rem;
+            }
+            
+            .figures-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .heritage-list {
+                grid-template-columns: 1fr;
+            }
+        }
+/* 横版页脚样式 */
+.footer-horizontal {
+    background: var(--dark-color);
+    color: white;
+    padding: 2rem 0 1rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 品牌区域 */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 200px;
+}
+
+.footer-brand i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.brand-text h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 0 0.3rem 0;
+    color: white;
+}
+
+.brand-text p {
+    font-size: 0.85rem;
+    color: #ccc;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* 导航区域 */
+.footer-nav {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+    max-width: 600px;
+}
+
+.footer-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #ccc;
+    transition: all 0.3s ease;
+    min-width: 50px;
+}
+
+.footer-nav a:hover {
+    color: white;
+    transform: translateY(-3px);
+}
+
+.footer-nav i {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.footer-nav span {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* 项目信息区域 */
+.footer-project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 150px;
+}
+
+.project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212, 165, 116, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+.project-badge i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.project-badge span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.project-info p {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0;
+    text-align: right;
+}
+
+/* 版权信息区域 */
+.footer-copyright {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.copyright-text p {
+    font-size: 0.85rem;
+    color: #999;
+    margin: 0;
+}
+
+.copyright-sub {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.copyright-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.copyright-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.copyright-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.separator {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .footer-nav {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .footer-nav {
+        order: 3;
+        width: 100%;
+        gap: 1rem;
+    }
+    
+    .footer-project {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .footer-copyright {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .copyright-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-nav {
+        gap: 0.8rem;
+    }
+    
+    .footer-nav a {
+        min-width: 45px;
+    }
+    
+    .footer-nav i {
+        font-size: 1.1rem;
+    }
+    
+    .footer-nav span {
+        font-size: 0.8rem;
+    }
+    
+    .copyright-text p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+}
+
+/* 动画效果 */
+.footer-nav a {
+    position: relative;
+}
+
+.footer-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.footer-nav a:hover::after {
+    width: 70%;
+}
+
+/* 打印样式 */
+@media print {
+    .footer-horizontal {
+        display: none;
+    }
+}
+/* ======================
+   页面头部背景图片
+====================== */
+.page-header {
+    position: relative;
+    background: url('images/女驸马.jpg') center/cover no-repeat;
+    color: white;
+    padding: 4rem 0;
+    overflow: hidden;
+}
+
+/* 深色遮罩层，让文字更清晰 */
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.2); /* 半透明黑色遮罩 */
+    z-index: 1;
+}
+
+/* 确保内容在遮罩层上方 */
+.page-header .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* 文字阴影增强可读性 */
+.page-title {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.page-subtitle {
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+/* ======================
+   时间轮盘样式 - 修复版
+====================== */
+
+.section-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    margin-top: -0.5rem;
+    margin-bottom: 3rem;
+    font-style: italic;
+}
+
+.ripple-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 600px;
+    margin: 3rem auto;
+}
+
+/* 中心圆 */
+.ripple-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 0 30px rgba(42, 110, 63, 0.5);
+    animation: centerFloat 3s ease-in-out infinite;
+}
+
+@keyframes centerFloat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.center-content {
+    text-align: center;
+}
+
+.center-content i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.center-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.center-content p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* 涟漪环 */
+.ripple-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px dashed rgba(42, 110, 63, 0.3);
+    border-radius: 50%;
+}
+
+.ring-1 { width: 300px; height: 300px; }
+.ring-2 { width: 500px; height: 500px; }
+.ring-3 { width: 700px; height: 700px; }
+
+/* 环标题 */
+.ring-title {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 0.3rem 1rem;
+    border-radius: 15px;
+    font-weight: bold;
+    color: var(--primary-color);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* 环项目容器 */
+.ring-items {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* 关键修复：使用具体的类名而不是:nth-child */
+.ring-item {
+    position: absolute;
+    width: 80px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    pointer-events: auto !important; /* 确保可以点击 */
+}
+
+.ring-item:hover {
+    transform: scale(1.2);
+    z-index: 20;
+}
+
+.ring-item i {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.3rem;
+}
+
+.ring-item span {
+    display: block;
+    font-weight: bold;
+    color: var(--dark-color);
+    margin-bottom: 0.2rem;
+}
+
+.ring-item .item-detail {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.2;
+}
+
+/* 修复：使用具体的类名进行定位 */
+.ring-item-1 { top: 0; left: 50%; transform: translateX(-50%); }
+.ring-item-2 { top: 50%; right: 0; transform: translateY(-50%); }
+.ring-item-3 { bottom: 0; left: 50%; transform: translateX(-50%); }
+.ring-item-4 { top: 50%; left: 0; transform: translateY(-50%); }
+
+.ring-item-5 { top: 10%; left: 80%; transform: translate(-50%, 0); }
+.ring-item-6 { top: 80%; left: 80%; transform: translate(-50%, -50%); }
+.ring-item-7 { top: 80%; left: 20%; transform: translate(-50%, -50%); }
+.ring-item-8 { top: 10%; left: 20%; transform: translate(-50%, 0); }
+
+.ring-item-9 { top: 0; left: 50%; transform: translateX(-50%); }
+.ring-item-10 { top: 50%; right: 0; transform: translateY(-50%); }
+.ring-item-11 { bottom: 0; left: 50%; transform: translateX(-50%); }
+.ring-item-12 { top: 50%; left: 0; transform: translateY(-50%); }
+
+/* 涟漪环悬停效果 */
+.ripple-ring:hover {
+    border-color: rgba(42, 110, 63, 0.5);
+    transition: border-color 0.3s ease;
+}
+
+/* 确保所有环项目都可以点击 */
+.ring-item * {
+    pointer-events: none; /* 子元素不捕获点击 */
+}
+
+.ring-item {
+    pointer-events: auto; /* 父元素捕获点击 */
+}
+/* 弹窗遮罩层 */
+.detail-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    padding: 1rem;
+}
+
+.detail-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 弹窗主体 */
+.detail-modal {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 85vh;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.5s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-modal-overlay.active .detail-modal {
+    transform: translateY(0) scale(1);
+}
+
+/* 弹窗头部 */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, var(--primary-color), #1f5a32);
+    color: white;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.modal-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+/* 弹窗内容 */
+.modal-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* 图片区域 */
+.modal-image-container {
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+    background: var(--light-color);
+}
+
+#modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.modal-image-container:hover #modal-image {
+    transform: scale(1.05);
+}
+
+.image-badge {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background: var(--secondary-color);
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 文字区域 */
+.modal-text {
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.location-info {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--light-color);
+}
+
+#modal-name {
+    font-size: 2.2rem;
+    color: var(--dark-color);
+    margin: 0 0 0.5rem 0;
+    font-family: 'Ma Shan Zheng', cursive;
+}
+
+.location-type {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.detail-content,
+.related-facts {
+    margin-bottom: 2rem;
+}
+
+.detail-content h5,
+.related-facts h5 {
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.detail-content h5 i,
+.related-facts h5 i {
+    color: var(--secondary-color);
+}
+
+#modal-detail {
+    color: #555;
+    line-height: 1.8;
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.related-facts ul {
+    padding-left: 1.5rem;
+    margin: 0;
+}
+
+.related-facts li {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+    position: relative;
+}
+
+.related-facts li::before {
+    content: "🎭";
+    position: absolute;
+    left: -1.5rem;
+}
+
+/* 标签区域 */
+.modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--light-color);
+}
+
+.modal-tag {
+    background: rgba(42, 110, 63, 0.1);
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(42, 110, 63, 0.2);
+}
+
+.modal-tag:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* 弹窗底部 */
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    background: var(--light-color);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-footer .btn {
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .modal-content {
+        grid-template-columns: 1fr;
+        max-height: none;
+    }
+    
+    .modal-image-container {
+        min-height: 300px;
+    }
+    
+    .modal-text {
+        padding: 1.5rem;
+    }
+    
+    #modal-name {
+        font-size: 1.8rem;
+    }
+    
+    .detail-modal {
+        width: 95%;
+        max-height: 90vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-header {
+        padding: 1rem 1.5rem;
+    }
+    
+    .modal-footer {
+        padding: 1rem 1.5rem;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* 环项目点击效果 */
+.ring-item.clicked {
+    animation: clickPulse 0.6s ease;
+}
+
+@keyframes clickPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+/* 环项目悬停增强效果 */
+.ring-item:hover {
+    z-index: 30;
+    transform: scale(1.25);
+}
+
+.ring-item:hover .ring-item-content {
+    box-shadow: 0 15px 35px rgba(42, 110, 63, 0.3);
+    border-color: var(--primary-color);
+}
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .ripple-container {
+        height: 500px;
+    }
+    
+    .ring-1 { width: 200px; height: 200px; }
+    .ring-2 { width: 350px; height: 350px; }
+    .ring-3 { width: 500px; height: 500px; }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .ripple-container {
+        height: 400px;
+    }
+    
+    .ripple-center {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .center-content i {
+        font-size: 1.5rem;
+    }
+    
+    .center-content h3 {
+        font-size: 1rem;
+    }
+    
+    .ring-1 { width: 150px; height: 150px; }
+    .ring-2 { width: 250px; height: 250px; }
+    .ring-3 { width: 350px; height: 350px; }
+    
+    .ring-item {
+        width: 60px;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feature-item {
+    animation: fadeIn 0.6s ease forwards;
+    animation-delay: calc(var(--item-index, 0) * 0.1s);
+}
+
+/* 如果还想要一些动感，可以添加这个呼吸动画 */
+@keyframes breathe {
+    0%, 100% { 
+        border-color: rgba(42, 110, 63, 0.3);
+        box-shadow: 0 0 0 rgba(42, 110, 63, 0.1);
+    }
+    50% { 
+        border-color: rgba(42, 110, 63, 0.5);
+        box-shadow: 0 0 20px rgba(42, 110, 63, 0.1);
+    }
+}
+
+.ripple-ring {
+    animation: breathe 4s ease-in-out infinite;
+}
+/* ======================
+   图像画廊样式
+====================== */
+
+.gallery-section {
+    margin-top: 3rem;
+}
+
+.gallery-section h2 {
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 主图展示区 */
+.gallery-main {
+    position: relative;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    background: var(--dark-color);
+}
+
+.main-image-wrapper {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+}
+
+.main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+    opacity: 0.9;
+}
+
+.main-image:hover {
+    transform: scale(1.03);
+}
+
+.image-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, 
+        rgba(0, 0, 0, 0.9) 0%, 
+        rgba(0, 0, 0, 0.7) 50%, 
+        transparent 100%);
+    color: white;
+    padding: 2rem;
+    transform: translateY(0);
+    transition: transform 0.5s ease;
+}
+
+.image-info h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.image-info p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.image-tags {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.image-tags .tag {
+    background: rgba(212, 165, 116, 0.2);
+    color: var(--secondary-color);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+/* 控制按钮 */
+.image-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    pointer-events: none;
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--dark-color);
+    transition: all 0.3s ease;
+    pointer-events: all;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:hover {
+    background: white;
+    transform: scale(1.1);
+    color: var(--primary-color);
+}
+
+/* 缩略图区域 */
+.gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.thumb-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    height: 120px;
+    transition: all 0.4s ease;
+    border: 3px solid transparent;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.thumb-item.active {
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(42, 110, 63, 0.3);
+}
+
+.thumb-item:hover:not(.active) {
+    transform: translateY(-3px);
+    border-color: var(--secondary-color);
+}
+
+.thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.thumb-item:hover img {
+    transform: scale(1.1);
+}
+
+.thumb-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, 
+        rgba(0, 0, 0, 0.9), 
+        transparent);
+    color: white;
+    padding: 0.8rem;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.thumb-item.active .thumb-overlay {
+    background: var(--primary-color);
+    font-weight: bold;
+}
+
+.thumb-item:hover .thumb-overlay {
+    padding-bottom: 1.2rem;
+}
+
+/* 画廊说明 */
+.gallery-description {
+    background: var(--light-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.gallery-description h4 {
+    color: var(--dark-color);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.gallery-description h4 i {
+    color: var(--secondary-color);
+}
+
+.gallery-description p {
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .main-image-wrapper {
+        height: 400px;
+    }
+    
+    .gallery-thumbs {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-image-wrapper {
+        height: 350px;
+    }
+    
+    .image-info {
+        padding: 1.5rem;
+    }
+    
+    .image-info h3 {
+        font-size: 1.5rem;
+    }
+    
+    .gallery-thumbs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .thumb-item {
+        height: 100px;
+    }
+    
+    .control-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-image-wrapper {
+        height: 250px;
+    }
+    
+    .image-info {
+        padding: 1rem;
+    }
+    
+    .image-info h3 {
+        font-size: 1.2rem;
+    }
+    
+    .image-info p {
+        font-size: 0.9rem;
+    }
+    
+    .gallery-thumbs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .thumb-item {
+        height: 80px;
+    }
+    
+    .thumb-overlay {
+        font-size: 0.8rem;
+        padding: 0.5rem;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gallery-section {
+    animation: fadeIn 0.8s ease;
+}
+
+.thumb-item {
+    animation: fadeIn 0.6s ease;
+    animation-fill-mode: both;
+}
+
+.thumb-item:nth-child(1) { animation-delay: 0.1s; }
+.thumb-item:nth-child(2) { animation-delay: 0.2s; }
+.thumb-item:nth-child(3) { animation-delay: 0.3s; }
+.thumb-item:nth-child(4) { animation-delay: 0.4s; }
+.thumb-item:nth-child(5) { animation-delay: 0.5s; }
+.thumb-item:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+   <nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <i class="fas fa-theater-masks"></i>
+            <span>黄梅戏数字艺术馆</span>
+        </a>
+        
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-home"></i> 首页
+            </a>
+            <a href="history.html" class="nav-link">
+                <i class="fas fa-history"></i> 戏源
+            </a>
+            <a href="art.html" class="nav-link">
+                <i class="fas fa-music"></i> 戏韵
+            </a>
+            <a href="shows.html" class="nav-link">
+                <i class="fas fa-play"></i> 戏目
+            </a>
+            <a href="costume.html" class="nav-link">
+                <i class="fas fa-tshirt"></i> 戏衣
+            </a>
+            <a href="interactive.html" class="nav-link">
+                <i class="fas fa-gamepad"></i> 戏趣
+            </a>
+        </div>
+        
+        <div class="nav-actions">
+            <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- 搜索框 -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="搜索剧目、唱段或艺术家...">
+        <button class="search-close" id="searchClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</div>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">戏·源</h1>
+            <p class="page-subtitle">黄梅戏历史沿革与文化渊源</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-nav">
+                <a href="index.html">首页</a>
+                <span>/</span>
+                <span>历史沿革</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="page-content">
+        <div class="container">
+            <!-- 发展历程时间线 -->
+            <div class="content-section">
+                <h2><i class="fas fa-road"></i> 发展历程</h2>
+                <div class="timeline-container">
+                    <div class="timeline-main">
+                        <!-- 18世纪 -->
+                        <div class="timeline-item-full">
+                            <div class="timeline-year-full">18世纪</div>
+                            <div class="timeline-content-full">
+                                <h3>起源：黄梅采茶调</h3>
+                                <img src="images/采茶.jpg" alt="采茶调" class="timeline-image" onerror="this.src='https://via.placeholder.com/800x200/2a6e3f/ffffff?text=黄梅采茶调起源'">
+                                <p>黄梅戏起源于湖北黄梅地区的采茶歌和民歌小调，与当地的民间歌舞相结合。农民在采茶、耕作时即兴演唱，形成最初的戏曲雏形。</p>
+                                <ul>
+                                    <li>以"一唱众和"的帮腔形式为主</li>
+                                    <li>内容多为反映劳动生活和爱情故事</li>
+                                    <li>表演形式简单，道具简陋</li>
+                                    <li>主要在乡村庙会、节日庆典中演出</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- 1920s -->
+                        <div class="timeline-item-full">
+                            <div class="timeline-year-full">1920年代</div>
+                            <div class="timeline-content-full">
+                                <h3>进城与职业化</h3>
+                                <img src="images/同乐堂.png" alt="进城演出" class="timeline-image" onerror="this.src='https://via.placeholder.com/800x200/8b1e3f/ffffff?text=进城演出职业化'">
+                                <p>开始进入安庆、上海等城市演出，出现第一批职业班社。黄梅戏从乡村走向城市，从业余走向专业。</p>
+                                <ul>
+                                    <li>出现第一个职业班社："同乐堂"</li>
+                                    <li>在上海演出获得成功，影响力扩大</li>
+                                    <li>开始吸收京剧、徽剧的表演元素</li>
+                                    <li>形成相对固定的剧目和表演程式</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- 1950s -->
+                        <div class="timeline-item-full">
+                            <div class="timeline-year-full">1950年代</div>
+                            <div class="timeline-content-full">
+                                <h3>黄金时期</h3>
+                                <img src="images/女驸马.jpg" alt="黄金时期" width="1179" class="timeline-image" onerror="this.src='https://via.placeholder.com/800x200/d4a574/333333?text=黄金时期严凤英时代'">
+                                <p>《天仙配》、《女驸马》等经典剧目被搬上银幕，严凤英、王少舫等艺术家享誉全国。黄梅戏进入鼎盛发展时期。</p>
+                                <ul>
+                                    <li>1955年电影《天仙配》上映，轰动全国</li>
+                                    <li>严凤英、王少舫等艺术家形成独特风格</li>
+                                    <li>剧目创作繁荣，表演艺术成熟</li>
+                                    <li>从地方剧种发展成为全国性大剧种</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- 2006 -->
+                        <div class="timeline-item-full">
+                            <div class="timeline-year-full">2006年</div>
+                            <div class="timeline-content-full">
+                                <h3>非遗保护</h3>
+                                <img src="images/非遗.png" alt="非遗保护" class="timeline-image" onerror="this.src='https://via.placeholder.com/800x200/1f5a32/ffffff?text=非物质文化遗产'">
+                                <p>黄梅戏被列入首批国家级非物质文化遗产名录，得到国家层面的保护和支持。</p>
+                                <ul>
+                                    <li>2006年列入国家级非物质文化遗产</li>
+                                    <li>建立专门的传承保护机制</li>
+                                    <li>推动黄梅戏进校园、进社区</li>
+                                    <li>数字化保护工程启动</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- 现代 -->
+                        <div class="timeline-item-full">
+                            <div class="timeline-year-full">21世纪</div>
+                            <div class="timeline-content-full">
+                                <h3>创新与传承</h3>
+                                <img src="images/创新.png" alt="现代发展" class="timeline-image" onerror="this.src='https://via.placeholder.com/800x200/2a6e3f/ffffff?text=现代创新与传承'">
+                                <p>在保持传统特色的基础上进行创新，探索黄梅戏的现代表达方式，吸引年轻观众。</p>
+                                <ul>
+                                    <li>新编现代戏不断涌现</li>
+                                    <li>与影视、网络等新媒体结合</li>
+                                    <li>国际化发展，走向世界舞台</li>
+                                    <li>培养新一代黄梅戏人才</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+<!-- 文化涟漪部分 -->
+<section class="content-section">
+    <h2><i class="fas fa-fan"></i> 黄梅戏的文化涟漪</h2>
+    
+    <div class="ripple-container">
+        <!-- 中心圆 - 黄梅戏起源 -->
+        <div class="ripple-center">
+            <div class="center-content">
+                <i class="fas fa-seedling"></i>
+                <h3>黄梅戏</h3>
+                <p>源起黄梅</p>
+            </div>
+        </div>
+        
+        <!-- 第一圈涟漪 - 省级传播 -->
+        <div class="ripple-ring ring-1">
+            <div class="ring-title">省级传播</div>
+            <div class="ring-items">
+                <div class="ring-item ring-item-1" data-index="0" 
+                     data-type="province" 
+                     data-name="安徽" 
+                     data-detail="黄梅戏在安徽安庆、合肥等地得到极大发展，成为安徽省代表性戏曲剧种。严凤英、王少舫等艺术家在这里将黄梅戏推向全国。"
+                     data-image="images/安徽黄梅戏.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h4>安徽</h4>
+                        <p>代表性剧种</p>
+                    </div>
+                </div>
+                
+                <div class="ring-item ring-item-2" data-index="1" 
+                     data-type="province" 
+                     data-name="湖北" 
+                     data-detail="黄梅戏的发源地，黄梅县至今仍保留着最原始的黄梅采茶调表演形式，是研究黄梅戏起源的重要地区。"
+                     data-image="images/湖北黄梅.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>湖北</h4>
+                        <p>发源地保护</p>
+                    </div>
+                </div>
+                
+                <div class="ring-item ring-item-3" data-index="2" 
+                     data-type="province" 
+                     data-name="江苏" 
+                     data-detail="黄梅戏沿长江传播到江苏南京、苏州等地，与当地戏曲艺术交流融合。南京作为文化中心，为黄梅戏提供了重要的展示平台。"
+                     data-image="images/江苏戏曲.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h4>江苏</h4>
+                        <p>长江流域传播</p>
+                    </div>
+                </div>
+                
+                <div class="ring-item ring-item-4" data-index="3" 
+                     data-type="province" 
+                     data-name="江西" 
+                     data-detail="作为湖北的邻省，江西九江、南昌等地早期就受到黄梅戏的影响。两地文化交流频繁，黄梅戏在江西有深厚的群众基础。"
+                     data-image="images/江西戏曲.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        <h4>江西</h4>
+                        <p>相邻省份影响</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二圈涟漪 - 全国传播 -->
+        <div class="ripple-ring ring-2">
+            <div class="ring-title">全国传播</div>
+            <div class="ring-items">
+                <div class="ring-item ring-item-5" data-index="4" 
+                     data-type="city" 
+                     data-name="北京" 
+                     data-detail="黄梅戏多次在国家大剧院、长安大戏院等国家级艺术殿堂演出，受到首都观众和文化界的高度评价，标志着黄梅戏从地方剧种跻身国家艺术行列。"
+                     data-image="images/北京演出.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h4>北京</h4>
+                        <p>国家大剧院演出</p>
+                    </div>
+                </div>
+                
+                <div class="ring-item ring-item-6" data-index="5" 
+                     data-type="city" 
+                     data-name="上海" 
+                     data-detail="20世纪20年代黄梅戏就进入上海演出，在上海这个国际大都市中吸收海派文化精华，艺术形式更加丰富多样。"
+                     data-image="images/上海演出.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <h4>上海</h4>
+                        <p>国际艺术节</p>
+                    </div>
+                </div>
+                
+                <div class="ring-item ring-item-7" data-index="6" 
+                     data-type="city" 
+                     data-name="广州" 
+                     data-detail="黄梅戏在广州及珠三角地区的传播，促进了南北戏曲文化的交流，让岭南观众领略到长江流域戏曲艺术的独特魅力。"
+                     data-image="images/广州演出.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h4>广州</h4>
+                        <p>岭南文化交流</p>
+                    </div>
+                </div>
+                
+                <div class="ring-item ring-item-8" data-index="7" 
+                     data-type="city" 
+                     data-name="西安" 
+                     data-detail="在古都西安的演出，让黄梅戏与秦腔等西北戏曲产生艺术碰撞，展现了中华戏曲多元一体的文化格局。"
+                     data-image="images/西安演出.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h4>西安</h4>
+                        <p>丝绸之路艺术节</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第三圈涟漪 - 国际传播 -->
+        <div class="ripple-ring ring-3">
+            <div class="ring-title">国际传播</div>
+            <div class="ring-items">
+                <div class="ring-item ring-item-9" data-index="8" 
+                     data-type="country" 
+                     data-name="美国" 
+                     data-detail="黄梅戏在纽约林肯中心、华盛顿肯尼迪艺术中心等世界级艺术殿堂演出，向美国观众展示了中国传统戏曲的独特魅力，被誉为'中国的乡村歌剧'。"
+                     data-image="images/美国演出.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-flag-usa"></i>
+                        </div>
+                        <h4>美国</h4>
+                        <p>纽约林肯</p>
+                    </div>
+                </div>
+                
+                <div class="ring-item ring-item-10" data-index="9" 
+                     data-type="country" 
+                     data-name="日本" 
+                     data-detail="黄梅戏在东京国立剧场、大阪国立文乐剧场等地演出，受到日本观众热烈欢迎。日本学者对黄梅戏的研究也促进了学术交流。"
+                     data-image="images/日本演出.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-torii-gate"></i>
+                        </div>
+                        <h4>日本</h4>
+                        <p>东京剧场</p>
+                    </div>
+                </div>
+                
+                <div class="ring-item ring-item-11" data-index="10" 
+                     data-type="country" 
+                     data-name="德国" 
+                     data-detail="在柏林戏剧节、慕尼黑艺术节等欧洲重要艺术活动中，黄梅戏以其独特的艺术形式征服了欧洲观众，成为中德文化交流的重要载体。"
+                     data-image="images/德国演出.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-church"></i>
+                        </div>
+                        <h4>德国</h4>
+                        <p>柏林戏剧节</p>
+                    </div>
+                </div>
+                
+                <div class="ring-item ring-item-12" data-index="11" 
+                     data-type="country" 
+                     data-name="新加坡" 
+                     data-detail="在新加坡华族文化节的演出，让海外华人重温乡音乡情，成为连接海外华人与中华传统文化的情感纽带。"
+                     data-image="images/新加坡演出.jpg">
+                    <div class="ring-item-content">
+                        <div class="ring-item-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h4>新加坡</h4>
+                        <p>华族文化节</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</section>
+<!-- 图像画廊 - 黄梅戏珍贵瞬间 -->
+<section class="content-section gallery-section">
+    <h2><i class="fas fa-images"></i> 黄梅戏珍贵瞬间</h2>
+    
+    <div class="gallery-container">
+        <!-- 主图展示区 -->
+        <div class="gallery-main">
+            <div class="main-image-wrapper">
+                <img src="images/gallery1.jpg" alt="黄梅戏演出" id="gallery-main-img" class="main-image">
+                <div class="image-info">
+                    <h3 id="image-title">《天仙配》经典演出</h3>
+                    <p id="image-desc">严凤英、王少舫主演，1955年拍摄</p>
+                    <div class="image-tags">
+                        <span class="tag">经典剧目</span>
+                        <span class="tag">严凤英</span>
+                        <span class="tag">1955年</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-controls">
+                <button class="control-btn prev-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="control-btn next-btn" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 缩略图导航 -->
+        <div class="gallery-thumbs">
+            <div class="thumb-item active" data-index="0" 
+                 data-image="images/gallery1.jpg" 
+                 data-title="《天仙配》经典演出" 
+                 data-desc="严凤英、王少舫主演，1955年拍摄"
+                 data-tags="经典剧目,严凤英,1955年">
+                <img src="images/gallery1.jpg" alt="天仙配">
+                <div class="thumb-overlay">《天仙配》</div>
+            </div>
+            
+            <div class="thumb-item" data-index="1" 
+                 data-image="images/gallery2.jpg" 
+                 data-title="国际文化交流演出" 
+                 data-desc="在美国纽约林肯中心演出，2008年"
+                 data-tags="国际交流,美国,2008年">
+                <img src="images/gallery2.jpg" alt="国际演出">
+                <div class="thumb-overlay">纽约林肯中心</div>
+            </div>
+            
+            <div class="thumb-item" data-index="2" 
+                 data-image="images/gallery3.jpg" 
+                 data-title="黄梅戏教学传承" 
+                 data-desc="戏曲学院教学场景，青年演员培训"
+                 data-tags="教学传承,青年演员,戏曲教育">
+                <img src="images/gallery3.jpg" alt="教学传承">
+                <div class="thumb-overlay">教学传承</div>
+            </div>
+            
+            <div class="thumb-item" data-index="3" 
+                 data-image="images/gallery4.jpg" 
+                 data-title="现代创新剧目《徽州女人》" 
+                 data-desc="韩再芬主演，现代黄梅戏代表作"
+                 data-tags="现代创新,韩再芬,徽州女人">
+                <img src="images/gallery4.jpg" alt="徽州女人">
+                <div class="thumb-overlay">《徽州女人》</div>
+            </div>
+            
+            <div class="thumb-item" data-index="4" 
+                 data-image="images/gallery5.jpg" 
+                 data-title="乡村戏台演出" 
+                 data-desc="传统乡村戏台，贴近群众的演出"
+                 data-tags="乡村演出,传统,群众文化">
+                <img src="images/gallery5.jpg" alt="乡村演出">
+                <div class="thumb-overlay">乡村戏台</div>
+            </div>
+           
+        </div>
+    </div>
+</section>
+			<!-- 重要人物 -->
+            <div class="content-section">
+                <h2><i class="fas fa-user-graduate"></i> 重要人物</h2>
+                <div class="figures-grid">
+                    <div class="figure-card-full" id="yanfengying">
+                        <img src="images/严凤英.png" alt="严凤英" class="figure-image" onerror="this.src='https://via.placeholder.com/400x250/2a6e3f/ffffff?text=严凤英'">
+                        <div class="figure-info">
+                          <h3>严凤英</h3>
+                            <div class="figure-period">
+                                <i class="fas fa-calendar-alt"></i>
+                                1930-1968
+                            </div>
+                            <p class="figure-contribution">
+                                黄梅戏一代宗师，创造独特的严派艺术风格。代表作品《天仙配》、《女驸马》、《牛郎织女》。她的唱腔甜美圆润，表演细腻传神，被誉为"黄梅戏皇后"。
+                            </p>
+                            <div class="figure-achievements">
+                                <span class="tag">代表作品：《天仙配》</span>
+                                <span class="tag">艺术特点：甜美圆润</span>
+                                <span class="tag">荣誉称号：一代宗师</span>
+                            </div>
+                            <a href="art.html#yanfengying" class="btn btn-small mt-1">
+                                <i class="fas fa-info-circle"></i> 了解艺术成就
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="figure-card-full" id="wangshaofang">
+                        <img src="images/王少舫.jpg" alt="王少舫" class="figure-image" onerror="this.src='https://via.placeholder.com/400x250/8b1e3f/ffffff?text=王少舫'">
+                        <div class="figure-info">
+                          <h3>王少舫</h3>
+                            <div class="figure-period">
+                                <i class="fas fa-calendar-alt"></i>
+                                1920-1986
+                            </div>
+                            <p class="figure-contribution">
+                                著名黄梅戏表演艺术家，与严凤英并称"黄梅戏双璧"。代表作品《天仙配》、《女驸马》、《梁山伯与祝英台》。他的唱腔醇厚深沉，表演朴实自然。
+                            </p>
+                            <div class="figure-achievements">
+                                <span class="tag">代表作品：《天仙配》</span>
+                                <span class="tag">艺术特点：醇厚深沉</span>
+                                <span class="tag">合作艺术家：严凤英</span>
+                            </div>
+                            <a href="art.html#wangshaofang" class="btn btn-small mt-1">
+                                <i class="fas fa-info-circle"></i> 了解艺术成就
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="figure-card-full" id="hansaiyu">
+                        <img src="images/韩再芬.jpg" alt="韩再芬" class="figure-image" onerror="this.src='https://via.placeholder.com/400x250/d4a574/333333?text=韩再芬'">
+                        <div class="figure-info">
+                          <h3>韩再芬</h3>
+                            <div class="figure-period">
+                                <i class="fas fa-calendar-alt"></i>
+                                1968-
+                            </div>
+                            <p class="figure-contribution">
+                                当代黄梅戏表演艺术家，国家级非物质文化遗产传承人。代表作品《徽州女人》、《公司》等。她在继承传统的基础上进行创新，推动黄梅戏的现代表达。
+                            </p>
+                            <div class="figure-achievements">
+                                <span class="tag">代表作品：《徽州女人》</span>
+                                <span class="tag">艺术特点：创新传承</span>
+                                <span class="tag">身份：非遗传承人</span>
+                            </div>
+                            <a href="javascript:void(0)" class="btn btn-small mt-1">
+                                <i class="fas fa-info-circle"></i> 了解艺术成就
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+	<!-- 详细信息弹窗 -->
+<div class="detail-modal-overlay" id="detailModal">
+    <div class="detail-modal">
+        <div class="modal-header">
+            <h3 id="modal-title">详细信息</h3>
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="modal-content">
+            <div class="modal-image-container">
+                <img id="modal-image" src="图片.jpg" alt="详情图片">
+                <div class="image-badge" id="modal-badge">省份</div>
+            </div>
+            
+            <div class="modal-text">
+                <div class="location-info">
+                    <h4 id="modal-name">安徽</h4>
+                    <p class="location-type" id="modal-type">省份 · 黄梅戏发展地</p>
+                </div>
+                
+                <div class="detail-content">
+                    <h5><i class="fas fa-info-circle"></i> 详细介绍</h5>
+                    <p id="modal-detail">这里显示详细内容...</p>
+                </div>
+                
+                <div class="related-facts">
+                    <h5><i class="fas fa-star"></i> 重要信息</h5>
+                    <ul id="modal-facts">
+                        <!-- 动态添加 -->
+                    </ul>
+                </div>
+                
+                <div class="modal-tags" id="modal-tags">
+                    <!-- 动态添加标签 -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="prevModal">
+                <i class="fas fa-chevron-left"></i> 上一个
+            </button>
+            <button class="btn btn-primary" id="nextModal">
+                下一个 <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+    <!-- ======================
+         FOOTER - 页脚
+    ====================== -->
+    <footer class="footer-horizontal">
+    <div class="container">
+        <!-- 第一行：主要信息 -->
+        <div class="footer-main">
+            <!-- 左侧：网站品牌 -->
+            <div class="footer-brand">
+                <i class="fas fa-theater-masks"></i>
+                <div class="brand-text">
+                    <h4>黄梅戏数字艺术馆</h4>
+                    <p>非物质文化遗产数字化展示</p>
+                </div>
+            </div>
+            
+            <!-- 中部：核心链接 -->
+            <div class="footer-nav">
+                <a href="index.html" title="首页">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="history.html" title="历史">
+                    <i class="fas fa-history"></i>
+                    <span>戏源</span>
+                </a>
+                <a href="art.html" title="艺术">
+                    <i class="fas fa-music"></i>
+                    <span>戏韵</span>
+                </a>
+                <a href="shows.html" title="剧目">
+                    <i class="fas fa-play"></i>
+                    <span>戏目</span>
+                </a>
+                <a href="costume.html" title="服饰">
+                    <i class="fas fa-tshirt"></i>
+                    <span>戏衣</span>
+                </a>
+                <a href="interactive.html" title="互动">
+                    <i class="fas fa-gamepad"></i>
+                    <span>戏趣</span>
+                </a>
+            </div>
+            
+            <!-- 右侧：毕业项目标识 -->
+            <div class="footer-project">
+                <div class="project-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>毕业设计</span>
+                </div>
+                <div class="project-info">
+                    <p>2026 · 数字媒体技术</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二行：版权信息 -->
+        <div class="footer-copyright">
+            <div class="copyright-text">
+                <p>
+                    &copy; 2026 黄梅戏数字艺术馆 版权所有 | 
+                    <span class="copyright-sub">本网站为毕业设计作品，部分内容来源于公开资料</span>
+                </p>
+            </div>
+            <div class="copyright-links">
+                <a href="javascript:void(0)" onclick="showDesigner()"></a>
+                <span class="separator"></span>
+                <a href="javascript:void(0)" onclick="showSchool()"></a>
+            </div>
+        </div>
+    </div>
+</footer>
+	<!-- ======================
+         JAVASCRIPT - 脚本
+    ====================== -->
+    <script>	
+		// 强制修复点击问题
+setTimeout(function() {
+    console.log('开始修复环项目点击问题...');
+    
+    // 找到所有环项目
+    const ringItems = document.querySelectorAll('.ring-item');
+    
+    // 为每个环项目添加样式
+    ringItems.forEach(item => {
+        // 移除可能阻止点击的样式
+        item.style.pointerEvents = 'auto';
+        item.style.cursor = 'pointer';
+        item.style.zIndex = '100';
+        
+        // 添加点击测试
+        item.addEventListener('click', function(e) {
+            console.log('点击了:', this.dataset.name);
+            e.stopPropagation(); // 阻止事件冒泡
+        });
+    });
+    
+    // 确保父元素不阻止点击
+    const rings = document.querySelectorAll('.ripple-ring, .ring-items');
+    rings.forEach(ring => {
+        ring.style.pointerEvents = 'none';
+    });
+    
+    console.log('修复完成，找到环项目:', ringItems.length);
+}, 1000);
+// 导航脚本 - 自动设置当前页面高亮
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    // 设置当前页面高亮
+    navLinks.forEach(link => {
+        const linkPage = link.getAttribute('data-page') || link.getAttribute('href');
+        if (linkPage === currentPage || 
+            (currentPage === '' && linkPage === 'index.html') ||
+            (currentPage === 'index.html' && linkPage === 'index.html')) {
+            link.classList.add('active');
+        }
+    });
+    
+    // 移动端菜单切换
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+    }
+    
+    // 搜索功能
+    if (searchBtn && searchOverlay) {
+        searchBtn.addEventListener('click', () => {
+            searchOverlay.style.display = 'flex';
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.focus();
+        });
+    }
+    
+    if (searchClose && searchOverlay) {
+        searchClose.addEventListener('click', () => {
+            searchOverlay.style.display = 'none';
+        });
+    }
+    
+    // 点击搜索框外部关闭
+    if (searchOverlay) {
+        searchOverlay.addEventListener('click', (e) => {
+            if (e.target === searchOverlay) {
+                searchOverlay.style.display = 'none';
+            }
+        });
+    }
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // 设置当前页面导航高亮
+    setTimeout(() => {
+        const links = document.querySelectorAll('.nav-link');
+        links.forEach(link => {
+            if (link.getAttribute('href') === 'history.html') {
+                link.classList.add('active');
+            }
+        });
+    }, 100);
+
+    // 时间线动画
+    const timelineItems = document.querySelectorAll('.timeline-item-full');
+    timelineItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(-20px)';
+        
+        setTimeout(() => {
+            item.style.transition = 'all 0.6s ease';
+            item.style.opacity = '1';
+            item.style.transform = 'translateX(0)';
+        }, index * 200);
+    });
+
+    // 人物卡片交互
+    document.querySelectorAll('.figure-card-full .btn-small').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const figureName = this.closest('.figure-card-full').querySelector('h3').textContent;
+            alert(`更多关于${figureName}的信息，请查看"戏·韵"页面中的艺术大师部分。`);
+        });
+    });
+
+    // 地图标记交互
+    document.querySelectorAll('.map-marker').forEach(marker => {
+        marker.addEventListener('mouseenter', function() {
+            const name = this.dataset.name;
+            // 可以添加更复杂的交互效果
+        });
+    });
+});
+
+        // 添加历史页面特有样式
+        const style = document.createElement('style');
+        style.textContent = `
+            .spread-content {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 2rem;
+                margin-top: 1.5rem;
+            }
+            
+            .spread-item {
+                padding: 1.5rem;
+                background: var(--light-color);
+                border-radius: var(--border-radius);
+            }
+            
+            .spread-item h4 {
+                color: var(--primary-color);
+                margin-bottom: 1rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 2px solid rgba(42, 110, 63, 0.2);
+            }
+            
+            .spread-item ul {
+                padding-left: 1.2rem;
+                color: #555;
+            }
+            
+            .spread-item li {
+                margin-bottom: 0.5rem;
+                line-height: 1.5;
+            }
+            
+            .figure-achievements {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin: 1rem 0;
+            }
+            
+            .figure-achievements .tag {
+                margin: 0;
+                background: rgba(42, 110, 63, 0.1);
+                color: var(--primary-color);
+                font-size: 0.8rem;
+                padding: 0.2rem 0.6rem;
+            }
+            
+            .mt-1 {
+                margin-top: 1rem;
+            }
+            
+            /* 响应式调整 */
+            @media (max-width: 768px) {
+                .timeline-content-full {
+                    padding: 1.5rem;
+                }
+                
+                .origin-map {
+                    height: 200px;
+                }
+                
+                .spread-content {
+                    grid-template-columns: 1fr;
+                }
+                
+                .phase-content {
+                    grid-template-columns: 1fr;
+                }
+            }
+            
+            /* 动画效果 */
+            @keyframes fadeInLeft {
+                from {
+                    opacity: 0;
+                    transform: translateX(-30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            .timeline-item-full {
+                animation: fadeInLeft 0.6s ease forwards;
+                animation-play-state: paused;
+            }
+            
+            .timeline-item-full.visible {
+                animation-play-state: running;
+            }
+            
+            /* 滚动动画 */
+            .figure-card-full {
+                opacity: 0;
+                transform: translateY(20px);
+                transition: all 0.6s ease;
+            }
+            
+            .figure-card-full.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // 滚动动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // 观察需要动画的元素
+            document.querySelectorAll('.timeline-item-full, .figure-card-full, .phase-item, .heritage-item, .spread-item').forEach(el => {
+                observer.observe(el);
+            });
+        });
+// 文化涟漪弹窗交互
+document.addEventListener('DOMContentLoaded', function() {
+    // 数据定义 - 每个环项目的详细信息
+    const rippleData = {
+        provinces: [
+            {
+                name: "安徽",
+                type: "省份",
+                subtitle: "黄梅戏的第二故乡",
+                detail: "黄梅戏在安徽安庆、合肥等地得到极大发展，成为安徽省代表性戏曲剧种。1950年代，严凤英、王少舫等艺术家在这里将黄梅戏推向全国，《天仙配》、《女驸马》等经典剧目在这里诞生并走向银幕。",
+                image: "images/安徽黄梅戏.jpg",
+                facts: [
+                    "1956年成立安徽省黄梅戏剧院",
+                    "严凤英、王少舫等艺术家在此成名",
+                    "《天仙配》电影在安庆拍摄",
+                    "被誉为'黄梅戏的第二故乡'"
+                ],
+                tags: ["发展中心", "经典剧目", "艺术家摇篮"]
+            },
+            {
+                name: "湖北",
+                type: "省份",
+                subtitle: "黄梅戏的发源地",
+                detail: "湖北黄梅县是黄梅戏的诞生地。18世纪，当地采茶工人在劳动中创作的采茶调，融合民歌小调，逐渐形成了黄梅戏的雏形。至今黄梅县仍保留着传统的黄梅采茶调表演。",
+                image: "images/湖北黄梅.jpg",
+                facts: [
+                    "发源于湖北黄梅县的采茶调",
+                    "18世纪形成戏曲雏形",
+                    "保留最原始的表演形式",
+                    "国家级非遗保护地"
+                ],
+                tags: ["发源地", "采茶调", "非遗保护"]
+            },
+            {
+                name: "江苏",
+                type: "省份",
+                subtitle: "长江流域重要传播地",
+                detail: "黄梅戏沿长江传播到江苏南京、苏州等地，与当地戏曲艺术交流融合。特别是南京作为文化中心，为黄梅戏提供了重要的展示平台。",
+                image: "images/江苏戏曲.jpg",
+                facts: [
+                    "沿长江流域传播的重要节点",
+                    "与江苏地方戏曲交流融合",
+                    "在南京有固定演出场所",
+                    "吸引了大批知识分子观众"
+                ],
+                tags: ["长江流域", "文化交流", "都市传播"]
+            },
+            {
+                name: "江西",
+                type: "省份",
+                subtitle: "相邻省份的文化影响",
+                detail: "作为湖北的邻省，江西九江、南昌等地早期就受到黄梅戏的影响。两地文化交流频繁，黄梅戏在江西有深厚的群众基础。",
+                image: "images/江西戏曲.jpg",
+                facts: [
+                    "早期传入的相邻省份",
+                    "九江地区有众多黄梅戏戏迷",
+                    "与赣剧等地方戏曲交流",
+                    "定期举办跨省戏曲交流活动"
+                ],
+                tags: ["相邻省份", "群众基础", "跨省交流"]
+            }
+        ],
+        cities: [
+            {
+                name: "北京",
+                type: "城市",
+                subtitle: "国家艺术殿堂的认可",
+                detail: "黄梅戏多次在国家大剧院、长安大戏院等国家级艺术殿堂演出，受到首都观众和文化界的高度评价，标志着黄梅戏从地方剧种跻身国家艺术行列。",
+                image: "images/北京演出.jpg",
+                facts: [
+                    "多次在国家大剧院演出",
+                    "受到党和国家领导人接见",
+                    "北京有专门的黄梅戏票友社团",
+                    "中央戏剧学院设有黄梅戏研究课程"
+                ],
+                tags: ["国家大剧院", "艺术殿堂", "首都认可"]
+            },
+            {
+                name: "上海",
+                type: "城市",
+                subtitle: "国际大都市的艺术舞台",
+                detail: "20世纪20年代黄梅戏就进入上海演出，在上海这个国际大都市中吸收海派文化精华，艺术形式更加丰富多样。",
+                image: "images/上海演出.jpg",
+                facts: [
+                    "1920年代首次进入上海",
+                    "吸收京剧、越剧等艺术元素",
+                    "在上海录制多部经典剧目",
+                    "国际艺术节常邀剧目"
+                ],
+                tags: ["国际都市", "艺术创新", "海派文化"]
+            },
+            {
+                name: "广州",
+                type: "城市",
+                subtitle: "岭南地区的文化使者",
+                detail: "黄梅戏在广州及珠三角地区的传播，促进了南北戏曲文化的交流，让岭南观众领略到长江流域戏曲艺术的独特魅力。",
+                image: "images/广州演出.jpg",
+                facts: [
+                    "促进南北戏曲文化交流",
+                    "在粤港澳大湾区有固定演出",
+                    "与粤剧艺术家进行艺术对话",
+                    "广州大剧院定期上演黄梅戏"
+                ],
+                tags: ["岭南文化", "南北交流", "珠三角"]
+            },
+            {
+                name: "西安",
+                type: "城市",
+                subtitle: "古都的文化交融",
+                detail: "在古都西安的演出，让黄梅戏与秦腔等西北戏曲产生艺术碰撞，展现了中华戏曲多元一体的文化格局。",
+                image: "images/西安演出.jpg",
+                facts: [
+                    "参加丝绸之路国际艺术节",
+                    "与秦腔等西北戏曲交流",
+                    "在西安高校中广受欢迎",
+                    "促进东西部文化交流"
+                ],
+                tags: ["古都西安", "丝路艺术", "东西交流"]
+            }
+        ],
+        countries: [
+            {
+                name: "美国",
+                type: "国家",
+                subtitle: "国际舞台的文化名片",
+                detail: "黄梅戏在纽约林肯中心、华盛顿肯尼迪艺术中心等世界级艺术殿堂演出，向美国观众展示了中国传统戏曲的独特魅力，被誉为'中国的乡村歌剧'。",
+                image: "images/美国演出.jpg",
+                facts: [
+                    "纽约林肯中心专场演出",
+                    "被《纽约时报》专题报道",
+                    "在美国多所大学进行讲座演示",
+                    "促进中美文化交流"
+                ],
+                tags: ["林肯中心", "中美交流", "国际认可"]
+            },
+            {
+                name: "日本",
+                type: "国家",
+                subtitle: "东亚文化圈的共鸣",
+                detail: "黄梅戏在东京国立剧场、大阪国立文乐剧场等地演出，受到日本观众热烈欢迎。日本学者对黄梅戏的研究也促进了学术交流。",
+                image: "images/日本演出.jpg",
+                facts: [
+                    "东京国立剧场公演",
+                    "日本NHK电视台专题介绍",
+                    "多所日本大学设有黄梅戏研究",
+                    "中日戏曲比较研究的重要案例"
+                ],
+                tags: ["东京国立剧场", "中日交流", "学术研究"]
+            },
+            {
+                name: "德国",
+                type: "国家",
+                subtitle: "欧洲的艺术巡礼",
+                detail: "在柏林戏剧节、慕尼黑艺术节等欧洲重要艺术活动中，黄梅戏以其独特的艺术形式征服了欧洲观众，成为中德文化交流的重要载体。",
+                image: "images/德国演出.jpg",
+                facts: [
+                    "柏林戏剧节特邀剧目",
+                    "德国国家电视台录制专题",
+                    "在欧洲多国巡回演出",
+                    "促进中欧文化对话"
+                ],
+                tags: ["柏林戏剧节", "中欧交流", "艺术巡演"]
+            },
+            {
+                name: "新加坡",
+                type: "国家",
+                subtitle: "东南亚的华族文化桥梁",
+                detail: "在新加坡华族文化节的演出，让海外华人重温乡音乡情，成为连接海外华人与中华传统文化的情感纽带。",
+                image: "images/新加坡演出.jpg",
+                facts: [
+                    "新加坡华族文化节固定节目",
+                    "受到当地华人热烈欢迎",
+                    "促进东南亚华族文化认同",
+                    "与当地戏曲团体交流合作"
+                ],
+                tags: ["华族文化", "东南亚", "华人纽带"]
+            }
+        ]
+    };
+
+    // 获取DOM元素
+    const detailModal = document.getElementById('detailModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalTitle = document.getElementById('modal-title');
+    const modalName = document.getElementById('modal-name');
+    const modalType = document.getElementById('modal-type');
+    const modalImage = document.getElementById('modal-image');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalDetail = document.getElementById('modal-detail');
+    const modalFacts = document.getElementById('modal-facts');
+    const modalTags = document.getElementById('modal-tags');
+    const prevModalBtn = document.getElementById('prevModal');
+    const nextModalBtn = document.getElementById('nextModal');
+    
+    const ringItems = document.querySelectorAll('.ring-item');
+    
+    let currentData = null;
+    let currentCategory = null;
+    let currentIndex = 0;
+
+    // 打开弹窗
+    function openModal(category, index) {
+        const data = rippleData[category][index];
+        currentData = data;
+        currentCategory = category;
+        currentIndex = index;
+        
+        // 更新弹窗内容
+        modalTitle.textContent = `${data.name} - 黄梅戏传播详情`;
+        modalName.textContent = data.name;
+        modalType.textContent = `${data.type} · ${data.subtitle}`;
+        modalBadge.textContent = data.type;
+        modalDetail.textContent = data.detail;
+        modalImage.src = data.image;
+        modalImage.alt = `黄梅戏在${data.name}的传播`;
+        
+        // 更新重要信息列表
+        modalFacts.innerHTML = '';
+        data.facts.forEach(fact => {
+            const li = document.createElement('li');
+            li.textContent = fact;
+            modalFacts.appendChild(li);
+        });
+        
+        // 更新标签
+        modalTags.innerHTML = '';
+        data.tags.forEach(tag => {
+            const span = document.createElement('span');
+            span.className = 'modal-tag';
+            span.textContent = tag;
+            modalTags.appendChild(span);
+        });
+        
+        // 显示弹窗
+        detailModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // 点击效果
+        const clickedItem = document.querySelector(`.ring-item[data-index="${index}"]`);
+        if (clickedItem) {
+            clickedItem.classList.add('clicked');
+            setTimeout(() => {
+                clickedItem.classList.remove('clicked');
+            }, 600);
+        }
+    }
+
+    // 关闭弹窗
+    function closeModal() {
+        detailModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+// 简化的点击事件处理
+ringItems.forEach(item => {
+    item.addEventListener('click', function() {
+        const type = this.dataset.type;
+        const index = parseInt(this.dataset.index);
+        
+        // 直接使用data-type映射到数据类别
+        const categoryMap = {
+            'province': 'provinces',
+            'city': 'cities', 
+            'country': 'countries'
+        };
+        
+        const category = categoryMap[type];
+        
+        if (category) {
+            // 计算数据索引（0-3）
+            const dataIndex = index % 4;
+            openModal(category, dataIndex);
+        } else {
+            console.error('未知的项目类型:', type);
+        }
+    });
+});
+
+    // 关闭按钮事件
+    modalClose.addEventListener('click', closeModal);
+    
+    // 点击遮罩层关闭
+    detailModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+    
+    // 键盘ESC键关闭
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && detailModal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    // 上一个/下一个按钮
+    prevModalBtn.addEventListener('click', function() {
+        if (currentData && currentCategory) {
+            let newIndex = (currentIndex - 1 + 4) % 4;
+            openModal(currentCategory, newIndex);
+        }
+    });
+
+    nextModalBtn.addEventListener('click', function() {
+        if (currentData && currentCategory) {
+            let newIndex = (currentIndex + 1) % 4;
+            openModal(currentCategory, newIndex);
+        }
+    });
+
+    // 键盘左右键导航
+    document.addEventListener('keydown', function(e) {
+        if (!detailModal.classList.contains('active')) return;
+        
+        if (e.key === 'ArrowLeft') {
+            prevModalBtn.click();
+        } else if (e.key === 'ArrowRight') {
+            nextModalBtn.click();
+        }
+    });
+
+    // 图片错误处理
+    modalImage.addEventListener('error', function() {
+        const fallbacks = {
+            '安徽黄梅戏.jpg': 'https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=800&h=600&fit=crop',
+            '北京演出.jpg': 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=800&h=600&fit=crop',
+            '美国演出.jpg': 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&h=600&fit=crop'
+        };
+        
+        const fileName = this.src.split('/').pop();
+        if (fallbacks[fileName]) {
+            this.src = fallbacks[fileName];
+        } else {
+            this.src = `https://via.placeholder.com/800x600/2a6e3f/ffffff?text=黄梅戏在${currentData?.name}`;
+        }
+    });
+
+    // 为环项目添加悬停提示
+    ringItems.forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            // 可以添加悬停提示效果
+            this.style.zIndex = '30';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.zIndex = '';
+        });
+    });
+});
+// 画廊功能
+document.addEventListener('DOMContentLoaded', function() {
+    const galleryImages = [
+        {
+            image: 'images/gallery1.jpg',
+            title: '《天仙配》经典演出',
+            desc: '严凤英、王少舫主演，1955年拍摄',
+            tags: ['经典剧目', '严凤英', '1955年']
+        },
+        {
+            image: 'images/gallery2.jpg',
+            title: '国际文化交流演出',
+            desc: '在美国纽约林肯中心演出，2008年',
+            tags: ['国际交流', '美国', '2008年']
+        },
+        {
+            image: 'images/gallery3.jpg',
+            title: '黄梅戏教学传承',
+            desc: '戏曲学院教学场景，青年演员培训',
+            tags: ['教学传承', '青年演员', '戏曲教育']
+        },
+        {
+            image: 'images/gallery4.jpg',
+            title: '现代创新剧目《徽州女人》',
+            desc: '韩再芬主演，现代黄梅戏代表作',
+            tags: ['现代创新', '韩再芬', '徽州女人']
+        },
+        {
+            image: 'images/gallery5.jpg',
+            title: '乡村戏台演出',
+            desc: '传统乡村戏台，贴近群众的演出',
+            tags: ['乡村演出', '传统', '群众文化']
+        },
+        
+    ];
+
+    // 获取DOM元素
+    const mainImg = document.getElementById('gallery-main-img');
+    const imageTitle = document.getElementById('image-title');
+    const imageDesc = document.getElementById('image-desc');
+    const imageTags = document.querySelector('.image-tags');
+    const thumbItems = document.querySelectorAll('.thumb-item');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    let currentIndex = 0;
+
+    // 更新主图
+    function updateMainImage(index) {
+        const image = galleryImages[index];
+        
+        // 添加淡出效果
+        mainImg.style.opacity = '0';
+        
+        setTimeout(() => {
+            // 更新图片
+            mainImg.src = image.image;
+            mainImg.alt = image.title;
+            
+            // 更新文字信息
+            imageTitle.textContent = image.title;
+            imageDesc.textContent = image.desc;
+            
+            // 更新标签
+            imageTags.innerHTML = '';
+            image.tags.forEach(tag => {
+                const tagSpan = document.createElement('span');
+                tagSpan.className = 'tag';
+                tagSpan.textContent = tag;
+                imageTags.appendChild(tagSpan);
+            });
+            
+            // 淡入效果
+            mainImg.style.opacity = '1';
+            
+            // 更新缩略图激活状态
+            thumbItems.forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+            
+            currentIndex = index;
+        }, 300);
+    }
+
+    // 缩略图点击事件
+    thumbItems.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => {
+            updateMainImage(index);
+        });
+    });
+
+    // 上一张/下一张按钮
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+        updateMainImage(currentIndex);
+    });
+
+    nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % galleryImages.length;
+        updateMainImage(currentIndex);
+    });
+
+    // 键盘控制
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+            prevBtn.click();
+        } else if (e.key === 'ArrowRight') {
+            nextBtn.click();
+        }
+    });
+
+    // 自动轮播
+    let autoSlideInterval;
+    function startAutoSlide() {
+        autoSlideInterval = setInterval(() => {
+            nextBtn.click();
+        }, 5000); // 每5秒切换
+    }
+
+    function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+    }
+
+    // 当鼠标在画廊上时停止自动轮播
+    const galleryContainer = document.querySelector('.gallery-container');
+    galleryContainer.addEventListener('mouseenter', stopAutoSlide);
+    galleryContainer.addEventListener('mouseleave', startAutoSlide);
+
+    // 开始自动轮播
+    startAutoSlide();
+
+    // 图片错误处理
+    const allGalleryImages = document.querySelectorAll('.gallery-container img');
+    allGalleryImages.forEach(img => {
+        img.addEventListener('error', function() {
+            const fallbacks = {
+                'gallery1.jpg': 'https://images.unsplash.com/photo-1547891654-e66ed7ebb968?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'gallery2.jpg': 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'gallery3.jpg': 'https://images.unsplash.com/photo-1549576490-b0b4831ef60a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'gallery4.jpg': 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'gallery5.jpg': 'https://images.unsplash.com/photo-1547036967-23d11aacaee0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                'gallery6.jpg': 'https://images.unsplash.com/photo-1527525443983-6e60c75fff46?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'
+            };
+            
+            const fileName = this.src.split('/').pop();
+            if (fallbacks[fileName]) {
+                this.src = fallbacks[fileName];
+            } else {
+                this.src = 'https://via.placeholder.com/800x500/2a6e3f/ffffff?text=黄梅戏珍贵瞬间';
+            }
+        });
+    });
+});
+    </script>
+</body>
+</html>

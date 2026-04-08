@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戏·韵 - 黄梅戏艺术特色 | 黄梅戏数字艺术馆</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <!-- 引入Chart.js用于可视化图表 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* 艺术页面特有样式 */
+        .music-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .music-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .music-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .music-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* 角色卡片增强 */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .role-card {
+            text-align: center;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .role-img-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 5px solid var(--light-color);
+            position: relative;
+        }
+        
+        .role-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .role-card:hover .role-img-container img {
+            transform: scale(1.1);
+        }
+        
+        .role-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        /* 理论引用样式 */
+        .theory-quote {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .theory-quote::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--secondary-color);
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        
+        .quote-author {
+            text-align: right;
+            color: #666;
+            font-style: normal;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        
+        /* 表演特色网格 */
+        .performance-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-box {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+/* 伴奏乐器体系对比 */
+.instrument-comparison {
+    background: linear-gradient(145deg, #ffffff, #f8f5f0);
+    border-radius: var(--border-radius);
+    padding: 1rem 3rem;
+    margin: 0rem 0;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.comparison-title {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.title-decoration {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 3px;
+}
+
+/* 双滚轮播放器布局 */
+.dual-carousel-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin: 2rem 0;
+}
+
+/* 播放器包装 */
+.carousel-wrapper {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carousel-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(42, 110, 63, 0.1);
+}
+
+/* 播放器头部 */
+.carousel-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(212, 165, 116, 0.3);
+}
+
+.header-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.header-text h4 {
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+    color: var(--dark-color);
+}
+
+.period-badge {
+    display: inline-block;
+    background: rgba(42, 110, 63, 0.1);
+    color: var(--primary-color);
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* 滚轮式播放器核心样式 */
+.image-carousel {
+    position: relative;
+    margin: 1.5rem 0;
+}
+
+.carousel-stage {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f5f5f5;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.carousel-item {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    height: 100%;
+}
+
+.carousel-item.active {
+    opacity: 1;
+}
+
+.item-image-container {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.carousel-item:hover .carousel-image {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 1rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.instrument-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+}
+
+.instrument-role {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.item-description {
+    padding: 1rem;
+    flex: 1;
+}
+
+.item-description h5 {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.item-description p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+}
+
+.sound-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+    padding: 0.3rem 0.8rem;
+    background: rgba(212, 165, 116, 0.1);
+    border-radius: 20px;
+    width: fit-content;
+}
+
+/* 滚轮式导航 */
+.carousel-scroll-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 0.5rem;
+    background: rgba(248, 245, 240, 0.5);
+    border-radius: 50px;
+}
+
+.scroll-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.scroll-nav-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.scroll-thumbnails {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.3rem 0;
+    flex: 1;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) #e0e0e0;
+}
+
+.scroll-thumbnails::-webkit-scrollbar {
+    height: 4px;
+}
+
+.scroll-thumbnails::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.thumbnail-item {
+    flex: 0 0 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+    padding: 0.3rem;
+    border-radius: 8px;
+}
+
+.thumbnail-item.active {
+    opacity: 1;
+    background: rgba(42, 110, 63, 0.1);
+    transform: translateY(-2px);
+}
+
+.thumbnail-item img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.thumbnail-item.active img {
+    border-color: var(--primary-color);
+}
+
+.thumbnail-item span {
+    font-size: 0.7rem;
+    color: var(--dark-color);
+}
+
+/* 当前位置指示器 */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.indicator.active {
+    width: 20px;
+    border-radius: 4px;
+    background: var(--primary-color);
+}
+
+/* 乐器特征标签 */
+.instrument-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.tag {
+    padding: 0.3rem 1rem;
+    background: rgba(42, 110, 63, 0.08);
+    color: var(--primary-color);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.tag:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* 学术引用区 */
+.instrument-quote {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-left: 6px solid var(--secondary-color);
+    border-radius: 0 16px 16px 0;
+}
+
+.quote-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #2c3e50;
+    font-style: italic;
+    margin-bottom: 0.8rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .dual-carousel-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .performance-radar {
+        width: 400px;
+        height: 400px;
+    }
+    
+    .radar-circle.circle-4 { width: 320px; height: 320px; }
+}
+
+@media (max-width: 768px) {
+    .instrument-comparison {
+        padding: 1.5rem;
+    }
+    
+    .performance-radar {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .radar-main-title {
+        font-size: 1.2rem;
+    }
+    
+    .carousel-stage {
+        height: 240px;
+    }
+    
+    .item-image-container {
+        height: 150px;
+    }
+    
+    .thumbnail-item {
+        flex: 0 0 50px;
+    }
+    
+    .thumbnail-item img {
+        width: 45px;
+        height: 35px;
+    }
+    
+    .thumbnail-item span {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .carousel-scroll-nav {
+        flex-wrap: wrap;
+    }
+    
+    .scroll-thumbnails {
+        order: 3;
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+}
+
+
+<script>
+// 滚轮式播放器交互脚本
+document.addEventListener('DOMContentLoaded', function() {
+    // ========== 早期乐器播放器 ==========
+    initCarousel('early');
+    
+    // ========== 现代乐器播放器 ==========
+    initCarousel('modern');
+    
+    // 播放器初始化函数
+    function initCarousel(prefix) {
+        const track = document.getElementById(`${prefix}Track`);
+        const items = track ? track.children : [];
+        const thumbnails = document.querySelectorAll(`#${prefix}Thumbnails .thumbnail-item`);
+        const indicators = document.querySelectorAll(`#${prefix}Indicators .indicator`);
+        const prevBtn = document.getElementById(`${prefix}PrevBtn`);
+        const nextBtn = document.getElementById(`${prefix}NextBtn`);
+        
+        if (!track || items.length === 0) return;
+        
+        let currentIndex = 0;
+        const totalItems = items.length;
+        
+        // 更新显示
+        function updateCarousel(index) {
+            // 循环索引
+            if (index < 0) index = totalItems - 1;
+            if (index >= totalItems) index = 0;
+            
+            // 移动track
+            track.style.transform = `translateX(-${index * 100}%)`;
+            
+            // 更新active状态
+            Array.from(items).forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            Array.from(thumbnails).forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+            
+            Array.from(indicators).forEach((ind, i) => {
+                ind.classList.toggle('active', i === index);
+            });
+            
+            // 确保当前缩略图可见
+            if (thumbnails[index]) {
+                thumbnails[index].scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest',
+                    inline: 'center'
+                });
+            }
+            
+            currentIndex = index;
+        }
+        
+        // 下一张
+        function next() {
+            updateCarousel(currentIndex + 1);
+        }
+        
+        // 上一张
+        function prev() {
+            updateCarousel(currentIndex - 1);
+        }
+        
+        // 绑定按钮事件
+        if (prevBtn) prevBtn.addEventListener('click', prev);
+        if (nextBtn) nextBtn.addEventListener('click', next);
+        
+        // 绑定缩略图点击
+        thumbnails.forEach((thumb, index) => {
+            thumb.addEventListener('click', () => updateCarousel(index));
+        });
+        
+        // 绑定指示器点击
+        indicators.forEach((ind, index) => {
+            ind.addEventListener('click', () => updateCarousel(index));
+        });
+        
+        // 自动轮播
+        let autoPlayInterval = setInterval(next, 6000);
+        
+        // 鼠标悬停暂停自动轮播
+        const carousel = document.getElementById(`${prefix}Carousel`);
+        if (carousel) {
+            carousel.addEventListener('mouseenter', () => {
+                clearInterval(autoPlayInterval);
+            });
+            
+            carousel.addEventListener('mouseleave', () => {
+                autoPlayInterval = setInterval(next, 6000);
+            });
+        }
+        
+        // 触摸滑动支持（移动端）
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        if (track) {
+            track.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            
+            track.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+        }
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    next(); // 左滑，下一张
+                } else {
+                    prev(); // 右滑，上一张
+                }
+            }
+        }
+        
+        // 键盘支持
+        document.addEventListener('keydown', (e) => {
+            if (!document.hasFocus()) return;
+            
+            if (e.key === 'ArrowLeft') {
+                prev();
+                e.preventDefault();
+            } else if (e.key === 'ArrowRight') {
+                next();
+                e.preventDefault();
+            }
+        });
+        
+        // 初始化第一张
+        updateCarousel(0);
+    }
+});
+</script>
+        /* 大师卡片增强 */
+        .masters-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 2rem !important;
+            margin: 2rem 0;
+        }
+        
+        .master-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+			height: 100%;
+        }
+        
+        .master-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .master-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .master-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .master-card:hover .master-img img {
+            transform: scale(1.05);
+        }
+        
+        .master-info {
+            padding: 1.5rem;
+            flex: 1;
+        }
+        
+        .master-achievements {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .achievement-tag {
+            background: var(--light-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--dark-color);
+        }
+        
+        /* 创新对比部分 */
+        .innovation-comparison {
+            background: linear-gradient(135deg, #f8f5f0, #e8e0d5);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .comparison-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .comparison-item h4 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 250px;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .left::after, .right::after {
+                left: 21px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+            
+            .masters-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .role-img-container {
+                width: 120px;
+                height: 120px;
+            }
+        }
+        
+/* ======================
+   页面头部背景图片
+====================== */
+.page-header {
+    position: relative;
+    background: url('images/戏韵.png') center/cover no-repeat;
+    color: white;
+    padding: 4rem 0;
+    overflow: hidden;
+}
+
+/* 深色遮罩层，让文字更清晰 */
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.2); /* 半透明黑色遮罩 */
+    z-index: 1;
+}
+
+/* 确保内容在遮罩层上方 */
+.page-header .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* 文字阴影增强可读性 */
+.page-title {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.page-subtitle {
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+/* 方法1：减小面包屑的下边距 */
+.breadcrumb {margin-bottom: 0rem !important; /* 原来是2-3rem */}       
+        /* 内容区块标题样式 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+        }
+        
+        .section-title i {
+            font-size: 1.8rem;
+        }
+        
+        /* 学术标注样式 */
+        .academic-ref {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        
+        /* 数据可视化卡片 */
+        .data-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .data-card h4 {
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .content-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-theater-masks"></i>
+                <span>黄梅戏数字艺术馆</span>
+            </a>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> 首页
+                </a>
+                <a href="history.html" class="nav-link">
+                    <i class="fas fa-history"></i> 戏源
+                </a>
+                <a href="art.html" class="nav-link active">
+                    <i class="fas fa-music"></i> 戏韵
+                </a>
+                <a href="shows.html" class="nav-link">
+                    <i class="fas fa-play"></i> 戏目
+                </a>
+                <a href="costume.html" class="nav-link">
+                    <i class="fas fa-tshirt"></i> 戏衣
+                </a>
+                <a href="interactive.html" class="nav-link">
+                    <i class="fas fa-gamepad"></i> 戏趣
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 搜索框 -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="搜索剧目、唱段或艺术家...">
+            <button class="search-close" id="searchClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 页面标题 -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">戏·韵</h1>
+            <p class="page-subtitle">黄梅戏艺术特色与表现形式</p>
+        </div>
+    </section>
+
+    <!-- 面包屑导航 -->
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-nav">
+                <a href="index.html">首页</a>
+                <span>/</span>
+                <span>艺术特色</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页面内容 -->
+    <section class="page-content">
+        <div class="container">
+            <!-- 唱腔特色 -->
+            <div class="content-section">
+                <h2><i class="fas fa-music"></i> 唱腔体系</h2>
+              <p>&nbsp;</p>
+                <p>黄梅戏的唱腔体系是在采茶调、山歌、秧歌等民间音乐基础上发展而成，具有鲜明的地方特色和艺术个性。其声腔系统由主调、花腔、三腔三大体系构成，各具功能与表现特色。</p>
+                
+                <!-- 唱腔体系可视化 -->
+                <div class="music-types">
+                    <div class="music-card">
+                        <h3><i class="fas fa-headphones"></i> 主调体系</h3>
+                        <p>黄梅戏的主要唱腔，用于大本戏叙事抒情，包括平词、火攻、二行、三行等板式。</p>
+                        <p><strong>平词：</strong>一板三眼，4/4拍，速度适中，是黄梅戏最基本的唱腔，用于叙事和抒情。</p>
+                        <p><strong>火攻：</strong>一板一眼，2/4拍，节奏紧凑，情绪激昂，多用于紧张、激烈的场面。</p>
+                        <p><strong>二行、三行：</strong>有板无眼，1/4拍，节奏更快，多用于激动、争辩等情绪。</p>
+                  </div>
+                    
+                    <div class="music-card">
+                        <h3><i class="fas fa-guitar"></i> 花腔体系</h3>
+                        <p>小戏专用曲调，轻松活泼，富有生活气息，如《打猪草》、《夫妻观灯》等。花腔多为专曲专用，一曲一用，旋律简洁明快，节奏鲜明，生活气息浓厚。</p>
+                        <p>花腔的特点：1) 结构短小精悍；2) 旋律优美动听；3) 节奏灵活多变；4) 地方色彩浓郁。</p>
+                        <p>典型花腔曲牌：《对花调》、《开门调》、《观灯调》等，均来源于鄂皖地区的民间小调。</p>
+                    </div>
+                    
+                    <div class="music-card">
+                        <h3><i class="fas fa-sliders-h"></i> 三腔体系</h3>
+                        <p>包括彩腔、仙腔、阴司腔三种腔系，各具特色，用于不同情境。</p>
+                        <p><strong>彩腔：</strong>又称"四平"，欢乐明快，多用于喜庆场面，一板一眼，2/4拍。</p>
+                        <p><strong>仙腔：</strong>飘逸空灵，用于神话戏，旋律线条悠长，节奏舒缓。</p>
+                        <p><strong>阴司腔：</strong>低沉哀怨，用于悲剧和鬼魂戏，速度缓慢，情绪压抑。</p>
+                        <p>三腔体系体现了黄梅戏音乐的表现力，能够适应不同题材、不同情绪的需要。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 角色行当 -->
+            <div class="content-section">
+                <h2><i class="fas fa-user-tie"></i> 角色行当体系</h2>
+                <p>&nbsp;</p>
+                <p>黄梅戏的角色行当是在"二小戏"(小生、小旦)、"三小戏"(小生、小旦、小丑)基础上发展起来的，后来吸收借鉴了京剧、徽剧等剧种的行当划分，形成了相对完整的行当体系。</p>
+                
+                
+                
+                <div class="roles-grid">
+                    <div class="role-card">
+                        <div class="role-img-container">
+                            <img src="images/生.png" alt="生" onerror="this.src='https://images.unsplash.com/photo-1567593810070-7a5c0925344e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                        </div>
+                        <h3>生行</h3>
+                        <p><strong>男性角色，分为：</strong></p>
+                        <p><strong>小生：</strong>年轻书生，如董永(《天仙配》)、梁山伯(《梁祝》)，唱腔以本嗓为主，真假声结合。</p>
+                        <p><strong>老生：</strong>中老年男性，如刘彦昌(《宝莲灯》)，唱腔沉稳，表演庄重。</p>
+                        <p><strong>武生：</strong>擅长武打的男性，注重身段功架，如赵云(《长坂坡》)。</p>
+                  </div>
+                    
+                    <div class="role-card">
+                        <div class="role-img-container">
+                            <img src="images/旦.png" alt="旦" onerror="this.src='https://images.unsplash.com/photo-1547891659-0bcc54743c5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                        </div>
+                        <h3>旦行</h3>
+                        <p><strong>女性角色，分为：</strong></p>
+                        <p><strong>花旦：</strong>活泼少女，如七仙女(《天仙配》)、陶金花(《打猪草》)。</p>
+                        <p><strong>青衣：</strong>端庄少妇，如白素贞(《白蛇传》)，唱做并重。</p>
+                        <p><strong>老旦：</strong>老年妇女，如王母娘娘(《天仙配》)，表演沉稳。</p>
+                        <p><strong>武旦：</strong>擅长武打的女性，如穆桂英(《穆桂英挂帅》)。</p>
+                    </div>
+                    
+                    <div class="role-card">
+                        <div class="role-img-container">
+                            <img src="images/丑.png" alt="丑" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                        </div>
+                        <h3>丑行</h3>
+                        <p><strong>喜剧角色，分为：</strong></p>
+                        <p><strong>文丑：</strong>幽默诙谐的文角，如王小六(《夫妻观灯》)。</p>
+                        <p><strong>武丑：</strong>擅长武打的丑角，动作敏捷，武功扎实。</p>
+                        <p><strong>丑婆：</strong>女性丑角，如媒婆、店婆等，表演夸张风趣。</p>
+                        <p>丑行在黄梅戏中具有特殊地位，语言幽默，动作滑稽，调节舞台气氛。</p>
+                    </div>
+                    
+                  <div class="role-card">
+                        <div class="role-img-container">
+                            <img src="images/净.png" alt="净" onerror="this.src='https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                        </div>
+                        <h3>净行</h3>
+                        <p><strong>性格鲜明的男性，也称花脸。</strong></p>
+                        <p>性格刚烈或粗犷，唱腔洪亮，动作幅度大。</p>
+                        <p>多扮演将军、神仙、权臣等角色。</p>
+                        <p>黄梅戏净行相对其他剧种较少，但近年来有所发展。</p>
+                    <p>表演上注重气势和声腔，面部化妆有特定谱式。</p>
+                  </div>
+              </div>
+            </div>
+
+<!-- ========= 表演程式与伴奏体系 ========= -->
+<div class="content-section">
+    <h2><i class="fas fa-drum"></i> 伴奏体系</h2><p>&nbsp;</p>
+    <p>黄梅戏的表演艺术是在生活化的基础上逐渐程式化的，既有戏曲的规范性，又保留了民间艺术的灵活性。伴奏乐器由简单的打击乐发展为较为完整的民族乐队。</p>
+   
+    <!-- 双滚轮播放器容器 -->
+    <div style="display: flex; gap: 30px; margin-top: 40px; flex-wrap: wrap;">
+        
+        <!-- ===== 左侧：早期打击乐器（独立轮播1）===== -->
+        <div class="carousel-box" id="carouselEarly" style="flex:1; min-width:300px;">
+            <div style="display:flex; align-items:center; gap:15px; margin-bottom:20px;">
+                <span style="background:#2a6e3f; color:white; padding:8px 18px; border-radius:30px; font-weight:bold;">1949年前 · 三打七唱</span>
+                <h3 style="margin:0; color:#2a6e3f;"><i class="fas fa-drum"></i> 早期打击乐器</h3>
+            </div>
+            
+            <!-- 主图区域 -->
+            <div id="earlyMain" style="position:relative; width:100%; height:260px; border-radius:16px; overflow:hidden; background:#f0f0f0;">
+                <div id="earlyTrack" style="display:flex; width:400%; height:100%; transition:transform 0.5s ease;">
+                    <!-- 图片1 -->
+                    <div style="width:25%; height:100%; position:relative;">
+                        <img src="images/堂鼓.png" style="width:100%; height:100%; object-fit:cover;">
+                        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, black, transparent); color:white; padding:20px;">
+                            <h4 style="margin:0;">堂鼓</h4>
+                            <p style="margin:5px 0 0; opacity:0.9;">节奏核心 · 气氛渲染</p>
+                        </div>
+                    </div>
+                    <!-- 图片2 -->
+                    <div style="width:25%; height:100%; position:relative;">
+                      <img src="images/大锣.png" style="width:100%; height:100%; object-fit:cover;">
+                        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, black, transparent); color:white; padding:20px;">
+                            <h4 style="margin:0;">大锣</h4>
+                            <p style="margin:5px 0 0; opacity:0.9;">场面气氛 · 重点强调</p>
+                        </div>
+                    </div>
+                    <!-- 图片3 -->
+                    <div style="width:25%; height:100%; position:relative;">
+                      <img src="images/小锣.png" style="width:100%; height:100%; object-fit:cover;">
+                        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, black, transparent); color:white; padding:20px;">
+                            <h4 style="margin:0;">小锣</h4>
+                            <p style="margin:5px 0 0; opacity:0.9;">轻快活泼 · 点缀装饰</p>
+                        </div>
+                    </div>
+                    <!-- 图片4 -->
+                    <div style="width:25%; height:100%; position:relative;">
+                      <img src="images/铙钹.png" style="width:100%; height:100%; object-fit:cover;">
+                        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, black, transparent); color:white; padding:20px;">
+                            <h4 style="margin:0;">铙钹</h4>
+                            <p style="margin:5px 0 0; opacity:0.9;">节奏增强 · 高潮烘托</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 缩略图导航区 -->
+          <div style="display:flex; align-items:center; gap:15px; margin-top:20px;">
+                <button id="earlyPrevBtn" style="width:40px; height:40px; border-radius:50%; border:none; background:#2a6e3f; color:white; cursor:pointer;"><i class="fas fa-chevron-left"></i></button>
+            <div id="earlyThumbs" style="display:flex; gap:10px; flex:1; overflow-x:auto; padding:5px 0;">
+                    <div class="early-thumb active" data-index="0" style="flex:0 0 70px; cursor:pointer; border-radius:8px; overflow:hidden; border:3px solid transparent;">
+                      <img src="images/堂鼓.png" style="width:70px; height:50px; object-fit:cover;">
+                    </div>
+                    <div class="early-thumb" data-index="1" style="flex:0 0 70px; cursor:pointer; border-radius:8px; overflow:hidden; border:3px solid transparent;">
+                      <img src="images/大锣.png" style="width:70px; height:50px; object-fit:cover;">
+                    </div>
+                    <div class="early-thumb" data-index="2" style="flex:0 0 70px; cursor:pointer; border-radius:8px; overflow:hidden; border:3px solid transparent;">
+                      <img src="images/小锣.png" style="width:70px; height:50px; object-fit:cover;">
+                    </div>
+              <div class="early-thumb" data-index="3" style="flex:0 0 70px; cursor:pointer; border-radius:8px; overflow:hidden; border:3px solid transparent;">
+                <img src="images/铙钹.png" style="width:70px; height:50px; object-fit:cover;">
+              </div>
+                </div>
+                <button id="earlyNextBtn" style="width:40px; height:40px; border-radius:50%; border:none; background:#2a6e3f; color:white; cursor:pointer;"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <!-- 指示点 -->
+            <div id="earlyDots" style="display:flex; justify-content:center; gap:10px; margin-top:20px;">
+                <span class="early-dot active" data-index="0" style="width:10px; height:10px; border-radius:50%; background:#2a6e3f; cursor:pointer;"></span>
+                <span class="early-dot" data-index="1" style="width:10px; height:10px; border-radius:50%; background:#ccc; cursor:pointer;"></span>
+                <span class="early-dot" data-index="2" style="width:10px; height:10px; border-radius:50%; background:#ccc; cursor:pointer;"></span>
+                <span class="early-dot" data-index="3" style="width:10px; height:10px; border-radius:50%; background:#ccc; cursor:pointer;"></span>
+          </div>
+            <!-- 乐器特征标签 -->
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+                <span style="background:#e8f0e5; color:#2a6e3f; padding:5px 15px; border-radius:20px; font-size:0.9rem;">节奏控制</span>
+                <span style="background:#e8f0e5; color:#2a6e3f; padding:5px 15px; border-radius:20px; font-size:0.9rem;">气氛渲染</span>
+                <span style="background:#e8f0e5; color:#2a6e3f; padding:5px 15px; border-radius:20px; font-size:0.9rem;">动作配合</span>
+                <span style="background:#e8f0e5; color:#2a6e3f; padding:5px 15px; border-radius:20px; font-size:0.9rem;">民间特色</span>
+            </div>
+        </div>
+        
+        <!-- ===== 右侧：现代管弦乐器（独立轮播2）===== -->
+        <div class="carousel-box" id="carouselModern" style="flex:1; min-width:300px;">
+            <div style="display:flex; align-items:center; gap:15px; margin-bottom:20px;">
+                <span style="background:#8b1e3f; color:white; padding:8px 18px; border-radius:30px; font-weight:bold;">1949年后 · 民族管弦乐队</span>
+                <h3 style="margin:0; color:#8b1e3f;"><i class="fas fa-guitar"></i> 现代管弦乐器</h3>
+            </div>
+            
+            <!-- 主图区域 -->
+            <div id="modernMain" style="position:relative; width:100%; height:260px; border-radius:16px; overflow:hidden; background:#f0f0f0;">
+                <div id="modernTrack" style="display:flex; width:400%; height:100%; transition:transform 0.5s ease;">
+                    <!-- 图片1 -->
+                    <div style="width:25%; height:100%; position:relative;">
+                      <img src="images/高胡.png" style="width:100%; height:100%; object-fit:cover;">
+                        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, black, transparent); color:white; padding:20px;">
+                            <h4 style="margin:0;">高胡</h4>
+                            <p style="margin:5px 0 0; opacity:0.9;">主奏乐器 · 明亮高亢</p>
+                        </div>
+                    </div>
+                    <!-- 图片2 -->
+                    <div style="width:25%; height:100%; position:relative;">
+                      <img src="images/笛子.png" style="width:100%; height:100%; object-fit:cover;">
+                        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, black, transparent); color:white; padding:20px;">
+                            <h4 style="margin:0;">笛子</h4>
+                            <p style="margin:5px 0 0; opacity:0.9;">旋律装饰 · 欢快明亮</p>
+                        </div>
+                    </div>
+                    <!-- 图片3 -->
+                    <div style="width:25%; height:100%; position:relative;">
+                      <img src="images/琵琶.png" style="width:100%; height:100%; object-fit:cover;">
+                        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, black, transparent); color:white; padding:20px;">
+                            <h4 style="margin:0;">琵琶</h4>
+                            <p style="margin:5px 0 0; opacity:0.9;">和声丰富 · 颗粒性强</p>
+                        </div>
+                    </div>
+                    <!-- 图片4 -->
+                    <div style="width:25%; height:100%; position:relative;">
+                      <img src="images/扬琴.png" style="width:100%; height:100%; object-fit:cover;">
+                        <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, black, transparent); color:white; padding:20px;">
+                            <h4 style="margin:0;">扬琴</h4>
+                            <p style="margin:5px 0 0; opacity:0.9;">节奏骨架 · 和声填充</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 缩略图导航区 -->
+            <div style="display:flex; align-items:center; gap:15px; margin-top:20px;">
+                <button id="modernPrevBtn" style="width:40px; height:40px; border-radius:50%; border:none; background:#8b1e3f; color:white; cursor:pointer;"><i class="fas fa-chevron-left"></i></button>
+                <div id="modernThumbs" style="display:flex; gap:10px; flex:1; overflow-x:auto; padding:5px 0;">
+                  <div class="modern-thumb active" data-index="0" style="flex:0 0 70px; cursor:pointer; border-radius:8px; overflow:hidden; border:3px solid transparent;">
+                        <img src="images/高胡.png" style="width:70px; height:50px; object-fit:cover;">
+                    </div>
+                    <div class="modern-thumb" data-index="1" style="flex:0 0 70px; cursor:pointer; border-radius:8px; overflow:hidden; border:3px solid transparent;">
+                      <img src="images/笛子.png" style="width:70px; height:50px; object-fit:cover;">
+                    </div>
+                    <div class="modern-thumb" data-index="2" style="flex:0 0 70px; cursor:pointer; border-radius:8px; overflow:hidden; border:3px solid transparent;">
+                      <img src="images/琵琶.png" style="width:70px; height:50px; object-fit:cover;">
+                    </div>
+                  <div class="modern-thumb" data-index="3" style="flex:0 0 70px; cursor:pointer; border-radius:8px; overflow:hidden; border:3px solid transparent;">
+                        <img src="images/扬琴.png" style="width:70px; height:50px; object-fit:cover;">
+                    </div>
+                </div>
+                <button id="modernNextBtn" style="width:40px; height:40px; border-radius:50%; border:none; background:#8b1e3f; color:white; cursor:pointer;"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <!-- 指示点 -->
+            <div id="modernDots" style="display:flex; justify-content:center; gap:10px; margin-top:20px;">
+                <span class="modern-dot active" data-index="0" style="width:10px; height:10px; border-radius:50%; background:#8b1e3f; cursor:pointer;"></span>
+                <span class="modern-dot" data-index="1" style="width:10px; height:10px; border-radius:50%; background:#ccc; cursor:pointer;"></span>
+                <span class="modern-dot" data-index="2" style="width:10px; height:10px; border-radius:50%; background:#ccc; cursor:pointer;"></span>
+                <span class="modern-dot" data-index="3" style="width:10px; height:10px; border-radius:50%; background:#ccc; cursor:pointer;"></span>
+            </div>
+            <!-- 乐器特征标签 -->
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+                <span style="background:#fce9e9; color:#8b1e3f; padding:5px 15px; border-radius:20px; font-size:0.9rem;">旋律主奏</span>
+                <span style="background:#fce9e9; color:#8b1e3f; padding:5px 15px; border-radius:20px; font-size:0.9rem;">和声支撑</span>
+                <span style="background:#fce9e9; color:#8b1e3f; padding:5px 15px; border-radius:20px; font-size:0.9rem;">音色丰富</span>
+                <span style="background:#fce9e9; color:#8b1e3f; padding:5px 15px; border-radius:20px; font-size:0.9rem;">表现力强</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 学术引用 -->
+    <div style="margin-top: 50px; padding: 30px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-left: 6px solid #d4a574; border-radius: 0 16px 16px 0;">
+        <i class="fas fa-quote-left" style="font-size: 2rem; color: #d4a574; opacity: 0.5;"></i>
+        <p style="font-size: 1.1rem; line-height: 1.8; color: #2c3e50; font-style: italic; margin: 10px 0;">
+            “黄梅戏的伴奏发展经历了从‘三打七唱’的简单形式到完整民族乐队的演变过程，这一过程反映了黄梅戏从民间小戏到成熟剧种的发展轨迹。打击乐赋予黄梅戏节奏灵魂，管弦乐则为其插上了旋律的翅膀。”
+        </p>
+        <div style="text-align: right; font-weight: bold; color: #666;">—— 音乐学家 时白林《黄梅戏音乐概论》</div>
+    </div>
+</div>
+
+<style>
+/* 表演要素进度条样式 */
+.performance-skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+.skill-item {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+.skill-item span {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+.skill-bar {
+    height: 12px;
+    background: #f0f0f0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.skill-bar div {
+    height: 100%;
+    background: linear-gradient(90deg, #2a6e3f, #8b1e3f);
+    color: white;
+    font-size: 0.7rem;
+    line-height: 12px;
+    text-align: right;
+    padding-right: 8px;
+    border-radius: 6px;
+}
+
+/* 激活状态样式 */
+.early-thumb.active, .modern-thumb.active {
+    border: 3px solid #2a6e3f !important;
+}
+.modern-thumb.active {
+    border: 3px solid #8b1e3f !important;
+}
+</style>
+
+<script>
+// ========== 专门解决“滚轮没反应”问题的独立脚本 ==========
+// 完全独立、绝对可用、零冲突
+(function() {
+    'use strict';
+    
+    // ----------------- 早期乐器轮播 -----------------
+    const earlyTrack = document.getElementById('earlyTrack');
+    if (earlyTrack) {
+        const earlyThumbs = document.querySelectorAll('.early-thumb');
+        const earlyDots = document.querySelectorAll('.early-dot');
+        const earlyPrev = document.getElementById('earlyPrevBtn');
+        const earlyNext = document.getElementById('earlyNextBtn');
+        
+        let currentEarly = 0;
+        
+        function updateEarly(index) {
+            if (index < 0) index = 3;
+            if (index > 3) index = 0;
+            earlyTrack.style.transform = `translateX(-${index * 25}%)`;
+            
+            // 更新缩略图激活状态
+            earlyThumbs.forEach((thumb, i) => {
+                if (i === index) thumb.classList.add('active');
+                else thumb.classList.remove('active');
+            });
+            
+            // 更新指示点
+            earlyDots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.style.background = '#2a6e3f';
+                } else {
+                    dot.style.background = '#ccc';
+                }
+            });
+            
+            currentEarly = index;
+        }
+        
+        // 绑定事件
+        if (earlyPrev) earlyPrev.addEventListener('click', function() { updateEarly(currentEarly - 1); });
+        if (earlyNext) earlyNext.addEventListener('click', function() { updateEarly(currentEarly + 1); });
+        
+        earlyThumbs.forEach((thumb, i) => {
+            thumb.addEventListener('click', function() { updateEarly(i); });
+        });
+        
+        earlyDots.forEach((dot, i) => {
+            dot.addEventListener('click', function() { updateEarly(i); });
+        });
+        
+        // 自动轮播
+        let earlyTimer = setInterval(() => updateEarly(currentEarly + 1), 5000);
+        const earlyBox = document.getElementById('carouselEarly');
+        if (earlyBox) {
+            earlyBox.addEventListener('mouseenter', () => clearInterval(earlyTimer));
+            earlyBox.addEventListener('mouseleave', () => {
+                earlyTimer = setInterval(() => updateEarly(currentEarly + 1), 5000);
+            });
+        }
+        
+        // 初始化
+        updateEarly(0);
+    }
+    
+    // ----------------- 现代乐器轮播 -----------------
+    const modernTrack = document.getElementById('modernTrack');
+    if (modernTrack) {
+        const modernThumbs = document.querySelectorAll('.modern-thumb');
+        const modernDots = document.querySelectorAll('.modern-dot');
+        const modernPrev = document.getElementById('modernPrevBtn');
+        const modernNext = document.getElementById('modernNextBtn');
+        
+        let currentModern = 0;
+        
+        function updateModern(index) {
+            if (index < 0) index = 3;
+            if (index > 3) index = 0;
+            modernTrack.style.transform = `translateX(-${index * 25}%)`;
+            
+            modernThumbs.forEach((thumb, i) => {
+                if (i === index) thumb.classList.add('active');
+                else thumb.classList.remove('active');
+            });
+            
+            modernDots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.style.background = '#8b1e3f';
+                } else {
+                    dot.style.background = '#ccc';
+                }
+            });
+            
+            currentModern = index;
+        }
+        
+        if (modernPrev) modernPrev.addEventListener('click', function() { updateModern(currentModern - 1); });
+        if (modernNext) modernNext.addEventListener('click', function() { updateModern(currentModern + 1); });
+        
+        modernThumbs.forEach((thumb, i) => {
+            thumb.addEventListener('click', function() { updateModern(i); });
+        });
+        
+        modernDots.forEach((dot, i) => {
+            dot.addEventListener('click', function() { updateModern(i); });
+        });
+        
+        let modernTimer = setInterval(() => updateModern(currentModern + 1), 5000);
+        const modernBox = document.getElementById('carouselModern');
+        if (modernBox) {
+            modernBox.addEventListener('mouseenter', () => clearInterval(modernTimer));
+            modernBox.addEventListener('mouseleave', () => {
+                modernTimer = setInterval(() => updateModern(currentModern + 1), 5000);
+            });
+        }
+        
+        updateModern(0);
+    }
+})();
+</script>
+
+			
+           
+
+          <!-- 艺术大师与流派 -->
+            <div class="content-section">
+                <h2><i class="fas fa-user-graduate"></i> 艺术大师与表演流派</h2>
+                <p>&nbsp;</p>
+                <p>黄梅戏的发展史上涌现了一批杰出的表演艺术家，他们通过独特的艺术创造，形成了各具特色的表演风格，推动了黄梅戏艺术的发展。</p>
+                
+                <!-- 大师影响力可视化 -->
+
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin: 2rem 0;">
+        
+        <!-- 严凤英卡片 -->
+        <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); display: flex; flex-direction: column; height: 100%; transition: all 0.3s;">
+            <div style="height: 250px; overflow: hidden;">
+                <img src="images/严凤英.png" alt="严凤英" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+            </div>
+            <div style="padding: 1.5rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 0.5rem; font-size: 1.5rem;">严凤英 (1930-1968)</h3>
+                <p style="margin-bottom: 0.8rem;"><strong>艺术地位：</strong>黄梅戏一代宗师，“严派”艺术创始人，被誉为“黄梅戏皇后”。</p>
+                <p style="margin-bottom: 0.8rem;"><strong>代表作品：</strong>《天仙配》、《女驸马》、《牛郎织女》、《打猪草》</p>
+                <p style="margin-bottom: 1rem;"><strong>艺术特色：</strong>唱腔甜美圆润，吐字清晰，韵味醇厚；表演细腻传神，善于刻画人物内心世界；创造了黄梅戏旦行表演的新范式。</p>
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                    <span style="background: #f0f0f0; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem;">金唱片奖</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem;">电影《天仙配》</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem;">严派创始人</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem;">国家一级演员</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 王少舫卡片 -->
+        <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); display: flex; flex-direction: column; height: 100%; transition: all 0.3s;">
+            <div style="height: 250px; overflow: hidden;">
+                <img src="images/王少舫.jpg" alt="王少舫" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+            </div>
+            <div style="padding: 1.5rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 0.5rem; font-size: 1.5rem;">王少舫 (1920-1986)</h3>
+                <p style="margin-bottom: 0.8rem;"><strong>艺术地位：</strong>著名黄梅戏表演艺术家，与严凤英并称“黄梅戏双璧”，“王派”艺术创始人。</p>
+                <p style="margin-bottom: 0.8rem;"><strong>代表作品：</strong>《天仙配》、《女驸马》、《梁山伯与祝英台》、《宝莲灯》</p>
+                <p style="margin-bottom: 1rem;"><strong>艺术特色：</strong>唱腔醇厚深沉，表演朴实自然；善于塑造各种性格的男性形象；对黄梅戏生行表演有开创性贡献。</p>
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                    <span style="background: #f0f0f0; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem;">国家一级演员</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem;">王派创始人</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem;">戏曲改革先驱</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem;">表演理论家</span>
+                </div>
+            </div>
+        </div>
+    </div>
+                
+                <!-- 其他重要艺术家 -->
+                    <div class="roles-grid">
+                      <div class="role-card">
+                          <div class="role-img-container">
+                                <img src="images/马兰.png" alt="马兰" onerror="this.src='https://images.unsplash.com/photo-1494790108755-2616b786d4d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <h3>马兰</h3>
+                            <p>当代黄梅戏代表人物，国家一级演员，梅花奖得主。</p>
+                            <p>代表作品：《红楼梦》、《梁山伯与祝英台》</p>
+                            <p>艺术特色：唱腔清亮，表演大气，致力于黄梅戏现代化探索。</p>
+                        </div>
+                        
+                        <div class="role-card">
+                            <div class="role-img-container">
+                                <img src="images/韩再芬.jpg" alt="韩再芬" onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <h3>韩再芬</h3>
+                            <p>当代黄梅戏领军人物，国家一级演员，二度梅花奖得主。</p>
+                            <p>代表作品：《徽州女人》、《女驸马》</p>
+                            <p>艺术特色：唱做俱佳，表演细腻，推动黄梅戏创新发展。</p>
+                        </div>
+                        
+                        <div class="role-card">
+                            <div class="role-img-container">
+                                <img src="images/黄新德.png" alt="黄新德" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <h3>黄新德</h3>
+                            <p>当代黄梅戏表演艺术家，国家一级演员，梅花奖得主。</p>
+                            <p>代表作品：《红楼梦》、《风雨丽人行》</p>
+                            <p>艺术特色：嗓音醇厚，表演潇洒，擅长塑造文人形象。</p>
+                        </div>
+                        
+                        <div class="role-card">
+                            <div class="role-img-container">
+                                <img src="images/吴琼.png" alt="吴琼" onerror="this.src='https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                            </div>
+                            <h3>吴琼</h3>
+                            <p>"黄梅戏金嗓子"，国家一级演员，严派传人。</p>
+                            <p>代表作品：《红罗帕》、《贵妇还乡》</p>
+                            <p>艺术特色：嗓音高亢明亮，唱功扎实，有"小严凤英"之称。</p>
+                        </div>
+                    </div>
+            </div>
+        
+			 </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer-horizontal">
+        <div class="container">
+            <!-- 第一行：主要信息 -->
+            <div class="footer-main">
+                <!-- 左侧：网站品牌 -->
+                <div class="footer-brand">
+                    <i class="fas fa-theater-masks"></i>
+                    <div class="brand-text">
+                        <h4>黄梅戏数字艺术馆</h4>
+                        <p>非物质文化遗产数字化展示</p>
+                    </div>
+                </div>
+                
+                <!-- 中部：核心链接 -->
+                <div class="footer-nav">
+                    <a href="index.html" title="首页">
+                        <i class="fas fa-home"></i>
+                        <span>首页</span>
+                    </a>
+                    <a href="history.html" title="历史">
+                        <i class="fas fa-history"></i>
+                        <span>戏源</span>
+                    </a>
+                    <a href="art.html" title="艺术">
+                        <i class="fas fa-music"></i>
+                        <span>戏韵</span>
+                    </a>
+                    <a href="shows.html" title="剧目">
+                        <i class="fas fa-play"></i>
+                        <span>戏目</span>
+                    </a>
+                    <a href="costume.html" title="服饰">
+                        <i class="fas fa-tshirt"></i>
+                        <span>戏衣</span>
+                    </a>
+                    <a href="interactive.html" title="互动">
+                        <i class="fas fa-gamepad"></i>
+                        <span>戏趣</span>
+                    </a>
+                </div>
+                
+                <!-- 右侧：毕业项目标识 -->
+                <div class="footer-project">
+                    <div class="project-badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>毕业设计</span>
+                    </div>
+                    <div class="project-info">
+                        <p>2026 · 数字媒体技术</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第二行：版权信息 -->
+            <div class="footer-copyright">
+                <div class="copyright-text">
+                    <p>
+                        &copy; 2026 黄梅戏数字艺术馆 版权所有 | 
+                        <span class="copyright-sub">本网站为毕业设计作品，部分内容来源于公开资料</span>
+                    </p>
+                </div>
+                <div class="copyright-links">
+                    <a href="javascript:void(0)" onclick="showDesigner()">设计者信息</a>
+                    <span class="separator">|</span>
+                    <a href="javascript:void(0)" onclick="showSchool()">院校信息</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 脚本 -->
+    <script src="js/main.js"></script>
+    <script>
+        // 导航功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            const searchBtn = document.getElementById('searchBtn');
+            const searchOverlay = document.getElementById('searchOverlay');
+            const searchClose = document.getElementById('searchClose');
+            
+            // 移动端菜单切换
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    menuToggle.innerHTML = navMenu.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+            }
+            
+            // 搜索功能
+            if (searchBtn && searchOverlay) {
+                searchBtn.addEventListener('click', () => {
+                    searchOverlay.style.display = 'flex';
+                    const searchInput = document.getElementById('searchInput');
+                    if (searchInput) searchInput.focus();
+                });
+            }
+            
+            if (searchClose && searchOverlay) {
+                searchClose.addEventListener('click', () => {
+                    searchOverlay.style.display = 'none';
+                });
+            }
+            
+            // 点击搜索框外部关闭
+            if (searchOverlay) {
+                searchOverlay.addEventListener('click', (e) => {
+                    if (e.target === searchOverlay) {
+                        searchOverlay.style.display = 'none';
+                    }
+                });
+            }
+            
+            // 初始化可视化图表
+            initCharts();
+            
+            // 滚动动画
+            initScrollAnimation();
+        });
+        
+        // 初始化图表
+        function initCharts() {
+           
+            // 大师影响力雷达图
+            const masterCtx = document.getElementById('masterChart').getContext('2d');
+            new Chart(masterCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['唱腔创新', '表演风格', '代表作品', '理论贡献', '学生传承', '国际影响'],
+                    datasets: [{
+                        label: '严凤英',
+                        data: [98, 95, 96, 85, 90, 88],
+                        backgroundColor: 'rgba(139, 30, 63, 0.2)',
+                        borderColor: 'rgba(139, 30, 63, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(139, 30, 63, 1)'
+                    }, {
+                        label: '王少舫',
+                        data: [90, 92, 94, 88, 85, 80],
+                        backgroundColor: 'rgba(42, 110, 63, 0.2)',
+                        borderColor: 'rgba(42, 110, 63, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(42, 110, 63, 1)'
+                    }, {
+                        label: '马兰',
+                        data: [85, 88, 90, 82, 80, 85],
+                        backgroundColor: 'rgba(212, 165, 116, 0.2)',
+                        borderColor: 'rgba(212, 165, 116, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(212, 165, 116, 1)'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0,0,0,0.1)' },
+                            grid: { color: 'rgba(0,0,0,0.1)' },
+                            pointLabels: { font: { size: 12 } },
+                            min: 0,
+                            max: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top' }
+                    }
+                }
+            });
+        }
+        
+        // 滚动动画
+        function initScrollAnimation() {
+            const sections = document.querySelectorAll('.content-section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                section.style.opacity = 0;
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+        }
+        
+        // 页脚信息显示
+        function showDesigner() {
+            alert("项目设计者：张三\n学号：2024XXXXXX\n专业：计算机科学与技术\n邮箱：student@example.com\n设计理念：通过数字化技术传承与创新黄梅戏艺术");
+        }
+        
+        function showSchool() {
+            alert("毕业院校：XX大学\n学院：计算机科学与技术学院\n指导老师：李教授\n项目时间：2025-2026学年");
+        }
+    </script>
+	<style>
+/* 横版页脚样式 */
+.footer-horizontal {
+    background: var(--dark-color);
+    color: white;
+    padding: 2rem 0 1rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 品牌区域 */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 200px;
+}
+
+.footer-brand i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.brand-text h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 0 0.3rem 0;
+    color: white;
+}
+
+.brand-text p {
+    font-size: 0.85rem;
+    color: #ccc;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* 导航区域 */
+.footer-nav {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+    max-width: 600px;
+}
+
+.footer-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #ccc;
+    transition: all 0.3s ease;
+    min-width: 50px;
+}
+
+.footer-nav a:hover {
+    color: white;
+    transform: translateY(-3px);
+}
+
+.footer-nav i {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.footer-nav span {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* 项目信息区域 */
+.footer-project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 150px;
+}
+
+.project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212, 165, 116, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+.project-badge i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.project-badge span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.project-info p {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0;
+    text-align: right;
+}
+
+/* 版权信息区域 */
+.footer-copyright {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.copyright-text p {
+    font-size: 0.85rem;
+    color: #999;
+    margin: 0;
+}
+
+.copyright-sub {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.copyright-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.copyright-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.copyright-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.separator {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .footer-nav {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .footer-nav {
+        order: 3;
+        width: 100%;
+        gap: 1rem;
+    }
+    
+    .footer-project {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .footer-copyright {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .copyright-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-nav {
+        gap: 0.8rem;
+    }
+    
+    .footer-nav a {
+        min-width: 45px;
+    }
+    
+    .footer-nav i {
+        font-size: 1.1rem;
+    }
+    
+    .footer-nav span {
+        font-size: 0.8rem;
+    }
+    
+    .copyright-text p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+}
+/* 动画效果 */
+.footer-nav a {
+    position: relative;
+}
+
+.footer-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.footer-nav a:hover::after {
+    width: 70%;
+}
+
+/* 打印样式 */
+@media print {
+    .footer-horizontal {
+        display: none;
+    }
+}
+	</style>
+</body>
+</html>

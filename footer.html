@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<footer class="footer-horizontal">
+    <div class="container">
+        <!-- 第一行：主要信息 -->
+        <div class="footer-main">
+            <!-- 左侧：网站品牌 -->
+            <div class="footer-brand">
+                <i class="fas fa-theater-masks"></i>
+                <div class="brand-text">
+                    <h4>黄梅戏数字艺术馆</h4>
+                    <p>非物质文化遗产数字化展示</p>
+                </div>
+            </div>
+            
+            <!-- 中部：核心链接 -->
+            <div class="footer-nav">
+                <a href="index.html" title="首页">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="history.html" title="历史">
+                    <i class="fas fa-history"></i>
+                    <span>戏源</span>
+                </a>
+                <a href="art.html" title="艺术">
+                    <i class="fas fa-music"></i>
+                    <span>戏韵</span>
+                </a>
+                <a href="shows.html" title="剧目">
+                    <i class="fas fa-play"></i>
+                    <span>戏目</span>
+                </a>
+                <a href="costume.html" title="服饰">
+                    <i class="fas fa-tshirt"></i>
+                    <span>戏衣</span>
+                </a>
+                <a href="interactive.html" title="互动">
+                    <i class="fas fa-gamepad"></i>
+                    <span>戏趣</span>
+                </a>
+            </div>
+            
+            <!-- 右侧：毕业项目标识 -->
+            <div class="footer-project">
+                <div class="project-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>毕业设计</span>
+                </div>
+                <div class="project-info">
+                    <p>2026 · 数字媒体技术</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二行：版权信息 -->
+        <div class="footer-copyright">
+            <div class="copyright-text">
+                <p>
+                    &copy; 2026 黄梅戏数字艺术馆 版权所有 | 
+                    <span class="copyright-sub">本网站为毕业设计作品，部分内容来源于公开资料</span>
+                </p>
+            </div>
+            <div class="copyright-links">
+                <a href="javascript:void(0)" onclick="showDesigner()"></a>
+                <span class="separator"></span>
+                <a href="javascript:void(0)" onclick="showSchool()"></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+function showDesigner() {
+    alert("项目设计者：张三\n学号：2024XXXXXX\n专业：计算机科学与技术\n邮箱：student@example.com");
+}
+
+function showSchool() {
+    alert("毕业院校：XX大学\n学院：计算机科学与技术学院\n指导老师：李教授");
+}
+</script>
+
+<style>
+/* 横版页脚样式 */
+.footer-horizontal {
+    background: var(--dark-color);
+    color: white;
+    padding: 2rem 0 1rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 品牌区域 */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 200px;
+}
+
+.footer-brand i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.brand-text h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 0 0.3rem 0;
+    color: white;
+}
+
+.brand-text p {
+    font-size: 0.85rem;
+    color: #ccc;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* 导航区域 */
+.footer-nav {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+    max-width: 600px;
+}
+
+.footer-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #ccc;
+    transition: all 0.3s ease;
+    min-width: 50px;
+}
+
+.footer-nav a:hover {
+    color: white;
+    transform: translateY(-3px);
+}
+
+.footer-nav i {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.footer-nav span {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* 项目信息区域 */
+.footer-project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 150px;
+}
+
+.project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212, 165, 116, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+.project-badge i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.project-badge span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.project-info p {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0;
+    text-align: right;
+}
+
+/* 版权信息区域 */
+.footer-copyright {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.copyright-text p {
+    font-size: 0.85rem;
+    color: #999;
+    margin: 0;
+}
+
+.copyright-sub {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.copyright-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.copyright-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.copyright-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.separator {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .footer-nav {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .footer-nav {
+        order: 3;
+        width: 100%;
+        gap: 1rem;
+    }
+    
+    .footer-project {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .footer-copyright {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .copyright-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-nav {
+        gap: 0.8rem;
+    }
+    
+    .footer-nav a {
+        min-width: 45px;
+    }
+    
+    .footer-nav i {
+        font-size: 1.1rem;
+    }
+    
+    .footer-nav span {
+        font-size: 0.8rem;
+    }
+    
+    .copyright-text p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+}
+
+/* 动画效果 */
+.footer-nav a {
+    position: relative;
+}
+
+.footer-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.footer-nav a:hover::after {
+    width: 70%;
+}
+
+/* 打印样式 */
+@media print {
+    .footer-horizontal {
+        display: none;
+    }
+}
+</style>
+</html>

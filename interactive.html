@@ -1,0 +1,4616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戏·趣 - 黄梅戏互动体验 | 黄梅戏数字艺术馆</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 互动页面特有样式 */
+        .interactive-choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .choice-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 3px solid transparent;
+        }
+        
+        .choice-card.active,
+        .choice-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .choice-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .choice-card.active .choice-icon,
+        .choice-card:hover .choice-icon {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .choice-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .interactive-module {
+            display: none;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .interactive-module.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+/* ========== 卡通模特换装系统样式 ========== */
+.dressup-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 2rem;
+}
+
+/* 左侧模特区域 */
+.model-area {
+    background: #fef7e8;
+    border-radius: 32px;
+    padding: 1.5rem;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+
+.model-frame {
+    position: relative;
+    background: linear-gradient(145deg, #f5e5d4, #faeedc);
+    border-radius: 28px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: inset 0 0 0 2px rgba(255,255,240,0.8), 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.model-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff5e8;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.model-name-tag {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: rgba(42, 110, 63, 0.9);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(4px);
+}
+
+.model-name-tag i {
+    font-size: 0.8rem;
+}
+
+.model-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.action-btn-clear, .action-btn-save {
+    flex: 1;
+    padding: 0.7rem;
+    border-radius: 40px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-size: 0.9rem;
+}
+
+.action-btn-clear {
+    background: #f0e4d4;
+    color: #8b6b42;
+}
+
+.action-btn-clear:hover {
+    background: #e4d2bc;
+    transform: translateY(-2px);
+}
+
+.action-btn-save {
+    background: var(--primary-color);
+    color: white;
+}
+
+.action-btn-save:hover {
+    background: #1f5a32;
+    transform: translateY(-2px);
+}
+
+/* 当前穿戴列表 */
+.wearing-list {
+    background: white;
+    border-radius: 20px;
+    padding: 1rem;
+    border: 1px solid #f0e4d4;
+}
+
+.wearing-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid #f0e4d4;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.wearing-header i {
+    color: var(--secondary-color);
+}
+
+.wearing-items {
+    min-height: 80px;
+}
+
+.empty-wearing {
+    text-align: center;
+    color: #ccc;
+    font-size: 0.85rem;
+    padding: 1rem;
+}
+
+.wearing-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.8rem;
+    background: #fefaf5;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.wearing-item-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.wearing-item-info i {
+    width: 24px;
+    color: var(--secondary-color);
+}
+
+.wearing-item-remove {
+    background: none;
+    border: none;
+    color: #f44336;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+
+.wearing-item-remove:hover {
+    background: #ffebee;
+    transform: scale(1.1);
+}
+
+/* 右侧衣橱 - 中式博古架风格 */
+.wardrobe-area {
+    background: #e8dccc;
+    border-radius: 32px;
+    padding: 1.5rem;
+    box-shadow: inset 0 0 0 2px rgba(255,250,220,0.6), 0 8px 20px rgba(0,0,0,0.1);
+    background-image: radial-gradient(circle at 2px 2px, rgba(180,140,100,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.wardrobe-shelf {
+    background: #fdf5e6;
+    border-radius: 24px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #d4b88c;
+}
+
+.shelf-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #e8dccc;
+    font-weight: 600;
+    color: #5a3e2b;
+    flex-wrap: wrap;
+}
+
+.shelf-title i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.shelf-tip {
+    font-size: 0.7rem;
+    font-weight: normal;
+    color: #b87c4a;
+    margin-left: auto;
+}
+
+.clothes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.clothes-card {
+    background: #fffef7;
+    border-radius: 20px;
+    padding: 1rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid #f0e4d4;
+    position: relative;
+}
+
+.clothes-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+    box-shadow: 0 8px 20px rgba(212,165,116,0.2);
+}
+
+.clothes-card.active {
+    border-color: var(--primary-color);
+    background: #f0f7f0;
+}
+
+.clothes-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 0.6rem;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 服饰图标样式 - 手绘卡通风格 */
+.crown-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23d4af37' stroke='%23b8860b' stroke-width='2' d='M20,45 L35,25 L50,40 L65,25 L80,45 L70,70 L30,70 Z'/%3E%3Ccircle fill='%23e34234' cx='50' cy='45' r='5'/%3E%3C/svg%3E");
+}
+
+.flower-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle fill='%23ffb6c1' cx='50' cy='50' r='20'/%3E%3Ccircle fill='%23ff69b4' cx='50' cy='45' r='8'/%3E%3C/svg%3E");
+}
+
+.hairpin-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23d4af37' d='M48,20 L52,20 L55,60 L45,60 Z'/%3E%3Ccircle fill='%23ff69b4' cx='50' cy='18' r='5'/%3E%3C/svg%3E");
+}
+
+.xiapei-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23d49c6c' d='M30,45 L70,45 L65,75 L35,75 Z'/%3E%3C/svg%3E");
+}
+
+.yunjian-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23c49a6c' d='M25,40 L75,40 L60,60 L40,60 Z'/%3E%3C/svg%3E");
+}
+
+.gongzhuang-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23b87c4a' d='M35,35 L65,35 L70,65 L30,65 Z'/%3E%3C/svg%3E");
+}
+
+.sleeve-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239cb4d4' d='M20,50 L40,35 L60,35 L80,50 L60,65 L40,65 Z'/%3E%3C/svg%3E");
+}
+
+.fan-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23e8b86b' d='M50,30 L70,55 L50,80 L30,55 Z'/%3E%3C/svg%3E");
+}
+
+.jade-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle fill='%236b8e6b' cx='50' cy='60' r='12'/%3E%3C/svg%3E");
+}
+
+.clothes-name {
+    font-size: 0.8rem;
+    color: #5a3e2b;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.wear-badge {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.clothes-card:hover .wear-badge {
+    opacity: 1;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .dressup-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .model-area {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+    
+    .clothes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .clothes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .model-actions {
+        flex-direction: column;
+    }
+    
+    .shelf-title {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .shelf-tip {
+        margin-left: 0;
+    }
+}
+		
+        /* 虚拟扮装模块 */
+        .makeup-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .makeup-preview {
+            position: relative;
+            height: 500px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            background: white;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+        }
+        
+        #makeupCanvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .preview-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.2rem;
+            background: var(--light-color);
+        }
+        
+        .preview-placeholder i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .role-selection {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .role-btn {
+            flex: 1;
+            min-width: 100px;
+            background: white;
+            border: 2px solid #eee;
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .role-btn.active {
+            border-color: var(--primary-color);
+            background: rgba(42, 110, 63, 0.1);
+        }
+        
+        .role-btn img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .upload-section {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .upload-btn {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-width: 150px;
+        }
+        
+        .upload-btn:hover {
+            background: #1f5a32;
+        }
+        
+        .upload-btn.secondary {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+        }
+        
+        .upload-btn.secondary:hover {
+            background: #c1915e;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+		/* ========== 虚拟扮装全新设计样式 ========== */
+.makeup-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+/* 左侧舞台区域 */
+.makeup-stage {
+    position: relative;
+    background: #fef7e8;
+    border-radius: 32px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.stage-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: #f2e5d2;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255,255,240,0.8), 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.stage-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #f7ede3;
+}
+
+.preview-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(245, 235, 220, 0.92);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    border-radius: 28px;
+}
+
+.overlay-content {
+    text-align: center;
+    color: #b87c4a;
+}
+
+.overlay-content i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+.overlay-content p {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    font-family: 'Ma Shan Zheng', cursive;
+}
+
+.overlay-content span {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.stage-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding: 0 0.5rem;
+}
+
+.role-badge {
+    background: #e7d9cc;
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #5a3e2b;
+}
+
+.role-badge i {
+    color: var(--secondary-color);
+}
+
+.intensity-ring {
+    background: white;
+    padding: 0.3rem 1rem;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    gap: 0.5rem;
+    color: #7a5a3a;
+}
+
+/* 右侧妆造工坊 */
+.makeup-studio {
+    background: white;
+    border-radius: 32px;
+    padding: 1.5rem;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.studio-section {
+    margin-bottom: 2rem;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: #3c2a1f;
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 0.8rem;
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+}
+
+.section-label i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.role-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+}
+
+.role-card {
+    background: #fef7ef;
+    border-radius: 20px;
+    padding: 0.8rem 0.4rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #ffe3c9;
+}
+
+.role-card.active {
+    background: #fff0e0;
+    border-color: var(--secondary-color);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    transform: translateY(-3px);
+}
+
+.role-avatar {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 0.6rem;
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    border: 2px solid #e9cfb0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.role-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #4a3320;
+}
+
+.role-desc {
+    font-size: 0.7rem;
+    color: #b2865b;
+    margin-top: 0.2rem;
+}
+
+/* 上传区域 */
+.upload-area {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.upload-trigger, .camera-trigger {
+    flex: 1;
+    background: #faf3ea;
+    border: 1px dashed #dbbd9b;
+    border-radius: 60px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    color: #7a5a3e;
+}
+
+.upload-trigger:hover, .camera-trigger:hover {
+    background: #f5e5d4;
+    border-color: var(--secondary-color);
+}
+
+.upload-trigger i, .camera-trigger i {
+    font-size: 1.2rem;
+}
+
+.upload-trigger small {
+    font-size: 0.7rem;
+    font-weight: normal;
+    opacity: 0.7;
+}
+
+/* 控制滑块 */
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.control-item {
+    background: #fcf8f2;
+    padding: 0.8rem 1rem;
+    border-radius: 24px;
+}
+
+.control-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #4d3a2a;
+}
+
+.custom-slider {
+    width: 100%;
+    height: 4px;
+    -webkit-appearance: none;
+    background: #e3cfbb;
+    border-radius: 2px;
+    outline: none;
+}
+
+.custom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+/* 按钮组 */
+.action-group {
+    display: flex;
+    gap: 1rem;
+    margin: 1.8rem 0 1.2rem;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 0.75rem 0;
+    border-radius: 40px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: 0.2s;
+    border: none;
+    font-size: 0.9rem;
+}
+
+.primary-btn {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 8px rgba(42,110,63,0.2);
+}
+
+.primary-btn:hover {
+    background: #1f5a32;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: var(--secondary-color);
+    color: #2c1c0e;
+}
+
+.secondary-btn:hover {
+    background: #c1915e;
+    transform: translateY(-2px);
+}
+
+.outline-btn {
+    background: transparent;
+    border: 1px solid #dccbb8;
+    color: #5f4632;
+}
+
+.outline-btn:hover {
+    background: #f9f0e6;
+    border-color: var(--secondary-color);
+}
+
+/* 文化小笺 */
+.cultural-note {
+    background: #fdf5ea;
+    border-radius: 20px;
+    padding: 1rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    font-style: italic;
+    margin-top: 0.8rem;
+}
+
+.cultural-note i {
+    color: var(--secondary-color);
+    font-size: 1.4rem;
+    opacity: 0.7;
+}
+
+.cultural-note p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #6f543c;
+    margin: 0;
+}
+
+/* 模块头部新样式 */
+.module-header-modern {
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.module-icon-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.module-icon-title i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+.module-icon-title h2 {
+    font-size: 1.8rem;
+    margin: 0;
+    font-weight: 600;
+    color: #2f241b;
+}
+
+/* 响应式调整 */
+@media (max-width: 1024px) {
+    .makeup-layout {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+    }
+    .role-gallery {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .stage-frame {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+    .makeup-stage {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .role-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+    .action-group {
+        flex-direction: column;
+    }
+    .upload-area {
+        flex-direction: column;
+    }
+}
+		
+/* ========== PNG图片换装系统样式 ========== */
+.dressup-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 2rem;
+}
+
+/* 左侧模特区域 */
+.model-area {
+    background: #fef7e8;
+    border-radius: 32px;
+    padding: 1.5rem;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+
+.model-frame {
+    position: relative;
+    background: linear-gradient(145deg, #f5e5d4, #faeedc);
+    border-radius: 28px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: inset 0 0 0 2px rgba(255,255,240,0.8), 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.model-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff5e8;
+    border-radius: 20px;
+}
+
+.model-name-tag {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: rgba(42, 110, 63, 0.9);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(4px);
+}
+
+.model-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.action-btn-clear, .action-btn-save {
+    flex: 1;
+    padding: 0.7rem;
+    border-radius: 40px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-size: 0.9rem;
+}
+
+.action-btn-clear {
+    background: #f0e4d4;
+    color: #8b6b42;
+}
+
+.action-btn-clear:hover {
+    background: #e4d2bc;
+    transform: translateY(-2px);
+}
+
+.action-btn-save {
+    background: var(--primary-color);
+    color: white;
+}
+
+.action-btn-save:hover {
+    background: #1f5a32;
+    transform: translateY(-2px);
+}
+
+/* 当前穿戴列表 */
+.wearing-list {
+    background: white;
+    border-radius: 20px;
+    padding: 1rem;
+    border: 1px solid #f0e4d4;
+}
+
+.wearing-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid #f0e4d4;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.wearing-header i {
+    color: var(--secondary-color);
+}
+
+.wearing-items {
+    min-height: 80px;
+}
+
+.empty-wearing {
+    text-align: center;
+    color: #ccc;
+    font-size: 0.85rem;
+    padding: 1rem;
+}
+
+.wearing-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.8rem;
+    background: #fefaf5;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.wearing-item-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.wearing-item-info i {
+    width: 24px;
+    color: var(--secondary-color);
+}
+
+.wearing-item-remove {
+    background: none;
+    border: none;
+    color: #f44336;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+
+.wearing-item-remove:hover {
+    background: #ffebee;
+}
+
+/* 右侧衣橱 */
+.wardrobe-area {
+    background: #e8dccc;
+    border-radius: 32px;
+    padding: 1.5rem;
+    box-shadow: inset 0 0 0 2px rgba(255,250,220,0.6), 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.wardrobe-shelf {
+    background: #fdf5e6;
+    border-radius: 24px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #d4b88c;
+}
+
+.shelf-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #e8dccc;
+    font-weight: 600;
+    color: #5a3e2b;
+    flex-wrap: wrap;
+}
+
+.shelf-title i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.shelf-tip {
+    font-size: 0.7rem;
+    font-weight: normal;
+    color: #b87c4a;
+    margin-left: auto;
+}
+
+.clothes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.clothes-card {
+    background: #fffef7;
+    border-radius: 20px;
+    padding: 1rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid #f0e4d4;
+}
+
+.clothes-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+    box-shadow: 0 8px 20px rgba(212,165,116,0.2);
+}
+
+.clothes-card.active {
+    border-color: var(--primary-color);
+    background: #f0f7f0;
+}
+
+.clothes-preview {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 0.6rem;
+}
+
+.clothes-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.clothes-name {
+    font-size: 0.8rem;
+    color: #5a3e2b;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.wear-badge {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.clothes-card:hover .wear-badge {
+    opacity: 1;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .dressup-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .model-area {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+    
+    .clothes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .clothes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .model-actions {
+        flex-direction: column;
+    }
+    
+    .shelf-tip {
+        margin-left: 0;
+    }
+}
+		
+/* 唱腔体验模块 */
+        .singing-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .singing-interface {
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .lyrics-display-large {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .current-lyric {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pitch-indicator {
+            height: 50px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid var(--light-color);
+        }
+        
+        .pitch-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-color), #4caf50);
+            transition: width 0.3s ease;
+        }
+        
+        .recording-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .score-display h4 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        #singingScore {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .score-bar {
+            height: 20px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .score-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            transition: width 0.5s ease;
+        }
+        
+		/* ========== 唱腔体验全新设计样式 ========== */
+.singing-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+}
+
+/* 左侧唱段展示区 */
+.song-showcase {
+    background: linear-gradient(135deg, #fef7e8 0%, #faf0e0 100%);
+    border-radius: 28px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.song-artwork {
+    position: relative;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #d4a574, #b87c4a);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.song-artwork i {
+    font-size: 5rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.artwork-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.song-artwork:hover .artwork-overlay {
+    opacity: 1;
+}
+
+.play-hint {
+    color: white;
+    font-size: 0.9rem;
+    background: rgba(0,0,0,0.7);
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+}
+
+.song-info-panel h3 {
+    font-size: 1.3rem;
+    color: #3c2a1f;
+    margin-bottom: 0.8rem;
+}
+
+.song-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.song-from {
+    color: #b87c4a;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.song-difficulty {
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.song-difficulty.easy {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.song-difficulty.medium {
+    background: #fff3e0;
+    color: #ed6c02;
+}
+
+.song-difficulty.hard {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.song-duration {
+    color: #999;
+    font-size: 0.85rem;
+}
+
+.song-description {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: rgba(212,165,116,0.1);
+    border-radius: 16px;
+    margin-top: 1rem;
+}
+
+.song-description i {
+    color: var(--secondary-color);
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+}
+
+.song-description p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #666;
+    margin: 0;
+}
+
+/* 右侧演唱工坊 */
+.singing-studio {
+    background: white;
+    border-radius: 28px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.selector-section {
+    margin-bottom: 1.8rem;
+}
+
+.section-label-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #5a3e2b;
+}
+
+.song-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.song-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #fefaf5;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #f0e4d4;
+}
+
+.song-card.active {
+    background: #fff7ef;
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 12px rgba(212,165,116,0.2);
+}
+
+.song-card:hover {
+    transform: translateX(5px);
+    border-color: var(--secondary-color);
+}
+
+.song-icon {
+    width: 48px;
+    height: 48px;
+    background: #e8dccc;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b87c4a;
+    font-size: 1.2rem;
+}
+
+/* 唱段卡片图片样式 */
+.song-icon-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.song-icon-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 左侧艺术图样式 */
+.song-artwork {
+    position: relative;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #d4a574, #b87c4a);
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.song-artwork img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 如果图片加载失败，显示备用样式 */
+.song-artwork img:error,
+.song-icon-img img:error {
+    opacity: 0.6;
+}		
+		
+.song-info {
+    flex: 1;
+}
+
+.song-name {
+    font-weight: 600;
+    color: #3c2a1f;
+    margin-bottom: 0.2rem;
+}
+
+.song-sub {
+    font-size: 0.75rem;
+    color: #999;
+}
+
+.song-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.song-badge.easy {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.song-badge.medium {
+    background: #fff3e0;
+    color: #ed6c02;
+}
+
+.song-badge.hard {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* 歌词区域 */
+.lyrics-pavilion {
+    margin: 1.5rem 0;
+}
+
+.lyrics-screen {
+    background: #faf3ea;
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.lyrics-scroll p {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+    transition: all 0.3s;
+    color: #999;
+}
+
+.lyrics-scroll p.active-line {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+// ========== 试听功能 ========== // 
+/* 播放脉冲动画 */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(212, 165, 116, 0.7);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(212, 165, 116, 0);
+        transform: scale(1.02);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(212, 165, 116, 0);
+        transform: scale(1);
+    }
+}
+
+.song-artwork {
+    /* 确保原有样式存在 */
+    transition: all 0.3s;
+}
+
+.song-artwork:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}		
+		
+/* 音高指示器 */
+.pitch-meter {
+    background: #f5efe8;
+    border-radius: 16px;
+    padding: 1rem;
+}
+
+.pitch-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.85rem;
+    color: #5a3e2b;
+}
+
+.pitch-bar-container {
+    height: 40px;
+    background: #e0d3c4;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.pitch-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff9800, #ff5722);
+    transition: width 0.1s linear;
+}
+
+.pitch-reference {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #999;
+}
+
+/* 录音控制台 */
+.recording-console {
+    margin: 1.5rem 0;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.record-btn {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 40px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-size: 0.9rem;
+    min-width: 100px;
+}
+
+/* 评分面板 */
+.score-panel {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1rem;
+    background: #fefaf5;
+    border-radius: 20px;
+}
+
+.score-circle {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.score-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.score-ring-fill {
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.score-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.score-number span:first-child {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.score-unit {
+    font-size: 0.7rem;
+    color: #999;
+}
+
+.score-feedback-area {
+    flex: 1;
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.score-feedback-area i {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.score-feedback-area p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.3;
+}
+
+/* 演唱小贴士 */
+.vocal-tips {
+    background: #f5efe8;
+    border-radius: 20px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.tips-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #5a3e2b;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+}
+
+.tip-item {
+    text-align: center;
+    padding: 0.6rem;
+    background: white;
+    border-radius: 12px;
+}
+
+.tip-item i {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 0.3rem;
+}
+
+.tip-item span {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #3c2a1f;
+}
+
+.tip-item small {
+    font-size: 0.7rem;
+    color: #999;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .singing-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .song-showcase {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .control-buttons {
+        flex-direction: column;
+    }
+    
+    .record-btn {
+        width: 100%;
+    }
+    
+    .score-panel {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+}
+		
+/* ========== 知识问答全新设计样式 ========== */
+.quiz-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+}
+
+/* 左侧主区域 */
+.quiz-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* 进度卡片 - 添加背景图片 */
+.quiz-progress-card {
+    background: linear-gradient(135deg, rgba(255, 235, 200, 0.25), rgba(255, 225, 180, 0.35)), url('images/首页1.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 24px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+}
+		
+.progress-ring {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    backdrop-filter: blur(4px);
+}
+
+.progress-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-circle-fill {
+    stroke-dasharray: 339;
+    stroke-dashoffset: 339;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.progress-text span:first-child {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.progress-info {
+    display: flex;
+    gap: 1.5rem;
+    flex: 1;
+}
+
+.score-badge, .completion-badge {
+    background: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.score-badge i, .completion-badge i {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+}
+
+.score-badge span, .completion-badge span {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.score-badge strong, .completion-badge strong {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin: 0 0.2rem;
+}
+
+/* 题目卡片 */
+.question-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid #f0e4d4;
+}
+
+.question-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--light-color);
+    padding: 0.3rem 1rem;
+    border-radius: 30px;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--primary-color);
+}
+
+.question-text {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+/* 选项网格 */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.option-btn {
+    background: white;
+    border: 2px solid #f0e4d4;
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    color: var(--dark-color);
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212,165,116,0.2);
+}
+
+.option-btn.correct {
+    background: #e8f5e9;
+    border-color: #4caf50;
+    color: #2e7d32;
+}
+
+.option-btn.correct::before {
+    content: "✓ ";
+    font-weight: bold;
+}
+
+.option-btn.incorrect {
+    background: #ffebee;
+    border-color: #f44336;
+    color: #c62828;
+    text-decoration: line-through;
+}
+
+.option-btn.incorrect::before {
+    content: "✗ ";
+    font-weight: bold;
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* 反馈区域 */
+.feedback-area {
+    background: #f8f5f0;
+    border-radius: 20px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.feedback-icon i {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.feedback-text p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+.feedback-area.correct {
+    background: #e8f5e9;
+    border-left: 4px solid #4caf50;
+}
+
+.feedback-area.correct .feedback-icon i {
+    color: #4caf50;
+}
+
+.feedback-area.incorrect {
+    background: #ffebee;
+    border-left: 4px solid #f44336;
+}
+
+.feedback-area.incorrect .feedback-icon i {
+    color: #f44336;
+}
+
+/* 操作按钮 */
+.quiz-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.quiz-btn {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 40px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-size: 1rem;
+}
+
+.next-btn {
+    background: var(--primary-color);
+    color: white;
+}
+
+.next-btn:hover:not(:disabled) {
+    background: #1f5a32;
+    transform: translateY(-2px);
+}
+
+.next-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.restart-btn {
+    background: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.restart-btn:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* 右侧侧边栏 */
+.quiz-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.stats-panel {
+    background: white;
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.stats-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #f0e4d4;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.stats-header i {
+    color: var(--secondary-color);
+}
+
+.stats-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.correct-icon {
+    background: #e8f5e9;
+    color: #4caf50;
+}
+
+.wrong-icon {
+    background: #ffebee;
+    color: #f44336;
+}
+
+.rate-icon {
+    background: #e3f2fd;
+    color: #2196f3;
+}
+
+.stat-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--dark-color);
+}
+
+.stat-unit {
+    font-size: 0.8rem;
+    color: #999;
+    margin-left: 0.2rem;
+}
+
+/* 知识卡片 */
+.knowledge-card {
+    background: linear-gradient(135deg, #fef7e8 0%, #faf0e0 100%);
+    border-radius: 24px;
+    padding: 1.2rem;
+}
+
+.knowledge-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.knowledge-header i {
+    font-size: 1.2rem;
+}
+
+.knowledge-content p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #5a3e2b;
+}
+
+/* 进度列表 */
+.progress-list {
+    background: white;
+    border-radius: 24px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.progress-list-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.question-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.question-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f0e4d4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.question-dot.current {
+    background: var(--secondary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.question-dot.correct {
+    background: #4caf50;
+    color: white;
+}
+
+.question-dot.incorrect {
+    background: #f44336;
+    color: white;
+}
+
+.question-dot.unanswered {
+    background: #f0e4d4;
+    color: #999;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .quiz-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .quiz-sidebar {
+        order: -1;
+    }
+    
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quiz-progress-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .progress-info {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .question-text {
+        font-size: 1.2rem;
+    }
+}
+/* ======================
+   页面头部背景图片
+====================== */
+.page-header {
+    position: relative;
+    background: url('images/戏趣.png') center/cover no-repeat;
+    color: white;
+    padding: 4rem 0;
+    overflow: hidden;
+}
+
+/* 深色遮罩层，让文字更清晰 */
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.2); /* 半透明黑色遮罩 */
+    z-index: 1;
+}
+
+/* 确保内容在遮罩层上方 */
+.page-header .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* 文字阴影增强可读性 */
+.page-title {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.page-subtitle {
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <i class="fas fa-theater-masks"></i>
+            <span>黄梅戏数字艺术馆</span>
+        </a>
+        
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-home"></i> 首页
+            </a>
+            <a href="history.html" class="nav-link">
+                <i class="fas fa-history"></i> 戏源
+            </a>
+            <a href="art.html" class="nav-link">
+                <i class="fas fa-music"></i> 戏韵
+            </a>
+            <a href="shows.html" class="nav-link">
+                <i class="fas fa-play"></i> 戏目
+            </a>
+            <a href="costume.html" class="nav-link">
+                <i class="fas fa-tshirt"></i> 戏衣
+            </a>
+            <a href="interactive.html" class="nav-link">
+                <i class="fas fa-gamepad"></i> 戏趣
+            </a>
+        </div>
+        
+        <div class="nav-actions">
+            <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- 搜索框 -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="搜索剧目、唱段或艺术家...">
+        <button class="search-close" id="searchClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+// 导航脚本 - 自动设置当前页面高亮
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    // 设置当前页面高亮
+    navLinks.forEach(link => {
+        const linkPage = link.getAttribute('data-page') || link.getAttribute('href');
+        if (linkPage === currentPage || 
+            (currentPage === '' && linkPage === 'index.html') ||
+            (currentPage === 'index.html' && linkPage === 'index.html')) {
+            link.classList.add('active');
+        }
+    });
+    
+    // 移动端菜单切换
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+    }
+    
+    // 搜索功能
+    if (searchBtn && searchOverlay) {
+        searchBtn.addEventListener('click', () => {
+            searchOverlay.style.display = 'flex';
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.focus();
+        });
+    }
+    
+    if (searchClose && searchOverlay) {
+        searchClose.addEventListener('click', () => {
+            searchOverlay.style.display = 'none';
+        });
+    }
+    
+    // 点击搜索框外部关闭
+    if (searchOverlay) {
+        searchOverlay.addEventListener('click', (e) => {
+            if (e.target === searchOverlay) {
+                searchOverlay.style.display = 'none';
+            }
+        });
+    }
+});
+</script>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">戏·趣</h1>
+            <p class="page-subtitle">互动体验黄梅戏的独特魅力</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-nav">
+                <a href="index.html">首页</a>
+                <span>/</span>
+                <span>互动体验</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="page-content">
+        <div class="container">
+            <!-- 互动选择 -->
+            <div class="interactive-choices">
+                <div class="choice-card active" data-module="makeup">
+                    <div class="choice-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>虚拟扮装</h3>
+                    <p>上传照片，体验传统戏曲妆容</p>
+                    <span class="tag">热门</span>
+                </div>
+                <div class="choice-card" data-module="singing">
+                    <div class="choice-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>唱腔体验</h3>
+                    <p>跟着学唱经典黄梅戏唱段</p>
+                    <span class="tag">新功能</span>
+                </div>
+                <div class="choice-card" data-module="quiz">
+                    <div class="choice-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>戏曲知识问答</h3>
+                    <p>测试你的黄梅戏知识水平</p>
+                    <span class="tag">趣味</span>
+                </div>
+            </div>
+
+            <!-- 虚拟扮装模块 - PNG图片换装版 -->
+            <div class="interactive-module active" id="makeupModule">
+                <div class="module-header-modern">
+                    <div class="module-icon-title">
+                        <i class="fas fa-tshirt"></i>
+                        <h2>虚拟衣橱 · 霓裳羽衣</h2>
+                    </div>
+                    <p class="module-description">点击右侧服饰，为模特穿戴戏曲行头。凤冠霞帔，云肩水袖，体验传统戏曲服饰之美。</p>
+                </div>
+
+                <div class="dressup-layout">
+                    <!-- 左侧：模特展示区 -->
+                    <div class="model-area">
+                        <div class="model-frame">
+                            <canvas id="modelCanvas" width="400" height="500" class="model-canvas"></canvas>
+                            <div class="model-name-tag">
+                                <i class="fas fa-heart"></i>
+                                <span>戏曲模特</span>
+                            </div>
+                        </div>
+                        <div class="model-actions">
+                            <button id="clearAllClothes" class="action-btn-clear">
+                                <i class="fas fa-eraser"></i> 卸妆卸衣
+                            </button>
+                            <button id="saveOutfit" class="action-btn-save">
+                                <i class="fas fa-camera-retro"></i> 保存造型
+                            </button>
+                        </div>
+                        <div class="wearing-list" id="wearingList">
+                            <div class="wearing-header">
+                                <i class="fas fa-tag"></i>
+                                <span>当前穿戴</span>
+                            </div>
+                            <div class="wearing-items" id="wearingItems">
+                                <p class="empty-wearing">暂无服饰，点击右侧衣橱穿戴</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：衣橱区 -->
+                    <div class="wardrobe-area">
+                        <!-- 头饰区 -->
+                        <div class="wardrobe-shelf">
+                            <div class="shelf-title">
+                                <i class="fas fa-crown"></i>
+                                <span>头饰 · 凤冠点翠</span>
+                                <span class="shelf-tip">点击穿戴，新头饰会替换旧的</span>
+                            </div>
+                            <div class="clothes-grid">
+                                <div class="clothes-card" data-type="headwear" data-id="phoenix-crown" data-name="凤冠">
+                                    <div class="clothes-preview">
+                                        <img src="images/phoenix-crown.png" alt="凤冠" onerror="this.src='https://via.placeholder.com/70x70/d4af37/ffffff?text=凤冠'">
+                                    </div>
+                                    <div class="clothes-name">凤冠</div>
+                                    <button class="wear-badge">穿戴</button>
+                                </div>
+                                <div class="clothes-card" data-type="headwear" data-id="flower-headpiece" data-name="花旦头面">
+                                    <div class="clothes-preview">
+                                        <img src="images/flower-headpiece.png" alt="花旦头面" onerror="this.src='https://via.placeholder.com/70x70/ffb6c1/ffffff?text=花旦头面'">
+                                    </div>
+                                    <div class="clothes-name">花旦头面</div>
+                                    <button class="wear-badge">穿戴</button>
+                                </div>
+                                <div class="clothes-card" data-type="headwear" data-id="phoenix-hairpin" data-name="凤钗">
+                                    <div class="clothes-preview">
+                                        <img src="images/phoenix-hairpin.png" alt="凤钗" onerror="this.src='https://via.placeholder.com/70x70/e8b86b/ffffff?text=凤钗'">
+                                    </div>
+                                    <div class="clothes-name">绒花发饰</div>
+                                    <button class="wear-badge">穿戴</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 服饰区 -->
+                        <div class="wardrobe-shelf">
+                            <div class="shelf-title">
+                                <i class="fas fa-scarf"></i>
+                                <span>服饰 · 霞帔云肩</span>
+                                <span class="shelf-tip">点击穿戴，可叠加搭配</span>
+                            </div>
+                            <div class="clothes-grid">
+                                <div class="clothes-card" data-type="clothing" data-id="xiapei" data-name="霞帔">
+                                    <div class="clothes-preview">
+                                        <img src="images/xiapei.png" alt="霞帔" onerror="this.src='https://via.placeholder.com/70x70/d49c6c/ffffff?text=霞帔'">
+                                    </div>
+                                    <div class="clothes-name">霞帔</div>
+                                    <button class="wear-badge">穿戴</button>
+                                </div>
+                                <div class="clothes-card" data-type="clothing" data-id="yunjian" data-name="云肩">
+                                    <div class="clothes-preview">
+                                        <img src="images/yunjian.png" alt="云肩" onerror="this.src='https://via.placeholder.com/70x70/c49a6c/ffffff?text=云肩'">
+                                    </div>
+                                    <div class="clothes-name">云肩</div>
+                                    <button class="wear-badge">穿戴</button>
+                                </div>
+                                <div class="clothes-card" data-type="clothing" data-id="gongzhuang" data-name="宫装">
+                                    <div class="clothes-preview">
+                                        <img src="images/gongzhuang.png" alt="宫装" onerror="this.src='https://via.placeholder.com/70x70/b87c4a/ffffff?text=宫装'">
+                                    </div>
+                                    <div class="clothes-name">宫装</div>
+                                    <button class="wear-badge">穿戴</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 配饰区 -->
+                        <div class="wardrobe-shelf">
+                            <div class="shelf-title">
+                                <i class="fas fa-hand-peace"></i>
+                                <span>配饰 · 水袖扇子</span>
+                                <span class="shelf-tip">团扇和玉佩只能选其一</span>
+                            </div>
+                            <div class="clothes-grid">
+                                <div class="clothes-card" data-type="accessory" data-id="sleeve" data-name="水袖">
+                                    <div class="clothes-preview">
+                                        <img src="images/sleeve.png" alt="水袖" onerror="this.src='https://via.placeholder.com/70x70/9cb4d4/ffffff?text=水袖'">
+                                    </div>
+                                    <div class="clothes-name">水袖</div>
+                                    <button class="wear-badge">穿戴</button>
+                                </div>
+                                <div class="clothes-card" data-type="accessory" data-id="fan" data-name="团扇">
+                                    <div class="clothes-preview">
+                                        <img src="images/fan.png" alt="团扇" onerror="this.src='https://via.placeholder.com/70x70/e8b86b/ffffff?text=团扇'">
+                                    </div>
+                                    <div class="clothes-name">团扇</div>
+                                    <button class="wear-badge">穿戴</button>
+                                </div>
+                                <div class="clothes-card" data-type="accessory" data-id="jade" data-name="玉佩">
+                                    <div class="clothes-preview">
+                                        <img src="images/jade.png" alt="玉佩" onerror="this.src='https://via.placeholder.com/70x70/6b8e6b/ffffff?text=玉佩'">
+                                    </div>
+                                    <div class="clothes-name">折扇</div>
+                                    <button class="wear-badge">穿戴</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 唱腔体验模块 - 全新设计 -->
+            <div class="interactive-module" id="singingModule">
+                <div class="module-header-modern">
+                    <div class="module-icon-title">
+                        <i class="fas fa-microphone-alt"></i>
+                        <h2>唱腔体验 · 声入人心</h2>
+                    </div>
+                    <p class="module-description">跟随经典旋律，轻启朱唇，体验黄梅戏婉转悠扬的唱腔之美。AI智能评分，助你步步精进。</p>
+                </div>
+
+                <div class="singing-layout">
+<!-- 左侧：唱段展示区 -->
+
+<div class="song-showcase">
+    <div class="song-artwork" id="songArtwork">
+        <img id="artworkImage" src="images/tianxianpei-big.jpg" alt="天仙配" onerror="this.src='https://via.placeholder.com/300x300/d4a574/ffffff?text=天仙配'">
+        <div class="artwork-overlay">
+            <span class="play-hint">点击试听</span>
+        </div>
+    </div>
+    <div class="song-info-panel">
+        <h3 id="currentSongTitle">树上的鸟儿成双对</h3>
+        <div class="song-meta">
+            <span class="song-from">《天仙配》</span>
+            <span class="song-difficulty easy">简单</span>
+            <span class="song-duration">3:45</span>
+        </div>
+        <div class="song-description">
+            <i class="fas fa-quote-left"></i>
+            <p>董永与七仙女的对唱，旋律优美，朗朗上口，是黄梅戏最具代表性的唱段之一。</p>
+        </div>
+    </div>
+</div>
+
+ <!-- 右侧：演唱工坊 -->
+                    <div class="singing-studio">
+                        <!-- 唱段选择器 -->
+                        <div class="selector-section">
+                            <div class="section-label-mini">
+                                <i class="fas fa-list-music"></i>
+                                <span>经典唱段</span>
+                            </div>
+<div class="song-selector">
+    <div class="song-card active" data-song="birds">
+        <div class="song-icon-img">
+            <img src="images/tianxianpei.jpg" alt="天仙配" onerror="this.src='https://via.placeholder.com/48x48/d4a574/ffffff?text=天仙配'">
+        </div>
+        <div class="song-info">
+            <div class="song-name">树上的鸟儿成双对</div>
+            <div class="song-sub">《天仙配》· 对唱</div>
+        </div>
+        <div class="song-badge easy">简单</div>
+    </div>
+    <div class="song-card" data-song="zhuangyuan">
+        <div class="song-icon-img">
+            <img src="images/nvfuma.jpg" alt="女驸马" onerror="this.src='https://via.placeholder.com/48x48/b87c4a/ffffff?text=女驸马'">
+        </div>
+        <div class="song-info">
+            <div class="song-name">谁料皇榜中状元</div>
+            <div class="song-sub">《女驸马》· 冯素珍</div>
+        </div>
+        <div class="song-badge medium">中等</div>
+    </div>
+    <div class="song-card" data-song="happiness">
+        <div class="song-icon-img">
+            <img src="images/niulangzhinv.jpg" alt="牛郎织女" onerror="this.src='https://via.placeholder.com/48x48/d49c6c/ffffff?text=牛郎织女'">
+        </div>
+        <div class="song-info">
+            <div class="song-name">到底人间欢乐多</div>
+            <div class="song-sub">《牛郎织女》· 织女</div>
+        </div>
+        <div class="song-badge hard">进阶</div>
+    </div>
+</div>
+                        </div>
+
+                        <!-- 歌词与演唱区 -->
+                        <div class="lyrics-pavilion">
+                            <div class="lyrics-screen">
+                                <div class="lyrics-scroll" id="lyricsScroll">
+                                    <p id="currentLyricLine" class="active-line">树上的鸟儿成双对</p>
+                                    <p id="nextLyricLine">绿水青山带笑颜</p>
+                                </div>
+                            </div>
+                            
+                            <!-- 音高指示器 -->
+                            <div class="pitch-meter">
+                                <div class="pitch-label">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>音准指示器</span>
+                                </div>
+                                <div class="pitch-bar-container">
+                                    <div class="pitch-bar" id="pitchBar"></div>
+                                </div>
+                                <div class="pitch-reference">
+                                    <span class="pitch-target">目标音高</span>
+                                    <span class="pitch-current" id="pitchCurrent">——</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 录音控制台 -->
+                        <div class="recording-console">
+                            <div class="control-buttons">
+                                <button id="startRecord" class="record-btn primary-btn">
+                                    <i class="fas fa-circle"></i>
+                                    <span>开始录音</span>
+                                </button>
+                                <button id="stopRecord" class="record-btn outline-btn" disabled>
+                                    <i class="fas fa-stop"></i>
+                                    <span>停止录音</span>
+                                </button>
+                                <button id="playBack" class="record-btn secondary-btn" disabled>
+                                    <i class="fas fa-play"></i>
+                                    <span>回放</span>
+                                </button>
+                                <button id="compare" class="record-btn outline-btn" disabled>
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <span>对比原唱</span>
+                                </button>
+                            </div>
+                            
+                            <!-- 评分面板 -->
+                            <div class="score-panel">
+                                <div class="score-circle">
+                                    <svg class="score-ring" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="#f0f0f0" stroke-width="8"/>
+                                        <circle class="score-ring-fill" cx="50" cy="50" r="45" fill="none" stroke="#2a6e3f" stroke-width="8" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/>
+                                    </svg>
+                                    <div class="score-number">
+                                        <span id="singingScore">0</span>
+                                        <span class="score-unit">分</span>
+                                    </div>
+                                </div>
+                                <div class="score-feedback-area">
+                                    <i class="fas fa-comment-dots"></i>
+                                    <p id="scoreComment">等待你的声音，准备就绪</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+				<!-- 在唱腔体验模块的最后添加隐藏音频元素 -->
+				<audio id="audioPlayer" style="display: none;"></audio>
+            </div>
+
+            <!-- 知识问答模块 - 全新设计 -->
+            <div class="interactive-module" id="quizModule">
+                <div class="module-header-modern">
+                    <div class="module-icon-title">
+                        <i class="fas fa-brain"></i>
+                        <h2>知识问答 · 梨园闯关</h2>
+                    </div>
+                    <p class="module-description">测试你对黄梅戏的了解程度，挑战戏曲知识达人！每答对一题得10分，满分100分。</p>
+                </div>
+
+                <div class="quiz-layout">
+                    <!-- 左侧：答题主区域 -->
+                    <div class="quiz-main">
+                        <!-- 进度卡片 -->
+                        <div class="quiz-progress-card">
+                            <div class="progress-ring">
+                                <svg class="progress-svg" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="54" fill="none" stroke="#f0e4d4" stroke-width="8"/>
+                                    <circle class="progress-circle-fill" cx="60" cy="60" r="54" fill="none" stroke="#2a6e3f" stroke-width="8" stroke-linecap="round"/>
+                                </svg>
+                                <div class="progress-text">
+                                    <span id="currentQuestionNum">1</span>
+                                    <span>/10</span>
+                                </div>
+                            </div>
+                            <div class="progress-info">
+                                <div class="score-badge">
+                                    <i class="fas fa-star"></i>
+                                    <span>当前得分</span>
+                                    <strong id="quizScore">0</strong>
+                                    <span>分</span>
+                                </div>
+                                <div class="completion-badge">
+                                    <i class="fas fa-chart-simple"></i>
+                                    <span>完成进度</span>
+                                    <strong id="completionPercent">0</strong>
+                                    <span>%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 题目卡片 -->
+                        <div class="question-card">
+                            <div class="question-tag">
+                                <i class="fas fa-question-circle"></i>
+                                <span>第 <span id="currentQuestionIndex">1</span> 题</span>
+                            </div>
+                            <div class="question-text" id="questionText">
+                                黄梅戏起源于哪个省份？
+                            </div>
+                        </div>
+
+                        <!-- 选项区域 -->
+                        <div class="options-grid" id="optionsGrid">
+                            <button class="option-btn" data-correct="true">湖北省</button>
+                            <button class="option-btn" data-correct="false">安徽省</button>
+                            <button class="option-btn" data-correct="false">江苏省</button>
+                            <button class="option-btn" data-correct="false">江西省</button>
+                        </div>
+
+                        <!-- 反馈区域 -->
+                        <div class="feedback-area" id="quizFeedbackArea">
+                            <div class="feedback-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="feedback-text">
+                                <p id="feedbackMessage">选择答案，看看你的戏曲知识储备如何</p>
+                            </div>
+                        </div>
+
+                        <!-- 操作按钮 -->
+                        <div class="quiz-actions">
+                            <button id="nextQuestion" class="quiz-btn next-btn" disabled>
+                                <i class="fas fa-arrow-right"></i>
+                                <span>下一题</span>
+                            </button>
+                            <button id="restartQuiz" class="quiz-btn restart-btn">
+                                <i class="fas fa-rotate-right"></i>
+                                <span>重新开始</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：统计面板 -->
+                    <div class="quiz-sidebar">
+                        <div class="stats-panel">
+                            <div class="stats-header">
+                                <i class="fas fa-chart-pie"></i>
+                                <span>答题统计</span>
+                            </div>
+                            <div class="stats-content">
+                                <div class="stat-item">
+                                    <div class="stat-icon correct-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-label">正确</span>
+                                        <span class="stat-value" id="correctCount">0</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon wrong-icon">
+                                        <i class="fas fa-times-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-label">错误</span>
+                                        <span class="stat-value" id="incorrectCount">0</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon rate-icon">
+                                        <i class="fas fa-percent"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-label">正确率</span>
+                                        <span class="stat-value" id="accuracyRate">0</span>
+                                        <span class="stat-unit">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 知识卡片 -->
+                        <div class="knowledge-card">
+                            <div class="knowledge-header">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>黄梅戏小百科</span>
+                            </div>
+                            <div class="knowledge-content" id="knowledgeTip">
+                                <p>黄梅戏起源于湖北省黄梅县，发展壮大于安徽省安庆市，是中国五大戏曲剧种之一。</p>
+                            </div>
+                        </div>
+
+                        <!-- 答题进度列表 -->
+                        <div class="progress-list">
+                            <div class="progress-list-header">
+                                <i class="fas fa-list-check"></i>
+                                <span>答题进度</span>
+                            </div>
+                            <div class="question-dots" id="questionDots">
+                                <!-- 动态生成10个进度点 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-horizontal">
+    <div class="container">
+        <!-- 第一行：主要信息 -->
+        <div class="footer-main">
+            <!-- 左侧：网站品牌 -->
+            <div class="footer-brand">
+                <i class="fas fa-theater-masks"></i>
+                <div class="brand-text">
+                    <h4>黄梅戏数字艺术馆</h4>
+                    <p>非物质文化遗产数字化展示</p>
+                </div>
+            </div>
+            
+            <!-- 中部：核心链接 -->
+            <div class="footer-nav">
+                <a href="index.html" title="首页">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="history.html" title="历史">
+                    <i class="fas fa-history"></i>
+                    <span>戏源</span>
+                </a>
+                <a href="art.html" title="艺术">
+                    <i class="fas fa-music"></i>
+                    <span>戏韵</span>
+                </a>
+                <a href="shows.html" title="剧目">
+                    <i class="fas fa-play"></i>
+                    <span>戏目</span>
+                </a>
+                <a href="costume.html" title="服饰">
+                    <i class="fas fa-tshirt"></i>
+                    <span>戏衣</span>
+                </a>
+                <a href="interactive.html" title="互动">
+                    <i class="fas fa-gamepad"></i>
+                    <span>戏趣</span>
+                </a>
+            </div>
+            
+            <!-- 右侧：毕业项目标识 -->
+            <div class="footer-project">
+                <div class="project-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>毕业设计</span>
+                </div>
+                <div class="project-info">
+                    <p>2026 · 数字媒体技术</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二行：版权信息 -->
+        <div class="footer-copyright">
+            <div class="copyright-text">
+                <p>
+                    &copy; 2026 黄梅戏数字艺术馆 版权所有 | 
+                    <span class="copyright-sub">本网站为毕业设计作品，部分内容来源于公开资料</span>
+                </p>
+            </div>
+            <div class="copyright-links">
+                <a href="javascript:void(0)" onclick="showDesigner()"></a>
+                <span class="separator"></span>
+                <a href="javascript:void(0)" onclick="showSchool()"></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+function showDesigner() {
+    alert("项目设计者：张三\n学号：2024XXXXXX\n专业：计算机科学与技术\n邮箱：student@example.com");
+}
+
+function showSchool() {
+    alert("毕业院校：XX大学\n学院：计算机科学与技术学院\n指导老师：李教授");
+}
+</script>
+
+<style>
+/* 横版页脚样式 */
+.footer-horizontal {
+    background: var(--dark-color);
+    color: white;
+    padding: 2rem 0 1rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 品牌区域 */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 200px;
+}
+
+.footer-brand i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.brand-text h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 0 0.3rem 0;
+    color: white;
+}
+
+.brand-text p {
+    font-size: 0.85rem;
+    color: #ccc;
+
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* 导航区域 */
+.footer-nav {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+    max-width: 600px;
+}
+
+.footer-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #ccc;
+    transition: all 0.3s ease;
+    min-width: 50px;
+}
+
+.footer-nav a:hover {
+    color: white;
+    transform: translateY(-3px);
+}
+
+.footer-nav i {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.footer-nav span {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* 项目信息区域 */
+.footer-project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 150px;
+}
+
+.project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212, 165, 116, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+.project-badge i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.project-badge span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.project-info p {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0;
+    text-align: right;
+}
+
+/* 版权信息区域 */
+.footer-copyright {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.copyright-text p {
+    font-size: 0.85rem;
+    color: #999;
+    margin: 0;
+}
+
+.copyright-sub {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.copyright-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.copyright-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.copyright-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.separator {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .footer-nav {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .footer-nav {
+        order: 3;
+        width: 100%;
+        gap: 1rem;
+    }
+    
+    .footer-project {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .footer-copyright {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .copyright-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-nav {
+        gap: 0.8rem;
+    }
+    
+    .footer-nav a {
+        min-width: 45px;
+    }
+    
+    .footer-nav i {
+        font-size: 1.1rem;
+    }
+    
+    .footer-nav span {
+        font-size: 0.8rem;
+    }
+    
+    .copyright-text p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+}
+
+/* 动画效果 */
+.footer-nav a {
+    position: relative;
+}
+
+.footer-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.footer-nav a:hover::after {
+    width: 70%;
+}
+
+/* 打印样式 */
+@media print {
+    .footer-horizontal {
+        display: none;
+    }
+}
+</style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 加载导航和页脚
+            fetch('nav.html')
+                .then(r => r.text())
+                .then(html => {
+                    document.getElementById('navbar-container').innerHTML = html;
+                    // 设置当前页面高亮
+                    setTimeout(() => {
+                        const links = document.querySelectorAll('.nav-link');
+                        links.forEach(link => {
+                            if (link.getAttribute('href') === 'interactive.html') {
+                                link.classList.add('active');
+                            }
+                        });
+                    }, 100);
+                });
+
+            fetch('footer.html')
+                .then(r => r.text())
+                .then(html => {
+                    document.getElementById('footer-container').innerHTML = html;
+                });
+
+            // 模块切换功能
+            const choiceCards = document.querySelectorAll('.choice-card');
+            const modules = document.querySelectorAll('.interactive-module');
+            
+            choiceCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const moduleId = this.dataset.module + 'Module';
+                    
+                    // 更新卡片状态
+                    choiceCards.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 切换模块显示
+                    modules.forEach(module => {
+                        module.classList.remove('active');
+                        if (module.id === moduleId) {
+                            module.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // ========== PNG图片换装系统 ==========
+            const modelCanvas = document.getElementById('modelCanvas');
+            const ctx = modelCanvas.getContext('2d');
+            
+            // 存储已加载的图片
+            let modelImage = null;
+            let clothesImages = {};
+            
+            // 当前穿戴的服饰
+            let currentOutfit = {
+                headwear: null,      // 头饰（只能一件）
+                clothing: [],        // 服饰（可叠加）
+                accessories: []      // 配饰（可叠加）
+            };
+            
+            // 服饰坐标配置（以400x500画布为基准）
+            const clothesPositions = {
+                // 头饰位置
+                'phoenix-crown': { x: 160, y: 30, width: 180, height: 150 },
+                'flower-headpiece': { x: 155, y: 40, width: 190, height: 150 },
+                'phoenix-hairpin': { x: 280, y: 55, width: 50, height: 80, rotate: -30 },
+                // 服饰位置
+                'xiapei': { x: 200, y: 200, width: 100, height: 180 },
+                'yunjian': { x: 165, y: 200, width: 165, height: 100 },
+                'gongzhuang': { x: 145, y: 135, width: 210, height: 300 },
+                // 配饰位置
+                'sleeve': { x: 20, y: 280, width: 450, height: 120 },
+                'fan': { x: 350, y: 250, width: 80, height: 90 ,rotate: 30},
+                'jade': { x: 350, y: 250, width: 80, height: 90 ,rotate: 30}
+            };
+            
+            // 加载模特图片
+            function loadModelImage() {
+                return new Promise((resolve, reject) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        modelImage = img;
+                        renderOutfit();
+                        resolve();
+                    };
+                    img.onerror = () => {
+                        console.error('模特图片加载失败，使用备用绘制');
+                        drawFallbackModel();
+                        resolve();
+                    };
+                    img.src = 'images/model.png';
+                });
+            }
+            
+            // 加载服饰图片
+            function loadClothesImage(itemId) {
+                return new Promise((resolve) => {
+                    if (clothesImages[itemId]) {
+                        resolve(clothesImages[itemId]);
+                        return;
+                    }
+                    const img = new Image();
+                    img.onload = () => {
+                        clothesImages[itemId] = img;
+                        resolve(img);
+                    };
+                    img.onerror = () => {
+                        console.error(`服饰图片加载失败: ${itemId}`);
+                        resolve(null);
+                    };
+                    img.src = `images/${itemId}.png`;
+                });
+            }
+            
+            // 备用绘制（如果模特图片加载失败）
+            function drawFallbackModel() {
+                ctx.clearRect(0, 0, 400, 500);
+                // 绘制简单的Q版模特
+                ctx.fillStyle = '#ffddbb';
+                ctx.beginPath();
+                ctx.arc(200, 150, 70, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#f5d0a9';
+                ctx.beginPath();
+                ctx.ellipse(200, 280, 70, 100, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#4a2c1a';
+                ctx.beginPath();
+                ctx.ellipse(200, 100, 35, 30, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#5a3a2a';
+                ctx.beginPath();
+                ctx.arc(170, 145, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(230, 145, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffb6c1';
+                ctx.beginPath();
+                ctx.ellipse(160, 165, 10, 6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(240, 165, 10, 6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(200, 180, 20, 0.05, Math.PI - 0.05);
+                ctx.strokeStyle = '#b85c3a';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            
+            // 绘制带旋转的图片
+            function drawRotatedImage(img, x, y, width, height, angle) {
+                if (!img) return;
+                
+                ctx.save();
+                
+                // 计算图片中心点
+                const centerX = x + width / 2;
+                const centerY = y + height / 2;
+                
+                // 移动到中心点并旋转
+                ctx.translate(centerX, centerY);
+                ctx.rotate(angle * Math.PI / 180);
+                
+                // 绘制图片（从中心点偏移回左上角）
+                ctx.drawImage(img, -width / 2, -height / 2, width, height);
+                
+                ctx.restore();
+            }
+            
+            // 渲染所有服饰
+            async function renderOutfit() {
+                if (!modelImage) return;
+                
+                const canvasWidth = modelCanvas.width;
+                const canvasHeight = modelCanvas.height;
+                
+                ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+                
+                // 计算图片缩放比例
+                const imgWidth = modelImage.width;
+                const imgHeight = modelImage.height;
+                const scale = Math.min(canvasWidth / imgWidth, canvasHeight / imgHeight);
+                
+                const drawWidth = imgWidth * scale;
+                const drawHeight = imgHeight * scale;
+                const drawX = (canvasWidth - drawWidth) / 2;
+                const drawY = (canvasHeight - drawHeight) / 2;
+                
+                // 绘制模特底图
+                ctx.drawImage(modelImage, drawX, drawY, drawWidth, drawHeight);
+                
+                // 绘制头饰
+                if (currentOutfit.headwear) {
+                    const img = clothesImages[currentOutfit.headwear];
+                    const pos = clothesPositions[currentOutfit.headwear];
+                    if (img && pos) {
+                        const angle = pos.rotate || 0;
+                        drawRotatedImage(img, 
+                            drawX + pos.x * scale, 
+                            drawY + pos.y * scale, 
+                            pos.width * scale, 
+                            pos.height * scale,
+                            angle);
+                    }
+                }
+                
+                // 绘制服饰
+                for (const itemId of currentOutfit.clothing) {
+                    const img = clothesImages[itemId];
+                    const pos = clothesPositions[itemId];
+                    if (img && pos) {
+                        const angle = pos.rotate || 0;
+                        drawRotatedImage(img, 
+                            drawX + pos.x * scale, 
+                            drawY + pos.y * scale, 
+                            pos.width * scale, 
+                            pos.height * scale,
+                            angle);
+                    }
+                }
+                
+                // 绘制配饰
+                for (const itemId of currentOutfit.accessories) {
+                    const img = clothesImages[itemId];
+                    const pos = clothesPositions[itemId];
+                    if (img && pos) {
+                        const angle = pos.rotate || 0;
+                        drawRotatedImage(img, 
+                            drawX + pos.x * scale, 
+                            drawY + pos.y * scale, 
+                            pos.width * scale, 
+                            pos.height * scale,
+                            angle);
+                    }
+                }
+            }
+            
+            // 更新穿戴列表UI
+            function updateWearingList() {
+                const container = document.getElementById('wearingItems');
+                if (!container) return;
+                
+                const items = [];
+                
+                if (currentOutfit.headwear) {
+                    items.push({ id: currentOutfit.headwear, name: getClothesName(currentOutfit.headwear), type: 'headwear' });
+                }
+                currentOutfit.clothing.forEach(id => {
+                    items.push({ id: id, name: getClothesName(id), type: 'clothing' });
+                });
+                currentOutfit.accessories.forEach(id => {
+                    items.push({ id: id, name: getClothesName(id), type: 'accessory' });
+                });
+                
+                if (items.length === 0) {
+                    container.innerHTML = '<p class="empty-wearing">暂无服饰，点击右侧衣橱穿戴</p>';
+                    return;
+                }
+                
+                container.innerHTML = items.map(item => `
+                    <div class="wearing-item" data-id="${item.id}" data-type="${item.type}">
+                        <div class="wearing-item-info">
+                            <i class="fas ${item.type === 'headwear' ? 'fa-crown' : (item.type === 'clothing' ? 'fa-scarf' : 'fa-hand-peace')}"></i>
+                            <span>${item.name}</span>
+                        </div>
+                        <button class="wearing-item-remove" onclick="removeClothingItem('${item.id}', '${item.type}')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            // 获取服饰名称
+            function getClothesName(itemId) {
+                const names = {
+                    'phoenix-crown': '凤冠',
+                    'flower-headpiece': '花旦头面',
+                    'phoenix-hairpin': '凤钗',
+                    'xiapei': '霞帔',
+                    'yunjian': '云肩',
+                    'gongzhuang': '宫装',
+                    'sleeve': '水袖',
+                    'fan': '团扇',
+                    'jade': '玉佩'
+                };
+                return names[itemId] || itemId;
+            }
+            
+            // 穿戴服饰
+            async function wearClothing(itemId, type) {
+                // 加载图片
+                await loadClothesImage(itemId);
+                
+                if (type === 'headwear') {
+                    currentOutfit.headwear = itemId;
+                } else if (type === 'clothing') {
+                    if (!currentOutfit.clothing.includes(itemId)) {
+                        currentOutfit.clothing.push(itemId);
+                    }
+                } else if (type === 'accessory') {
+                    // 配饰互斥规则：团扇和玉佩只能戴一件
+                    const exclusiveAccessories = ['fan', 'jade'];  // 互斥的配饰列表
+                    
+                    if (exclusiveAccessories.includes(itemId)) {
+                        // 如果要穿戴的是互斥配饰，先移除另一个
+                        exclusiveAccessories.forEach(exclusiveId => {
+                            if (exclusiveId !== itemId && currentOutfit.accessories.includes(exclusiveId)) {
+                                currentOutfit.accessories = currentOutfit.accessories.filter(id => id !== exclusiveId);
+                                showTempMessage(`⚠️ 已自动脱下：${getClothesName(exclusiveId)}`);
+                            }
+                        });
+                    }
+                    
+                    // 添加新配饰
+                    if (!currentOutfit.accessories.includes(itemId)) {
+                        currentOutfit.accessories.push(itemId);
+                    }
+                }
+                
+                await renderOutfit();
+                updateWearingList();
+                showTempMessage(`✨ 已穿戴：${getClothesName(itemId)}`);
+            }
+            
+            // 移除服饰
+            window.removeClothingItem = async function(itemId, type) {
+                if (type === 'headwear') {
+                    currentOutfit.headwear = null;
+                } else if (type === 'clothing') {
+                    currentOutfit.clothing = currentOutfit.clothing.filter(id => id !== itemId);
+                } else if (type === 'accessory') {
+                    currentOutfit.accessories = currentOutfit.accessories.filter(id => id !== itemId);
+                }
+                
+                await renderOutfit();
+                updateWearingList();
+                showTempMessage(`🗑️ 已脱下：${getClothesName(itemId)}`);
+            };
+            
+            // 清空所有服饰
+            async function clearAllClothes() {
+                currentOutfit = {
+                    headwear: null,
+                    clothing: [],
+                    accessories: []
+                };
+                await renderOutfit();
+                updateWearingList();
+                showTempMessage('🧼 已卸妆卸衣');
+            }
+            
+            // 保存造型
+            function saveOutfit() {
+                const canvas = document.getElementById('modelCanvas');
+                const link = document.createElement('a');
+                link.download = `戏曲造型-${new Date().getTime()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showTempMessage('📸 造型已保存！');
+            }
+            
+            // 临时提示消息
+            function showTempMessage(msg) {
+                const feedback = document.getElementById('scoreComment');
+                if (feedback) {
+                    const originalMsg = feedback.innerHTML;
+                    feedback.innerHTML = msg;
+                    setTimeout(() => {
+                        if (feedback.innerHTML === msg) {
+                            feedback.innerHTML = originalMsg;
+                        }
+                    }, 1500);
+                }
+            }
+            
+            // 初始化衣橱点击事件
+            function initWardrobeEvents() {
+                const clothesCards = document.querySelectorAll('.clothes-card');
+                clothesCards.forEach(card => {
+                    const newCard = card.cloneNode(true);
+                    card.parentNode.replaceChild(newCard, card);
+                    
+                    newCard.addEventListener('click', (e) => {
+                        if (e.target.classList.contains('wear-badge') || e.target.closest('.wear-badge')) {
+                            e.stopPropagation();
+                        }
+                        const itemId = newCard.dataset.id;
+                        const type = newCard.dataset.type;
+                        if (itemId && type) {
+                            wearClothing(itemId, type);
+                        }
+                    });
+                    
+                    const wearBtn = newCard.querySelector('.wear-badge');
+                    if (wearBtn) {
+                        wearBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const itemId = newCard.dataset.id;
+                            const type = newCard.dataset.type;
+                            if (itemId && type) {
+                                wearClothing(itemId, type);
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // 绑定按钮事件
+            const clearBtn = document.getElementById('clearAllClothes');
+            if (clearBtn) clearBtn.addEventListener('click', clearAllClothes);
+            
+            const saveBtn = document.getElementById('saveOutfit');
+            if (saveBtn) saveBtn.addEventListener('click', saveOutfit);
+            
+            // 初始化
+            async function init() {
+                initWardrobeEvents();
+                await loadModelImage();
+                renderOutfit();
+                updateWearingList();
+            }
+            
+            init();
+
+   // ========== 唱腔体验功能 - 简化稳定版 ==========
+            let isRecording = false;
+            let currentSong = 'birds';
+            let pitchAnimation = null;
+            let currentAudioObj = null;
+            let isAudioPlaying = false;
+            
+            // 唱段数据
+            const songsData = {
+                'birds': {
+                    title: '树上的鸟儿成双对',
+                    from: '《天仙配》',
+                    difficulty: 'easy',
+                    duration: '3:45',
+                    lyrics: [
+                        '树上的鸟儿成双对',
+                        '绿水青山带笑颜',
+                        '随手摘下花一朵',
+                        '我与娘子戴发间',
+                        '从今不再受那奴役苦',
+                        '夫妻双双把家还'
+                    ],
+                    description: '董永与七仙女的对唱，旋律优美，朗朗上口，是黄梅戏最具代表性的唱段之一。'
+                },
+                'zhuangyuan': {
+                    title: '谁料皇榜中状元',
+                    from: '《女驸马》',
+                    difficulty: 'medium',
+                    duration: '4:20',
+                    lyrics: [
+                        '为救李郎离家园',
+                        '谁料皇榜中状元',
+                        '中状元，着红袍',
+                        '帽插宫花好新鲜',
+                        '我也曾赴过琼林宴',
+                        '我也曾打马御街前'
+                    ],
+                    description: '冯素珍女扮男装中状元后的得意唱段，节奏明快，展现人物喜悦心情。'
+                },
+                'happiness': {
+                    title: '到底人间欢乐多',
+                    from: '《牛郎织女》',
+                    difficulty: 'hard',
+                    duration: '5:10',
+                    lyrics: [
+                        '我问天上弯弯月',
+                        '谁能好过我牛郎哥',
+                        '我问篱边老枫树',
+                        '几曾见似我娇儿花两朵',
+                        '再问清溪欢唱水',
+                        '谁能和我赛喜歌'
+                    ],
+                    description: '织女对人间生活的赞美，旋律悠扬，情感真挚，需要较强的演唱功底。'
+                }
+            };
+            
+            // 音频文件映射
+            const audioFiles = {
+                'birds': 'audio/tianxianpei.mp3',
+                'zhuangyuan': 'audio/nvfuma.mp3',
+                'happiness': 'audio/niulangzhinv.mp3'
+            };
+            
+            // ========== 1. 唱段切换功能 ==========
+            function switchSong(songId) {
+                if (songId === currentSong) return;
+                
+                currentSong = songId;
+                const song = songsData[currentSong];
+                
+                // 更新左侧面板
+                document.getElementById('currentSongTitle').textContent = song.title;
+                document.querySelector('.song-from').textContent = song.from;
+                document.querySelector('.song-description p').textContent = song.description;
+                
+                // 更新难度
+                const diffSpan = document.querySelector('.song-difficulty');
+                const diffText = { 'easy': '简单', 'medium': '中等', 'hard': '进阶' };
+                diffSpan.textContent = diffText[song.difficulty];
+                diffSpan.className = `song-difficulty ${song.difficulty}`;
+                
+                // 更新时长
+                document.querySelector('.song-duration').textContent = song.duration;
+                
+                // 更新图片
+                const artworkImg = document.getElementById('artworkImage');
+                const imgMap = {
+                    'birds': 'images/tianxianpei-big.jpg',
+                    'zhuangyuan': 'images/nvfuma-big.jpg',
+                    'happiness': 'images/niulangzhinv-big.jpg'
+                };
+                artworkImg.src = imgMap[currentSong];
+                artworkImg.alt = song.title;
+                
+                // 更新歌词
+                updateLyricsDisplay(0);
+                
+                // 停止正在播放的音频
+                if (currentAudioObj) {
+                    currentAudioObj.pause();
+                    currentAudioObj = null;
+                    isAudioPlaying = false;
+                    stopPlaybackAnimation();
+                }
+                
+                // 显示切换成功
+                const scoreComment = document.getElementById('scoreComment');
+                if (scoreComment) {
+                    scoreComment.innerHTML = `✨ 已切换至《${song.title}》`;
+                    setTimeout(() => {
+                        if (!isRecording && !isAudioPlaying) {
+                            scoreComment.innerHTML = '🎤 等待你的声音，准备就绪';
+                        }
+                    }, 1500);
+                }
+            }
+            
+            // 更新歌词显示
+            let currentLyricIndex = 0;
+            function updateLyricsDisplay(index) {
+                const song = songsData[currentSong];
+                if (!song || !song.lyrics) return;
+                
+                currentLyricIndex = index;
+                const currentLine = document.getElementById('currentLyricLine');
+                const nextLine = document.getElementById('nextLyricLine');
+                
+                if (currentLine) currentLine.textContent = song.lyrics[index] || '——';
+                if (nextLine) nextLine.textContent = song.lyrics[index + 1] || '——';
+            }
+            
+            // ========== 2. 录音功能 ==========
+            function startPitchSimulation() {
+                if (pitchAnimation) clearInterval(pitchAnimation);
+                const pitchBar = document.getElementById('pitchBar');
+                let width = 0, direction = 1;
+                pitchAnimation = setInterval(() => {
+                    if (!isRecording) return;
+                    width += direction * 8;
+                    if (width >= 100) { width = 100; direction = -1; }
+                    if (width <= 0) { width = 0; direction = 1; }
+                    if (pitchBar) pitchBar.style.width = width + '%';
+                }, 150);
+            }
+            
+            function stopPitchSimulation() {
+                if (pitchAnimation) { clearInterval(pitchAnimation); pitchAnimation = null; }
+                const pitchBar = document.getElementById('pitchBar');
+                if (pitchBar) pitchBar.style.width = '0%';
+            }
+            
+            function calculateScore() {
+                const score = Math.floor(Math.random() * 30) + 70;
+                const scoreNum = document.getElementById('singingScore');
+                const scoreFill = document.querySelector('.score-ring-fill');
+                const scoreComment = document.getElementById('scoreComment');
+                
+                if (scoreNum) scoreNum.textContent = score;
+                if (scoreFill) {
+                    const circumference = 283;
+                    scoreFill.style.strokeDashoffset = circumference - (score / 100) * circumference;
+                }
+                
+                let comment = '';
+                if (score >= 90) comment = '🏆 太棒了！您的演唱非常专业！';
+                else if (score >= 80) comment = '👍 很好！音准和节奏都不错！';
+                else if (score >= 70) comment = '💪 不错！继续加油！';
+                else if (score >= 60) comment = '🌟 加油！多听原唱练习！';
+                else comment = '🎵 别灰心！从简单的唱段开始吧！';
+                
+                if (scoreComment) scoreComment.innerHTML = comment;
+            }
+            
+            function resetRecordingState() {
+                isRecording = false;
+                stopPitchSimulation();
+                const startBtn = document.getElementById('startRecord');
+                const stopBtn = document.getElementById('stopRecord');
+                const playBtn = document.getElementById('playBack');
+                const compareBtn = document.getElementById('compare');
+                if (startBtn) startBtn.disabled = false;
+                if (stopBtn) stopBtn.disabled = true;
+                if (playBtn) playBtn.disabled = true;
+                if (compareBtn) compareBtn.disabled = true;
+                
+                const scoreComment = document.getElementById('scoreComment');
+                if (scoreComment && !isAudioPlaying) scoreComment.innerHTML = '🎤 等待你的声音，准备就绪';
+                
+                const scoreNum = document.getElementById('singingScore');
+                if (scoreNum) scoreNum.textContent = '0';
+                
+                const scoreFill = document.querySelector('.score-ring-fill');
+                if (scoreFill) scoreFill.style.strokeDashoffset = 283;
+                
+                updateLyricsDisplay(0);
+            }
+            
+            // 录音按钮事件
+            document.getElementById('startRecord').addEventListener('click', function() {
+                isRecording = true;
+                this.disabled = true;
+                document.getElementById('stopRecord').disabled = false;
+                document.getElementById('playBack').disabled = true;
+                document.getElementById('compare').disabled = true;
+                
+                startPitchSimulation();
+                
+                let lyricIdx = 0;
+                const song = songsData[currentSong];
+                if (song && song.lyrics) {
+                    const interval = setInterval(() => {
+                        if (!isRecording) { clearInterval(interval); return; }
+                        lyricIdx++;
+                        if (lyricIdx < song.lyrics.length) updateLyricsDisplay(lyricIdx);
+                        else clearInterval(interval);
+                    }, 2000);
+                    window.currentLyricInterval = interval;
+                }
+                
+                const scoreComment = document.getElementById('scoreComment');
+                if (scoreComment) scoreComment.innerHTML = '🎙️ 正在录音中... 请尽情演唱';
+            });
+            
+            document.getElementById('stopRecord').addEventListener('click', function() {
+                isRecording = false;
+                document.getElementById('startRecord').disabled = false;
+                this.disabled = true;
+                document.getElementById('playBack').disabled = false;
+                document.getElementById('compare').disabled = false;
+                
+                stopPitchSimulation();
+                if (window.currentLyricInterval) clearInterval(window.currentLyricInterval);
+                calculateScore();
+            });
+            
+            document.getElementById('playBack').addEventListener('click', function() {
+                const comment = document.getElementById('scoreComment');
+                if (comment) comment.innerHTML = '🎧 回放功能演示中...';
+                setTimeout(() => calculateScore(), 2000);
+            });
+            
+            document.getElementById('compare').addEventListener('click', function() {
+                const comment = document.getElementById('scoreComment');
+                if (comment) comment.innerHTML = '🎵 正在对比原唱... 建议多听原唱学习韵味';
+            });
+            
+            // ========== 3. 音频播放功能 ==========
+            function stopPlaybackAnimation() {
+                const artwork = document.getElementById('songArtwork');
+                if (artwork) {
+                    artwork.style.animation = '';
+                    const hint = artwork.querySelector('.play-hint');
+                    if (hint) hint.textContent = '点击试听';
+                }
+            }
+            
+            function startPlaybackAnimation() {
+                const artwork = document.getElementById('songArtwork');
+                if (artwork) {
+                    artwork.style.animation = 'pulse 1s ease-in-out infinite';
+                    const hint = artwork.querySelector('.play-hint');
+                    if (hint) hint.textContent = '播放中...';
+                }
+            }
+            
+            function playAudio() {
+                const audioUrl = audioFiles[currentSong];
+                if (!audioUrl) {
+                    const comment = document.getElementById('scoreComment');
+                    if (comment) comment.innerHTML = '⚠️ 暂无音频文件';
+                    return;
+                }
+                
+                if (currentAudioObj) {
+                    currentAudioObj.pause();
+                    currentAudioObj = null;
+                }
+                
+                currentAudioObj = new Audio(audioUrl);
+                currentAudioObj.play().then(() => {
+                    isAudioPlaying = true;
+                    startPlaybackAnimation();
+                    const comment = document.getElementById('scoreComment');
+                    if (comment) comment.innerHTML = `🎵 正在播放：《${songsData[currentSong].title}》原唱`;
+                }).catch(error => {
+                    console.error('播放失败:', error);
+                    const comment = document.getElementById('scoreComment');
+                    if (comment) comment.innerHTML = '⚠️ 播放失败，请检查音频文件路径';
+                    currentAudioObj = null;
+                });
+                
+                currentAudioObj.addEventListener('ended', function() {
+                    isAudioPlaying = false;
+                    currentAudioObj = null;
+                    stopPlaybackAnimation();
+                    const comment = document.getElementById('scoreComment');
+                    if (comment && !isRecording) {
+                        comment.innerHTML = '🎤 等待你的声音，准备就绪';
+                    }
+                });
+            }
+            
+            function pauseAudio() {
+                if (currentAudioObj) {
+                    currentAudioObj.pause();
+                    currentAudioObj = null;
+                    isAudioPlaying = false;
+                    stopPlaybackAnimation();
+                    const comment = document.getElementById('scoreComment');
+                    if (comment && !isRecording) {
+                        comment.innerHTML = '🎤 等待你的声音，准备就绪';
+                    }
+                }
+            }
+            
+            function toggleAudio() {
+                if (isAudioPlaying && currentAudioObj) {
+                    pauseAudio();
+                } else {
+                    playAudio();
+                }
+            }
+            
+            // ========== 4. 初始化所有事件 ==========
+            function initAllEvents() {
+                // 唱段卡片点击切换
+                const cards = document.querySelectorAll('.song-card');
+                cards.forEach(card => {
+                    // 移除原有事件
+                    const newCard = card.cloneNode(true);
+                    card.parentNode.replaceChild(newCard, card);
+                    
+                    newCard.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        // 更新卡片激活状态
+                        document.querySelectorAll('.song-card').forEach(c => c.classList.remove('active'));
+                        this.classList.add('active');
+                        // 切换唱段
+                        const songId = this.dataset.song;
+                        switchSong(songId);
+                    });
+                    
+                    // 双击播放
+                    newCard.addEventListener('dblclick', function(e) {
+                        e.stopPropagation();
+                        const songId = this.dataset.song;
+                        if (songId !== currentSong) {
+                            switchSong(songId);
+                            setTimeout(() => playAudio(), 100);
+                        } else {
+                            toggleAudio();
+                        }
+                    });
+                });
+                
+                // 大图点击播放
+                const artwork = document.getElementById('songArtwork');
+                if (artwork) {
+                    const newArtwork = artwork.cloneNode(true);
+                    artwork.parentNode.replaceChild(newArtwork, artwork);
+                    const finalArtwork = document.getElementById('songArtwork');
+                    if (finalArtwork) {
+                        finalArtwork.addEventListener('click', toggleAudio);
+                    }
+                }
+            }
+            
+            // 页面关闭时停止播放
+            window.addEventListener('beforeunload', function() {
+                if (currentAudioObj) {
+                    currentAudioObj.pause();
+                    currentAudioObj = null;
+                }
+            });
+            
+            // 启动初始化
+            initAllEvents();
+            
+            // 初始化显示第一个唱段
+            switchSong('birds');
+			
+            // ========== 知识问答功能 - 全新设计 ==========
+            const quizData = [
+                {
+                    question: "黄梅戏起源于哪个省份？",
+                    options: ["湖北省", "安徽省", "江苏省", "江西省"],
+                    correct: 0,
+                    explanation: "黄梅戏起源于湖北省黄梅县的采茶调，后来在安徽省安庆市得到发展壮大，成为中国五大戏曲剧种之一。"
+                },
+                {
+                    question: "下列哪部不是黄梅戏的经典剧目？",
+                    options: ["《天仙配》", "《女驸马》", "《霸王别姬》", "《牛郎织女》"],
+                    correct: 2,
+                    explanation: "《霸王别姬》是京剧大师梅兰芳的代表剧目，讲述的是项羽和虞姬的故事，不是黄梅戏剧目。"
+                },
+                {
+                    question: "黄梅戏的代表艺术家严凤英出生于哪一年？",
+                    options: ["1920年", "1930年", "1940年", "1950年"],
+                    correct: 1,
+                    explanation: "严凤英（1930-1968），黄梅戏一代宗师，代表作品有《天仙配》、《女驸马》等，被誉为\"黄梅戏皇后\"。"
+                },
+                {
+                    question: "黄梅戏的唱腔主要分为几种？",
+                    options: ["2种", "3种", "4种", "5种"],
+                    correct: 1,
+                    explanation: "黄梅戏唱腔主要分为主调、花腔和三腔（彩腔、仙腔、阴司腔）三种。主调是核心唱腔，花腔丰富多彩。"
+                },
+                {
+                    question: "下列哪个不是黄梅戏的角色行当？",
+                    options: ["生", "旦", "净", "末"],
+                    correct: 3,
+                    explanation: "黄梅戏的角色行当主要包括生、旦、净、丑，没有末角。生行扮演男性角色，旦行扮演女性角色。"
+                },
+                {
+                    question: "《天仙配》中七仙女与董永的爱情故事发生在哪个地方？",
+                    options: ["南京", "杭州", "安庆", "黄梅"],
+                    correct: 2,
+                    explanation: "《天仙配》的故事发生在安徽省安庆市，这里有著名的\"董永公园\"和\"七仙女文化\"。"
+                },
+                {
+                    question: "黄梅戏的伴奏乐器主要以什么为主？",
+                    options: ["京胡", "二胡", "高胡", "板胡"],
+                    correct: 2,
+                    explanation: "黄梅戏的主要伴奏乐器是高胡，音色明亮、清澈，配合其他民族乐器形成独特的音乐风格。"
+                },
+                {
+                    question: "《女驸马》中冯素珍女扮男装考中了什么？",
+                    options: ["秀才", "举人", "状元", "探花"],
+                    correct: 2,
+                    explanation: "《女驸马》中冯素珍为救丈夫李兆廷，女扮男装进京赶考，高中状元，后被皇帝招为驸马。"
+                },
+                {
+                    question: "黄梅戏被列入国家级非物质文化遗产名录的时间是？",
+                    options: ["2004年", "2006年", "2008年", "2010年"],
+                    correct: 1,
+                    explanation: "黄梅戏于2006年被列入第一批国家级非物质文化遗产名录，得到国家的重点保护和传承。"
+                },
+                {
+                    question: "以下哪位是当代著名的黄梅戏表演艺术家？",
+                    options: ["梅兰芳", "程砚秋", "韩再芬", "常香玉"],
+                    correct: 2,
+                    explanation: "韩再芬是当代著名的黄梅戏表演艺术家，代表作品有《徽州女人》、《女驸马》等，现任安庆再芬黄梅艺术剧院院长。"
+                }
+            ];
+            
+            let currentQuizIndex = 0;
+            let quizScore = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let answered = false;
+            let userAnswers = new Array(10).fill(null);
+            
+            // 加载题目
+            function loadQuestion(index) {
+                const question = quizData[index];
+                if (!question) return;
+                
+                // 更新题目
+                document.getElementById('questionText').textContent = question.question;
+                document.getElementById('currentQuestionIndex').textContent = index + 1;
+                document.getElementById('currentQuestionNum').textContent = index + 1;
+                
+                // 更新选项
+                const optionsGrid = document.getElementById('optionsGrid');
+                optionsGrid.innerHTML = '';
+                question.options.forEach((option, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = option;
+                    btn.dataset.correct = (i === question.correct).toString();
+                    btn.addEventListener('click', () => selectAnswer(btn, i));
+                    optionsGrid.appendChild(btn);
+                });
+                
+                // 重置反馈区域
+                const feedbackArea = document.getElementById('quizFeedbackArea');
+                feedbackArea.classList.remove('correct', 'incorrect');
+                const feedbackMessage = document.getElementById('feedbackMessage');
+                feedbackMessage.textContent = '选择答案，看看你的戏曲知识储备如何';
+                
+                // 启用/禁用下一题按钮
+                const nextBtn = document.getElementById('nextQuestion');
+                nextBtn.disabled = true;
+                
+                // 更新进度圆环
+                updateProgressRing();
+                
+                // 更新答题进度点
+                updateQuestionDots();
+            }
+            
+            // 选择答案
+            function selectAnswer(btn, selectedIndex) {
+                if (answered) return;
+                
+                const question = quizData[currentQuizIndex];
+                const isCorrect = selectedIndex === question.correct;
+                
+                // 标记已答题
+                answered = true;
+                userAnswers[currentQuizIndex] = isCorrect;
+                
+                // 更新统计
+                if (isCorrect) {
+                    quizScore += 10;
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                }
+                
+                // 更新UI显示
+                updateStats();
+                
+                // 标记所有选项
+                const allOptions = document.querySelectorAll('.option-btn');
+                allOptions.forEach((opt, idx) => {
+                    opt.disabled = true;
+                    if (idx === question.correct) {
+                        opt.classList.add('correct');
+                    }
+                    if (idx === selectedIndex && !isCorrect) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+                
+                // 显示反馈
+                const feedbackArea = document.getElementById('quizFeedbackArea');
+                const feedbackMessage = document.getElementById('feedbackMessage');
+                
+                if (isCorrect) {
+                    feedbackArea.classList.add('correct');
+                    feedbackArea.classList.remove('incorrect');
+                    feedbackMessage.innerHTML = `✓ 回答正确！<br><small>${question.explanation}</small>`;
+                } else {
+                    feedbackArea.classList.add('incorrect');
+                    feedbackArea.classList.remove('correct');
+                    const correctAnswer = question.options[question.correct];
+                    feedbackMessage.innerHTML = `✗ 回答错误！正确答案是「${correctAnswer}」<br><small>${question.explanation}</small>`;
+                }
+                
+                // 更新知识卡片
+                updateKnowledgeCard(question.explanation);
+                
+                // 启用下一题按钮
+                const nextBtn = document.getElementById('nextQuestion');
+                nextBtn.disabled = false;
+                
+                // 更新进度点
+                updateQuestionDots();
+            }
+            
+            // 更新统计面板
+            function updateStats() {
+                document.getElementById('quizScore').textContent = quizScore;
+                document.getElementById('correctCount').textContent = correctCount;
+                document.getElementById('incorrectCount').textContent = incorrectCount;
+                
+                const total = correctCount + incorrectCount;
+                const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+                document.getElementById('accuracyRate').textContent = accuracy;
+                
+                const completionPercent = Math.round(((currentQuizIndex + 1) / quizData.length) * 100);
+                document.getElementById('completionPercent').textContent = completionPercent;
+            }
+            
+            // 更新进度圆环
+            function updateProgressRing() {
+                const progress = ((currentQuizIndex + 1) / quizData.length) * 100;
+                const circle = document.querySelector('.progress-circle-fill');
+                if (circle) {
+                    const circumference = 339;
+                    const offset = circumference - (progress / 100) * circumference;
+                    circle.style.strokeDashoffset = offset;
+                }
+            }
+            
+            // 更新答题进度点
+            function updateQuestionDots() {
+                const dotsContainer = document.getElementById('questionDots');
+                dotsContainer.innerHTML = '';
+                
+                for (let i = 0; i < quizData.length; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'question-dot';
+                    dot.textContent = i + 1;
+                    
+                    if (i === currentQuizIndex) {
+                        dot.classList.add('current');
+                    } else if (userAnswers[i] === true) {
+                        dot.classList.add('correct');
+                    } else if (userAnswers[i] === false) {
+                        dot.classList.add('incorrect');
+                    } else {
+                        dot.classList.add('unanswered');
+                    }
+                    
+                    dot.addEventListener('click', () => {
+                        if (i !== currentQuizIndex && userAnswers[i] !== null) {
+                            // 可以跳转到已回答的题目
+                            currentQuizIndex = i;
+                            answered = true;
+                            loadQuestion(currentQuizIndex);
+                            updateStats();
+                        }
+                    });
+                    
+                    dotsContainer.appendChild(dot);
+                }
+            }
+            
+            // 更新知识卡片
+            function updateKnowledgeCard(content) {
+                const knowledgeContent = document.querySelector('.knowledge-content p');
+                if (knowledgeContent) {
+                    knowledgeContent.innerHTML = content;
+                }
+            }
+            
+            // 下一题
+            function nextQuestion() {
+                if (currentQuizIndex + 1 < quizData.length) {
+                    currentQuizIndex++;
+                    answered = false;
+                    loadQuestion(currentQuizIndex);
+                    updateStats();
+                } else {
+                    // 完成所有题目
+                    const totalScore = quizScore;
+                    const totalCorrect = correctCount;
+                    const totalQuestions = quizData.length;
+                    const completionRate = Math.round((totalCorrect / totalQuestions) * 100);
+                    
+                    let message = '';
+                    if (completionRate >= 90) {
+                        message = '🏆 太厉害了！你是黄梅戏专家！';
+                    } else if (completionRate >= 70) {
+                        message = '🎉 不错哦！对黄梅戏有深入了解！';
+                    } else if (completionRate >= 60) {
+                        message = '📚 继续努力，多了解黄梅戏知识！';
+                    } else {
+                        message = '💪 加油！多看看我们的网站学习黄梅戏知识！';
+                    }
+                    
+                    alert(`🎊 答题完成！\n\n总分：${totalScore}分\n正确：${totalCorrect}题\n错误：${incorrectCount}题\n正确率：${completionRate}%\n\n${message}`);
+                    
+                    // 重新开始
+                    restartQuiz();
+                }
+            }
+            
+            // 重新开始
+            function restartQuiz() {
+                currentQuizIndex = 0;
+                quizScore = 0;
+                correctCount = 0;
+                incorrectCount = 0;
+                answered = false;
+                userAnswers = new Array(10).fill(null);
+                
+                loadQuestion(0);
+                updateStats();
+                
+                const feedbackArea = document.getElementById('quizFeedbackArea');
+                feedbackArea.classList.remove('correct', 'incorrect');
+                const feedbackMessage = document.getElementById('feedbackMessage');
+                feedbackMessage.textContent = '选择答案，看看你的戏曲知识储备如何';
+                
+                // 重置知识卡片
+                const knowledgeContent = document.querySelector('.knowledge-content p');
+                if (knowledgeContent) {
+                    knowledgeContent.innerHTML = '黄梅戏起源于湖北省黄梅县，发展壮大于安徽省安庆市，是中国五大戏曲剧种之一。';
+                }
+            }
+            
+            // 绑定事件
+            document.getElementById('nextQuestion').addEventListener('click', nextQuestion);
+            document.getElementById('restartQuiz').addEventListener('click', restartQuiz);
+            
+            // 初始化
+            loadQuestion(0);
+            updateStats();
+            updateSongDisplay();
+            renderMakeup();
+			// 初始化角色徽章显示
+const activeRoleBadge = document.getElementById('activeRoleName');
+if (activeRoleBadge) {
+    activeRoleBadge.textContent = '花旦 · 俏';
+}
+			
+        });
+
+        // 添加互动页面特有样式
+        const style = document.createElement('style');
+        style.textContent = `
+            .module-description {
+                color: #666;
+                margin-bottom: 2rem;
+                font-size: 1.1rem;
+            }
+            
+            .adjust-controls {
+                background: var(--light-color);
+                padding: 1.5rem;
+                border-radius: var(--border-radius);
+                margin: 1.5rem 0;
+            }
+            
+            .adjust-item {
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .adjust-item label {
+                min-width: 100px;
+                color: var(--dark-color);
+            }
+            
+            .adjust-item input[type="range"] {
+                flex: 1;
+                height: 6px;
+                border-radius: 3px;
+                background: #ddd;
+                outline: none;
+                -webkit-appearance: none;
+            }
+            
+            .adjust-item input[type="range"]::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: var(--primary-color);
+                cursor: pointer;
+            }
+            
+            .makeup-tips, .singing-tips {
+                background: #e8f5e9;
+                padding: 1.5rem;
+                border-radius: var(--border-radius);
+                margin-top: 2rem;
+                border-left: 4px solid #4caf50;
+            }
+            
+            .makeup-tips h4, .singing-tips h4 {
+                color: #2e7d32;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .makeup-tips ul, .singing-tips ul {
+                padding-left: 1.5rem;
+                color: #555;
+            }
+            
+            .makeup-tips li, .singing-tips li {
+                margin-bottom: 0.5rem;
+            }
+            
+            .song-selection {
+                background: white;
+                border-radius: var(--border-radius);
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+                box-shadow: var(--shadow);
+            }
+            
+            .song-list {
+                margin-top: 1rem;
+            }
+            
+            .song-item {
+                padding: 1rem;
+                border: 2px solid var(--light-color);
+                border-radius: var(--border-radius);
+                margin-bottom: 1rem;
+                cursor: pointer;
+                transition: var(--transition);
+            }
+            
+            .song-item.active, .song-item:hover {
+                border-color: var(--primary-color);
+                background: rgba(42, 110, 63, 0.05);
+            }
+            
+            .song-item h4 {
+                color: var(--dark-color);
+                margin-bottom: 0.3rem;
+            }
+            
+            .song-item p {
+                color: #666;
+                font-size: 0.9rem;
+            }
+            
+            .lyrics-progress {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            
+            .progress-track {
+                flex: 1;
+                height: 6px;
+                background: #eee;
+                border-radius: 3px;
+                overflow: hidden;
+            }
+            
+            .progress-fill {
+                height: 100%;
+                width: 0%;
+                background: var(--primary-color);
+                transition: width 0.3s ease;
+            }
+            
+            .quiz-controls {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                margin-top: 2rem;
+            }
+            
+            .quiz-stats {
+                background: var(--light-color);
+                border-radius: var(--border-radius);
+                padding: 1.5rem;
+                margin-top: 2rem;
+            }
+            
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            
+            .stat {
+                text-align: center;
+                padding: 1rem;
+                background: white;
+                border-radius: var(--border-radius);
+            }
+            
+            .stat-number {
+                display: block;
+                font-size: 2rem;
+                font-weight: bold;
+                color: var(--primary-color);
+            }
+            
+            .stat-label {
+                color: #666;
+                font-size: 0.9rem;
+            }
+            
+            .role-img {
+                width: 100%;
+                height: 100px;
+                background: var(--light-color);
+                border-radius: 4px;
+                overflow: hidden;
+                margin-bottom: 0.5rem;
+            }
+            
+            .role-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            
+            @media (max-width: 768px) {
+                .quiz-controls {
+                    flex-direction: column;
+                }
+                
+                .quiz-controls .btn {
+                    width: 100%;
+                }
+                
+                .stats-grid {
+                    grid-template-columns: 1fr;
+                }
+                
+                .adjust-item {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+                
+                .adjust-item input[type="range"] {
+                    width: 100%;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

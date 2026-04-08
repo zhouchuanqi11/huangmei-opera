@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戏·目 - 黄梅戏经典剧目 | 黄梅戏数字艺术馆</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 剧目页面特有样式 */
+        .filter-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--light-color);
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .shows-grid-large {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .show-card-large {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+        }
+        
+        .show-card-large:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .show-image-large {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .show-image-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .show-card-large:hover .show-image-large img {
+            transform: scale(1.05);
+        }
+        
+        .play-btn-large {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .show-card-large:hover .play-btn-large {
+            opacity: 1;
+        }
+        
+        .play-btn-large i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-left: 5px;
+        }
+        
+        .show-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .show-info h3 {
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .show-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            color: #666;
+            flex-wrap: wrap;
+        }
+        
+        .show-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .show-desc {
+            flex: 1;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        
+        .show-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+        
+        .aria-list {
+            margin-top: 2rem;
+        }
+        
+        .aria-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .aria-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .aria-info h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.3rem;
+        }
+        
+        .aria-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .aria-controls {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn-play-aria,
+        .btn-lyrics {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .btn-play-aria {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-play-aria:hover {
+            background: #1f5a32;
+        }
+        
+        .btn-lyrics {
+            background: var(--light-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-lyrics:hover {
+            background: #e8e0d5;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+            margin-top: 0.5rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .show-card-large {
+                grid-template-columns: 250px 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .show-card-large {
+                grid-template-columns: 1fr;
+            }
+            
+            .show-image-large {
+                height: 200px;
+            }
+            
+            .show-actions {
+                flex-direction: column;
+            }
+            
+            .show-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+/* ======================
+   页面头部背景图片
+====================== */
+.page-header {
+    position: relative;
+    background: url('images/戏目.png') center/cover no-repeat;
+    color: white;
+    padding: 4rem 0;
+    overflow: hidden;
+}
+
+/* 深色遮罩层，让文字更清晰 */
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.2); /* 半透明黑色遮罩 */
+    z-index: 1;
+}
+
+/* 确保内容在遮罩层上方 */
+.page-header .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* 文字阴影增强可读性 */
+.page-title {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.page-subtitle {
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+/* 方法1：减小面包屑的下边距 */
+.breadcrumb {margin-bottom: 0rem !important; /* 原来是2-3rem */}
+    </style>
+</head>
+<body>
+   <nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <i class="fas fa-theater-masks"></i>
+            <span>黄梅戏数字艺术馆</span>
+        </a>
+        
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-home"></i> 首页
+            </a>
+            <a href="history.html" class="nav-link">
+                <i class="fas fa-history"></i> 戏源
+            </a>
+            <a href="art.html" class="nav-link">
+                <i class="fas fa-music"></i> 戏韵
+            </a>
+            <a href="shows.html" class="nav-link">
+                <i class="fas fa-play"></i> 戏目
+            </a>
+            <a href="costume.html" class="nav-link">
+                <i class="fas fa-tshirt"></i> 戏衣
+            </a>
+            <a href="interactive.html" class="nav-link">
+                <i class="fas fa-gamepad"></i> 戏趣
+            </a>
+        </div>
+        
+        <div class="nav-actions">
+            <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- 搜索框 -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="搜索剧目、唱段或艺术家...">
+        <button class="search-close" id="searchClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+// 导航脚本 - 自动设置当前页面高亮
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    // 设置当前页面高亮
+    navLinks.forEach(link => {
+        const linkPage = link.getAttribute('data-page') || link.getAttribute('href');
+        if (linkPage === currentPage || 
+            (currentPage === '' && linkPage === 'index.html') ||
+            (currentPage === 'index.html' && linkPage === 'index.html')) {
+            link.classList.add('active');
+        }
+    });
+    
+    // 移动端菜单切换
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+    }
+    
+    // 搜索功能
+    if (searchBtn && searchOverlay) {
+        searchBtn.addEventListener('click', () => {
+            searchOverlay.style.display = 'flex';
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.focus();
+        });
+    }
+    
+    if (searchClose && searchOverlay) {
+        searchClose.addEventListener('click', () => {
+            searchOverlay.style.display = 'none';
+        });
+    }
+    
+    // 点击搜索框外部关闭
+    if (searchOverlay) {
+        searchOverlay.addEventListener('click', (e) => {
+            if (e.target === searchOverlay) {
+                searchOverlay.style.display = 'none';
+            }
+        });
+    }
+});
+</script>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">戏·目</h1>
+            <p class="page-subtitle">黄梅戏经典剧目欣赏与赏析</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-nav">
+                <a href="index.html">首页</a>
+                <span>/</span>
+                <span>经典剧目</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="page-content">
+        <div class="container">
+            <!-- 剧目筛选 -->
+            <div class="filter-section">
+                <button class="filter-btn active" data-filter="all">全部剧目</button>
+                <button class="filter-btn" data-filter="love">爱情剧</button>
+                <button class="filter-btn" data-filter="myth">神话剧</button>
+                <button class="filter-btn" data-filter="history">历史剧</button>
+                <button class="filter-btn" data-filter="life">生活剧</button>
+                <button class="filter-btn" data-filter="comedy">喜剧</button>
+            </div>
+
+            <!-- 经典剧目列表 -->
+            <div class="shows-grid-large">
+                <!-- 天仙配 -->
+                <div class="show-card-large" id="tianxianpei" data-categories="love,myth">
+                    <div class="show-image-large">
+                        <img src="images/天仙配.png" alt="天仙配" onerror="this.src='https://via.placeholder.com/300x400/2a6e3f/ffffff?text=天仙配'">
+                        <div class="play-btn-large">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="show-info">
+                        <h3>《天仙配》</h3>
+                        <div class="show-meta">
+                            <span><i class="fas fa-calendar"></i> 1955年</span>
+                            <span><i class="fas fa-user"></i> 严凤英、王少舫</span>
+                            <span><i class="fas fa-clock"></i> 120分钟</span>
+                            <span><i class="fas fa-star"></i> 9.5分</span>
+                        </div>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="show-desc">
+                            该剧讲述七仙女不顾天规，私自下凡与董永结为夫妻，最终被玉帝生生拆散的爱情故事。
+                            该剧获得第一届华东区戏曲观摩演出大会剧本一等奖、优秀演出奖、导演奖、音乐奖，被评为建国50周年经典剧目，获得第二届全国优秀保留剧目大奖。
+                        </p>
+                        <div class="show-actions">
+                            <button class="btn btn-primary play-show" data-show="tianxianpei">
+                                <i class="fas fa-play-circle"></i> 观看全剧
+                            </button>
+                            <button class="btn btn-secondary view-details">
+                                <i class="fas fa-info-circle"></i> 剧情详情
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-heart"></i> 收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 女驸马 -->
+                <div class="show-card-large" id="nvfuma" data-categories="love,comedy">
+                    <div class="show-image-large">
+                        <img src="images/女驸马.jpg" alt="女驸马" onerror="this.src='https://via.placeholder.com/300x400/8b1e3f/ffffff?text=女驸马'">
+                        <div class="play-btn-large">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="show-info">
+                        <h3>《女驸马》</h3>
+                        <div class="show-meta">
+                            <span><i class="fas fa-calendar"></i> 1959年</span>
+                            <span><i class="fas fa-user"></i> 严凤英</span>
+                            <span><i class="fas fa-clock"></i> 115分钟</span>
+                            <span><i class="fas fa-star"></i> 9.3分</span>
+                        </div>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p class="show-desc">
+                            冯素珍与李兆廷自幼相爱，由母亲作主订亲。后来李家衰落，素珍后母嫌贫爱富，逼其退婚。
+                            素珍被迫进京应试，中状元，被招驸马。洞房之夜素珍将真情告诉公主，公主感动，帮助素珍救出兆廷，
+                            并使帝赦免素珍，命素珍与兆廷成婚。
+                        </p>
+                        <div class="show-actions">
+                            <button class="btn btn-primary play-show" data-show="nvfuma">
+                                <i class="fas fa-play-circle"></i> 观看全剧
+                            </button>
+                            <button class="btn btn-secondary view-details">
+                                <i class="fas fa-info-circle"></i> 剧情详情
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-heart"></i> 收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 牛郎织女 -->
+                <div class="show-card-large" id="niulangzhinv" data-categories="love,myth">
+                    <div class="show-image-large">
+                        <img src="images/牛郎织女.png" alt="牛郎织女" onerror="this.src='https://via.placeholder.com/300x400/d4a574/333333?text=牛郎织女'">
+                        <div class="play-btn-large">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="show-info">
+                        <h3>《牛郎织女》</h3>
+                        <div class="show-meta">
+                            <span><i class="fas fa-calendar"></i> 1963年</span>
+                            <span><i class="fas fa-user"></i> 严凤英、黄宗毅</span>
+                            <span><i class="fas fa-clock"></i> 110分钟</span>
+                            <span><i class="fas fa-star"></i> 9.0分</span>
+                        </div>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p class="show-desc">
+                            改编自中国民间传说，讲述天上的织女与凡人牛郎相爱，生下一对儿女，却被王母娘娘拆散。
+                            每年农历七月初七，喜鹊搭桥，二人在鹊桥上相会。该剧音乐优美，故事凄美动人，是黄梅戏经典爱情剧目。
+                        </p>
+                        <div class="show-actions">
+                            <button class="btn btn-primary play-show" data-show="niulangzhinv">
+                                <i class="fas fa-play-circle"></i> 观看全剧
+                            </button>
+                            <button class="btn btn-secondary view-details">
+                                <i class="fas fa-info-circle"></i> 剧情详情
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-heart"></i> 收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 精选唱段 -->
+            <div class="content-section mt-2">
+                <h2><i class="fas fa-music"></i> 精选唱段</h2>
+                <div class="aria-list">
+                    <div class="aria-item">
+                        <div class="aria-info">
+                            <h4>《天仙配》- 树上的鸟儿成双对</h4>
+                            <p>演唱：严凤英、王少舫 | 时长：3:45 | 播放次数：1,234,567</p>
+                        </div>
+                        <div class="aria-controls">
+                            <button class="btn-play-aria" data-aria="birds">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="btn-lyrics">
+                                <i class="fas fa-scroll"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="aria-item">
+                        <div class="aria-info">
+                            <h4>《女驸马》- 谁料皇榜中状元</h4>
+                            <p>演唱：严凤英 | 时长：4:20 | 播放次数：987,654</p>
+                        </div>
+                        <div class="aria-controls">
+                            <button class="btn-play-aria" data-aria="zhuangyuan">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="btn-lyrics">
+                                <i class="fas fa-scroll"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="aria-item">
+                        <div class="aria-info">
+                            <h4>《牛郎织女》- 到底人间欢乐多</h4>
+                            <p>演唱：严凤英 | 时长：5:10 | 播放次数：765,432</p>
+                        </div>
+                        <div class="aria-controls">
+                            <button class="btn-play-aria" data-aria="happiness">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="btn-lyrics">
+                                <i class="fas fa-scroll"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 观看统计 -->
+            <div class="content-section">
+                <h2><i class="fas fa-chart-line"></i> 热门排行</h2>
+                <div class="ranking-grid">
+                    <div class="ranking-item">
+                        <span class="rank-number">1</span>
+                        <div class="rank-info">
+                            <h4>《天仙配》</h4>
+                            <p>本月观看：12,345次</p>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank-number">2</span>
+                        <div class="rank-info">
+                            <h4>《女驸马》</h4>
+                            <p>本月观看：9,876次</p>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank-number">3</span>
+                        <div class="rank-info">
+                            <h4>《牛郎织女》</h4>
+                            <p>本月观看：7,654次</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-horizontal">
+    <div class="container">
+        <!-- 第一行：主要信息 -->
+        <div class="footer-main">
+            <!-- 左侧：网站品牌 -->
+            <div class="footer-brand">
+                <i class="fas fa-theater-masks"></i>
+                <div class="brand-text">
+                    <h4>黄梅戏数字艺术馆</h4>
+                    <p>非物质文化遗产数字化展示</p>
+                </div>
+            </div>
+            
+            <!-- 中部：核心链接 -->
+            <div class="footer-nav">
+                <a href="index.html" title="首页">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="history.html" title="历史">
+                    <i class="fas fa-history"></i>
+                    <span>戏源</span>
+                </a>
+                <a href="art.html" title="艺术">
+                    <i class="fas fa-music"></i>
+                    <span>戏韵</span>
+                </a>
+                <a href="shows.html" title="剧目">
+                    <i class="fas fa-play"></i>
+                    <span>戏目</span>
+                </a>
+                <a href="costume.html" title="服饰">
+                    <i class="fas fa-tshirt"></i>
+                    <span>戏衣</span>
+                </a>
+                <a href="interactive.html" title="互动">
+                    <i class="fas fa-gamepad"></i>
+                    <span>戏趣</span>
+                </a>
+            </div>
+            
+            <!-- 右侧：毕业项目标识 -->
+            <div class="footer-project">
+                <div class="project-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>毕业设计</span>
+                </div>
+                <div class="project-info">
+                    <p>2026 · 数字媒体技术</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二行：版权信息 -->
+        <div class="footer-copyright">
+            <div class="copyright-text">
+                <p>
+                    &copy; 2026 黄梅戏数字艺术馆 版权所有 | 
+                    <span class="copyright-sub">本网站为毕业设计作品，部分内容来源于公开资料</span>
+                </p>
+            </div>
+            <div class="copyright-links">
+                <a href="javascript:void(0)" onclick="showDesigner()"></a>
+                <span class="separator"></span>
+                <a href="javascript:void(0)" onclick="showSchool()"></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+function showDesigner() {
+    alert("项目设计者：张三\n学号：2024XXXXXX\n专业：计算机科学与技术\n邮箱：student@example.com");
+}
+
+function showSchool() {
+    alert("毕业院校：XX大学\n学院：计算机科学与技术学院\n指导老师：李教授");
+}
+</script>
+
+<style>
+/* 横版页脚样式 */
+.footer-horizontal {
+    background: var(--dark-color);
+    color: white;
+    padding: 2rem 0 1rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 品牌区域 */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 200px;
+}
+
+.footer-brand i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.brand-text h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 0 0.3rem 0;
+    color: white;
+}
+
+.brand-text p {
+    font-size: 0.85rem;
+    color: #ccc;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* 导航区域 */
+.footer-nav {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+    max-width: 600px;
+}
+
+.footer-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #ccc;
+    transition: all 0.3s ease;
+    min-width: 50px;
+}
+
+.footer-nav a:hover {
+    color: white;
+    transform: translateY(-3px);
+}
+
+.footer-nav i {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.footer-nav span {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* 项目信息区域 */
+.footer-project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 150px;
+}
+
+.project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212, 165, 116, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+.project-badge i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.project-badge span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.project-info p {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0;
+    text-align: right;
+}
+
+/* 版权信息区域 */
+.footer-copyright {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.copyright-text p {
+    font-size: 0.85rem;
+    color: #999;
+    margin: 0;
+}
+
+.copyright-sub {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.copyright-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.copyright-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.copyright-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.separator {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .footer-nav {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .footer-nav {
+        order: 3;
+        width: 100%;
+        gap: 1rem;
+    }
+    
+    .footer-project {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .footer-copyright {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .copyright-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-nav {
+        gap: 0.8rem;
+    }
+    
+    .footer-nav a {
+        min-width: 45px;
+    }
+    
+    .footer-nav i {
+        font-size: 1.1rem;
+    }
+    
+    .footer-nav span {
+        font-size: 0.8rem;
+    }
+    
+    .copyright-text p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+}
+
+/* 动画效果 */
+.footer-nav a {
+    position: relative;
+}
+
+.footer-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.footer-nav a:hover::after {
+    width: 70%;
+}
+
+/* 打印样式 */
+@media print {
+    .footer-horizontal {
+        display: none;
+    }
+}
+</style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 加载导航
+            fetch('nav.html')
+                .then(r => r.text())
+                .then(html => {
+                    document.getElementById('navbar-container').innerHTML = html;
+                    // 设置当前页面高亮
+                    setTimeout(() => {
+                        const links = document.querySelectorAll('.nav-link');
+                        links.forEach(link => {
+                            if (link.getAttribute('href') === 'shows.html') {
+                                link.classList.add('active');
+                            }
+                        });
+                    }, 100);
+                })
+                .catch(err => console.error('导航加载失败:', err));
+
+            // 加载页脚
+            fetch('footer.html')
+                .then(r => r.text())
+                .then(html => {
+                    document.getElementById('footer-container').innerHTML = html;
+                });
+
+            // 剧目筛选功能
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const showCards = document.querySelectorAll('.show-card-large');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 更新按钮状态
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    
+                    // 筛选剧目
+                    showCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.categories.includes(filter)) {
+                            card.style.display = 'grid';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+
+            // 播放按钮功能
+            document.querySelectorAll('.play-show').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const showName = this.dataset.show;
+                    const showNames = {
+                        'tianxianpei': '《天仙配》',
+                        'nvfuma': '《女驸马》',
+                        'niulangzhinv': '《牛郎织女》'
+                    };
+                    alert(`开始播放${showNames[showName]}，视频功能正在建设中...`);
+                });
+            });
+
+            // 详情按钮
+            document.querySelectorAll('.view-details').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const showName = this.closest('.show-card-large').querySelector('h3').textContent;
+                    alert(`${showName}的详细剧情介绍正在建设中...`);
+                });
+            });
+
+            // 唱段播放
+            document.querySelectorAll('.btn-play-aria').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const ariaName = this.dataset.aria;
+                    const ariaNames = {
+                        'birds': '《天仙配》- 树上的鸟儿成双对',
+                        'zhuangyuan': '《女驸马》- 谁料皇榜中状元',
+                        'happiness': '《牛郎织女》- 到底人间欢乐多'
+                    };
+                    alert(`开始播放唱段：${ariaNames[ariaName]}，音频功能正在建设中...`);
+                });
+            });
+
+            // 歌词按钮
+            document.querySelectorAll('.btn-lyrics').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    alert('歌词显示功能正在建设中...');
+                });
+            });
+        });
+
+        // 添加剧目页面特有样式
+        const style = document.createElement('style');
+        style.textContent = `
+            .ranking-grid {
+                display: grid;
+                gap: 1rem;
+            }
+            
+            .ranking-item {
+                display: flex;
+                align-items: center;
+                padding: 1rem;
+                background: var(--light-color);
+                border-radius: var(--border-radius);
+                transition: var(--transition);
+            }
+            
+            .ranking-item:hover {
+                background: #e8e0d5;
+                transform: translateX(5px);
+            }
+            
+            .rank-number {
+                width: 40px;
+                height: 40px;
+                background: var(--primary-color);
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                font-weight: bold;
+                margin-right: 1rem;
+                flex-shrink: 0;
+            }
+            
+            .rank-info h4 {
+                margin-bottom: 0.3rem;
+                color: var(--dark-color);
+            }
+            
+            .rank-info p {
+                color: #666;
+                font-size: 0.9rem;
+            }
+            
+            @media (max-width: 768px) {
+                .filter-section {
+                    justify-content: flex-start;
+                    overflow-x: auto;
+                    padding-bottom: 0.5rem;
+                }
+                
+                .filter-btn {
+                    flex-shrink: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戏·衣 - 黄梅戏服饰道具 | 黄梅戏数字艺术馆</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 保留原有页面头部背景图片样式 — 完全未动 */
+        .page-header {
+            position: relative;
+            background: url('images/戏衣.png') center/cover no-repeat;
+            color: white;
+            padding: 4rem 0;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+        .page-header .container {
+            position: relative;
+            z-index: 2;
+        }
+        .page-title {
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        .page-subtitle {
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+		/* 方法1：减小面包屑的下边距 */
+		.breadcrumb {margin-bottom: 0rem !important; /* 原来是2-3rem */}
+
+        /* ========= 全新戏衣页面模块设计 ========= */
+        /* 可视信息设计：足够图片，丰富内容，不堆砌板块，不重复布局 */
+        
+        /* 1. 行头总览 — 九大件实物图谱 */
+        .wardrobe-atlas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin: 3rem 0;
+        }
+        .atlas-piece {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s;
+        }
+        .atlas-piece:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(42,110,63,0.15);
+        }
+        .piece-img {
+            height: 200px;
+            background-color: #f5efe7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+        .piece-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .piece-info {
+            padding: 1.3rem 1.2rem 1.5rem;
+        }
+        .piece-info h4 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+        .piece-info .sub {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .piece-info p {
+            color: #4a4a4a;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        .detail-labels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .detail-labels span {
+            background: #f0f0f0;
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* 3. 角色·衣箱 (可视角色搭配) */
+        .role-trunk {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2.5rem 0 3.5rem;
+        }
+        .role-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .role-figure {
+            height:220px;
+            background-size: cover;
+            background-position: center 20%;
+            position: relative;
+        }
+        .role-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--secondary-color);
+            color: #333;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .role-detail {
+            padding: 1.2rem 1rem 1.5rem;
+        }
+        .role-detail h4 {
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 0.8rem;
+        }
+        .role-detail h4 i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        .costume-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 0.8rem;
+        }
+        .costume-list li {
+            font-size: 0.9rem;
+            padding: 4px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .costume-list li i {
+            color: var(--primary-color);
+            font-size: 0.7rem;
+        }
+
+        /* 4. 纹样密码 — 高精度视觉局部 */
+        .motif-showcase {
+            background: #1a2e22;  /* 深色底衬纹样 */
+            border-radius: 40px;
+            padding: 2.5rem 2rem;
+            color: white;
+            margin: 3rem 0;
+        }
+        .motif-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+        .motif-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 1.2rem 0.8rem;
+            backdrop-filter: blur(4px);
+            text-align: center;
+        }
+        .motif-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 16px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 0.8rem;
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+        .motif-item h5 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+        .motif-item p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* 5. 道具功架 — 可视化使用场景 */
+        .prop-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: white;
+            border-radius: 40px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+        .prop-visual {
+            flex: 1 1 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #faf6f0;
+            border-radius: 28px;
+            padding: 2rem 0.5rem;
+        }
+        .prop-visual i {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .prop-visual .prop-bg-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 60px;
+            background-size: cover;
+            background-position: center;
+            margin: 0.5rem 0 1rem;
+            border: 3px solid var(--secondary-color);
+        }
+        .prop-desc {
+            flex: 3 1 500px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+        .prop-card {
+            background: #f6f1ea;
+            border-radius: 20px;
+            padding: 1.2rem;
+            transition: 0.2s;
+        }
+        .prop-card h4 {
+            color: var(--dark-color);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+            margin-bottom: 0.75rem;
+        }
+        .prop-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 0.5rem 0;
+        }
+
+        /* 6. 勒头贴片 — 妆造步骤图解 (图文密集) */
+        .makeup-steps-detailed {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+        .steps-visual {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin: 2rem 0 0.5rem;
+        }
+        .step-block {
+            background: #fefcf9;
+            border-radius: 26px;
+            padding: 1.3rem;
+        }
+        .step-img {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 18px;
+            margin-bottom: 0.8rem;
+        }
+        .step-block h5 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 1000px) {
+            .wardrobe-atlas { grid-template-columns: repeat(2, 1fr); }
+            .role-trunk { grid-template-columns: repeat(2, 1fr); }
+            .motif-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 650px) {
+            .wardrobe-atlas { grid-template-columns: 1fr; }
+            .role-trunk { grid-template-columns: 1fr; }
+            .motif-grid { grid-template-columns: 1fr; }
+            .steps-visual { grid-template-columns: 1fr; }
+        }
+
+        /* 一些小间距调整 */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .content-section { margin-bottom: 2rem; }
+        h2 { font-size: 1.6rem; color: var(--dark-color); margin-bottom: -1rem; display: flex; align-items: center; gap: 0.5rem; }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 (完全保留原样) -->
+    <nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <i class="fas fa-theater-masks"></i>
+            <span>黄梅戏数字艺术馆</span>
+        </a>
+        
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-home"></i> 首页
+            </a>
+            <a href="history.html" class="nav-link">
+                <i class="fas fa-history"></i> 戏源
+            </a>
+            <a href="art.html" class="nav-link">
+                <i class="fas fa-music"></i> 戏韵
+            </a>
+            <a href="shows.html" class="nav-link">
+                <i class="fas fa-play"></i> 戏目
+            </a>
+            <a href="costume.html" class="nav-link">
+                <i class="fas fa-tshirt"></i> 戏衣
+            </a>
+            <a href="interactive.html" class="nav-link">
+                <i class="fas fa-gamepad"></i> 戏趣
+            </a>
+        </div>
+        
+        <div class="nav-actions">
+            <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- 搜索框 (保留) -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="搜索剧目、唱段或艺术家...">
+        <button class="search-close" id="searchClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+// 导航脚本 (保留原样)
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    navLinks.forEach(link => {
+        const linkPage = link.getAttribute('data-page') || link.getAttribute('href');
+        if (linkPage === currentPage || 
+            (currentPage === '' && linkPage === 'index.html') ||
+            (currentPage === 'index.html' && linkPage === 'index.html')) {
+            link.classList.add('active');
+        }
+    });
+    
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+    }
+    
+    const searchBtn = document.getElementById('searchBtn');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const searchClose = document.getElementById('searchClose');
+    if (searchBtn && searchOverlay) {
+        searchBtn.addEventListener('click', () => {
+            searchOverlay.style.display = 'flex';
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.focus();
+        });
+    }
+    
+    if (searchClose && searchOverlay) {
+        searchClose.addEventListener('click', () => {
+            searchOverlay.style.display = 'none';
+        });
+    }
+    
+    if (searchOverlay) {
+        searchOverlay.addEventListener('click', (e) => {
+            if (e.target === searchOverlay) {
+                searchOverlay.style.display = 'none';
+            }
+        });
+    }
+});
+</script>
+
+    <!-- 头部背景 (完全保留) -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">戏·衣</h1>
+            <p class="page-subtitle">黄梅戏服饰、化妆与道具艺术</p>
+        </div>
+    </section>
+
+    <!-- 面包屑 (保留原样) -->
+    <div class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-nav">
+                <a href="index.html">首页</a>
+                <span>/</span>
+                <span>服饰道具</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全新设计的戏衣主体内容 — 推翻原有，全部重构成可视化信息设计，图片丰富，避免空泛 -->
+    <section class="page-content">
+      <div class="container">
+
+            <!-- 板块1：行头总览 · 九大件实物图谱 (9件真实戏衣) 每个都有图片与细节标签 -->
+            <div class="content-section">
+                <h2><i class="fas fa-chess-queen"></i> 行头总览</h2>
+                <div class="wardrobe-atlas">
+                    <!-- 1 蟒袍 -->
+                    <div class="atlas-piece">
+                        <div class="piece-img" style="background-image: url('images/蟒.png'); background-size: cover;">
+                            <span class="piece-tag">礼服</span>
+                        </div>
+                        <div class="piece-info">
+                            <h4>蟒袍</h4>
+                            <div class="sub"><i class="fas fa-crown"></i> 帝王将相</div>
+                            <p>圆领大襟，满绣云龙、海水江崖。黄蟒属皇族，红蟒赐重臣。</p>
+                            <div class="detail-labels">
+                                <span>刺绣</span><span>金线</span><span>玉带</span><span>水袖</span>
+                            </div>
+                        </div>
+                  </div>
+                    <!-- 2 官衣 -->
+                    <div class="atlas-piece">
+                        <div class="piece-img" style="background-image: url('images/官衣.png'); background-size: cover;">
+                            <span class="piece-tag">文官</span>
+                        </div>
+                        <div class="piece-info">
+                            <h4>官衣</h4>
+                            <div class="sub"><i class="fas fa-scroll"></i> 中级官吏</div>
+                            <p>圆领后补子，绣飞禽走兽。颜色区分品级：紫袍、红袍、蓝袍。</p>
+                            <div class="detail-labels"><span>补子</span><span>素缎</span><span>玉带</span></div>
+                        </div>
+                    </div>
+                    <!-- 3 靠 (铠甲) -->
+                    <div class="atlas-piece">
+                      <div class="piece-img" style="background-image: url('images/靠.png'); background-size: cover;">
+                            <span class="piece-tag">戎装</span>
+                        </div>
+                        <div class="piece-info">
+                            <h4>靠</h4>
+                            <div class="sub"><i class="fas fa-shield-alt"></i> 武将战甲</div>
+                            <p>四面靠旗，绣鱼鳞或丁纹，肩吞腹吞显示威猛。</p>
+                            <div class="detail-labels"><span>靠旗</span><span>甲片</span><span>护心镜</span></div>
+                      </div>
+                    </div>
+                    <!-- 4 褶子 -->
+                    <div class="atlas-piece">
+                        <div class="piece-img" style="background-image: url('images/褶子.png'); background-size: cover;">
+                            <span class="piece-tag">便服</span>
+                        </div>
+                        <div class="piece-info">
+                            <h4>褶子</h4>
+                            <div class="sub"><i class="fas fa-leaf"></i> 书生/平民</div>
+                            <p>大领阔袖，花褶绣枝子花，素褶多为贫困或老年角色。</p>
+                            <div class="detail-labels"><span>梅兰竹菊</span><span>水袖</span><span>丝绦</span></div>
+                        </div>
+                    </div>
+                    <!-- 5 帔 -->
+                    <div class="atlas-piece">
+                        <div class="piece-img" style="background-image: url('images/女帔.png'); background-size: cover;">
+                            <span class="piece-tag">常服</span>
+                        </div>
+                        <div class="piece-info">
+                            <h4>女帔</h4>
+                            <div class="sub"><i class="fas fa-fan"></i> 夫人/小姐</div>
+                            <p>对襟半长大领，绣花卉、蝴蝶，颜色娇嫩为闺门旦。</p>
+                            <div class="detail-labels"><span>对襟</span><span>绣花</span><span>云肩</span></div>
+                        </div>
+                    </div>
+                    <!-- 6 点翠头面 -->
+                    <div class="atlas-piece">
+                        <div class="piece-img" style="background-image: url('images/点翠头面.png'); background-size: cover;">
+                            <span class="piece-tag">头饰</span>
+                        </div>
+                        <div class="piece-info">
+                            <h4>点翠头面</h4>
+                            <div class="sub"><i class="fas fa-gem"></i> 旦角硬头面</div>
+                            <p>翠鸟羽毛镶嵌，配珍珠、玛瑙，分泡条、偏凤、顶花。</p>
+                            <div class="detail-labels"><span>点翠</span><span>银托</span><span>珍珠</span></div>
+                        </div>
+                    </div>
+                    <!-- 7 凤冠 -->
+                    <div class="atlas-piece">
+                        <div class="piece-img" style="background-image: url('images/冠.png'); background-size: cover;">
+                            <span class="piece-tag">礼冠</span>
+                        </div>
+                        <div class="piece-info">
+                            <h4>凤冠</h4>
+                            <div class="sub"><i class="fas fa-feather"></i> 后妃/命妇</div>
+                            <p>点翠立凤、珠串络绎，戴于头顶，与霞帔相配。</p>
+                            <div class="detail-labels"><span>立凤</span><span>流苏</span><span>钿子</span></div>
+                        </div>
+                    </div>
+                    <!-- 8 厚底靴 -->
+                    <div class="atlas-piece">
+                        <div class="piece-img" style="background-image: url('images/厚底鞋.png'); background-size: cover;">
+                            <span class="piece-tag">鞋履</span>
+                        </div>
+                        <div class="piece-info">
+                            <h4>厚底靴</h4>
+                            <div class="sub"><i class="fas fa-shoe-prints"></i> 生/净</div>
+                            <p>高腰白底，黑色缎面，增威严，利于台步工架。</p>
+                            <div class="detail-labels"><span>云纹</span><span>高底</span><span>缎面</span></div>
+                        </div>
+                    </div>
+                    <!-- 9 彩鞋 -->
+                    <div class="atlas-piece">
+                        <div class="piece-img" style="background-image: url('images/彩鞋.png'); background-size: cover;">
+                            <span class="piece-tag">鞋履</span>
+                        </div>
+                        <div class="piece-info">
+                            <h4>彩鞋</h4>
+                            <div class="sub"><i class="fas fa-feather-alt"></i> 花旦</div>
+                            <p>绣花软底，缀小缨穗，多用于活泼少女。</p>
+                            <div class="detail-labels"><span>绣花</span><span>缨穗</span><span>浅帮</span></div>
+                        </div>
+                    </div>
+              </div>
+        </div>
+
+            <!-- 板块3：角色衣箱 · 四类典型人物穿戴 (可视角色搭配) -->
+            <h2><i class="fas fa-users"></i> 角色衣箱</h2>
+            <div class="role-trunk">
+              <div class="role-card">
+                <div class="role-figure" style="background-image: url('images/皇帝.png');"><span class="role-badge">王帽老生</span></div>
+                    <div class="role-detail">
+                        <h4><i class="fas fa-mask"></i> 皇帝</h4>
+                        <ul class="costume-list">
+                            <li><i class="fas fa-check-circle"></i> 杏黄蟒袍</li>
+                            <li><i class="fas fa-check-circle"></i> 九龙冠</li>
+                            <li><i class="fas fa-check-circle"></i> 玉带、厚底靴</li>
+                        </ul>
+                    </div>
+              </div>
+              <div class="role-card">
+                <div class="role-figure" style="background-image: url('images/女驸马.png');"><span class="role-badge">女驸马</span></div>
+                    <div class="role-detail">
+                        <h4><i class="fas fa-mask"></i> 冯素珍</h4>
+                        <ul class="costume-list">
+                            <li><i class="fas fa-check-circle"></i> 红官衣</li>
+                            <li><i class="fas fa-check-circle"></i> 纱帽/点翠</li>
+                            <li><i class="fas fa-check-circle"></i> 玉带、彩裤</li>
+                        </ul>
+                    </div>
+              </div>
+              <div class="role-card">
+                <div class="role-figure" style="background-image: url('images/七仙女.png');"><span class="role-badge">花衫</span></div>
+                    <div class="role-detail">
+                        <h4><i class="fas fa-mask"></i> 七仙女</h4>
+                        <ul class="costume-list">
+                            <li><i class="fas fa-check-circle"></i> 古装袄裙</li>
+                            <li><i class="fas fa-check-circle"></i> 云肩、风带</li>
+                            <li><i class="fas fa-check-circle"></i> 点翠头面</li>
+                        </ul>
+                    </div>
+              </div>
+              <div class="role-card">
+                <div class="role-figure" style="background-image: url('images/董永.png');"><span class="role-badge">穷生</span></div>
+                    <div class="role-detail">
+                        <h4><i class="fas fa-mask"></i> 董永</h4>
+                        <ul class="costume-list">
+                            <li><i class="fas fa-check-circle"></i> 富贵衣 (缀补丁)</li>
+                            <li><i class="fas fa-check-circle"></i> 高方巾</li>
+                            <li><i class="fas fa-check-circle"></i> 布鞋、腰包</li>
+                        </ul>
+                    </div>
+              </div>
+        </div>
+
+            <!-- 板块4：纹样密码 · 局部大图与传统寓意 (视觉密集) -->
+            <div class="motif-showcase">
+                <h2 style="color:white;"><i class="fas fa-dragon"></i> 纹样密码</h2>
+                <div class="motif-grid">
+                    <div class="motif-item">
+                        <div class="motif-img" style="background-image: url('images/龙纹.png');"></div>
+                        <h5>五爪金龙</h5>
+                        <p>帝王专用，江山万代</p>
+                  </div>
+                    <div class="motif-item">
+                        <div class="motif-img" style="background-image: url('images/凤纹.png');"></div>
+                        <h5>凤穿牡丹</h5>
+                        <p>后妃尊贵，吉祥富贵</p>
+                    </div>
+                    <div class="motif-item">
+                        <div class="motif-img" style="background-image: url('images/海水江崖.png');"></div>
+                        <h5>海水江崖</h5>
+                        <p>四海清平，江山永固</p>
+                    </div>
+                    <div class="motif-item">
+                        <div class="motif-img" style="background-image: url('images/团寿.png');"></div>
+                        <h5>团寿/五蝠</h5>
+                        <p>福寿绵长，多用于老旦</p>
+                    </div>
+              </div>
+        </div>
+
+            <!-- 板块5：道具功架 · 表演中的使用 (图示与说明) 替代原有道具功能 -->
+        <div class="prop-showcase" style="display: flex; flex-wrap: wrap; gap: 2rem;">
+    <h2 style="width: 100%; margin-left: 0; margin-top: 0; padding-left: 0;"><i class="fas fa-tools"></i> 道具功架</h2>
+    
+    <!-- 左侧大卡片 - 设置flex占比更大 -->
+    <div class="prop-card" style="flex: 2 1 300px;">
+    <h4 style="font-size: 1.8rem; ">扇子</h4>
+    <img src="images/扇子.png" alt="折扇" style="width: 100%; height: 250px; object-fit: contain; border-radius: 16px; margin: 1rem 0;">
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 1rem 0;">
+        <span style="background: var(--primary-color); color: white; padding: 0.3rem 1rem; border-radius: 20px;">开扇</span>
+        <span style="background: var(--primary-color); color: white; padding: 0.3rem 1rem; border-radius: 20px;">合扇</span>
+        <span style="background: var(--primary-color); color: white; padding: 0.3rem 1rem; border-radius: 20px;">转扇</span>
+        <span style="background: var(--primary-color); color: white; padding: 0.3rem 1rem; border-radius: 20px;">抖扇</span>
+    </div>
+    <p style="font-size: 1rem; line-height: 1.6;">扇子在黄梅戏中有72种指法，开合翻转皆表情意。文生用扇显儒雅，花旦用扇半遮面，武将用扇绘山河。</p>
+</div>
+    
+    <!-- 右侧小卡片网格 -->
+    <div class="prop-desc" style="flex: 3 1 500px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+        <div class="prop-card">
+            <h4>水袖</h4>
+            <img src="images/水袖2.png" alt="折扇">
+            <p>旦角、小生常用；《天仙配》分别时水袖翻飞，强化离愁别绪。</p>
+        </div>
+        <div class="prop-card">
+            <h4>手帕</h4>
+            <img src="images/手帕.png" alt="手帕">
+            <p>表达羞涩、拭泪、定情，常配“手帕功”。</p>
+        </div>
+        <div class="prop-card">
+            <h4>马鞭</h4>
+            <img src="images/马鞭.png" alt="马鞭">
+            <p>一根马鞭即代表骏马，颜色区分马匹毛色。</p>
+        </div>
+        <div class="prop-card">
+            <h4>船桨</h4>
+            <img src="images/船桨.png" alt="船桨">
+            <p>单人双桨表现行船，与艄公配合。</p>
+        </div>
+    </div>
+</div>
+
+
+      </div>
+    </section>
+
+    <!-- 页脚 (完全保留原样) -->
+    <footer class="footer-horizontal">
+    <div class="container">
+        <!-- 第一行：主要信息 -->
+        <div class="footer-main">
+            <!-- 左侧：网站品牌 -->
+            <div class="footer-brand">
+                <i class="fas fa-theater-masks"></i>
+                <div class="brand-text">
+                    <h4>黄梅戏数字艺术馆</h4>
+                    <p>非物质文化遗产数字化展示</p>
+                </div>
+            </div>
+            
+            <!-- 中部：核心链接 -->
+            <div class="footer-nav">
+                <a href="index.html" title="首页">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="history.html" title="历史">
+                    <i class="fas fa-history"></i>
+                    <span>戏源</span>
+                </a>
+                <a href="art.html" title="艺术">
+                    <i class="fas fa-music"></i>
+                    <span>戏韵</span>
+                </a>
+                <a href="shows.html" title="剧目">
+                    <i class="fas fa-play"></i>
+                    <span>戏目</span>
+                </a>
+                <a href="costume.html" title="服饰">
+                    <i class="fas fa-tshirt"></i>
+                    <span>戏衣</span>
+                </a>
+                <a href="interactive.html" title="互动">
+                    <i class="fas fa-gamepad"></i>
+                    <span>戏趣</span>
+                </a>
+            </div>
+            
+            <!-- 右侧：毕业项目标识 -->
+            <div class="footer-project">
+                <div class="project-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>毕业设计</span>
+                </div>
+                <div class="project-info">
+                    <p>2026 · 数字媒体技术</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二行：版权信息 -->
+        <div class="footer-copyright">
+            <div class="copyright-text">
+                <p>
+                    &copy; 2026 黄梅戏数字艺术馆 版权所有 | 
+                    <span class="copyright-sub">本网站为毕业设计作品，部分内容来源于公开资料</span>
+                </p>
+            </div>
+            <div class="copyright-links">
+                <a href="javascript:void(0)" onclick="showDesigner()"></a>
+                <span class="separator"></span>
+                <a href="javascript:void(0)" onclick="showSchool()"></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+function showDesigner() {
+    alert("项目设计者：张三\n学号：2024XXXXXX\n专业：计算机科学与技术\n邮箱：student@example.com");
+}
+
+function showSchool() {
+    alert("毕业院校：XX大学\n学院：计算机科学与技术学院\n指导老师：李教授");
+}
+</script>
+<style>
+/* 横版页脚样式 */
+.footer-horizontal {
+    background: var(--dark-color);
+    color: white;
+    padding: 2rem 0 1rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 品牌区域 */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 200px;
+}
+
+.footer-brand i {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+.brand-text h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 0 0.3rem 0;
+    color: white;
+}
+
+.brand-text p {
+    font-size: 0.85rem;
+    color: #ccc;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* 导航区域 */
+.footer-nav {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+    max-width: 600px;
+}
+
+.footer-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #ccc;
+    transition: all 0.3s ease;
+    min-width: 50px;
+}
+
+.footer-nav a:hover {
+    color: white;
+    transform: translateY(-3px);
+}
+
+.footer-nav i {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.footer-nav span {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* 项目信息区域 */
+.footer-project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 150px;
+}
+
+.project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212, 165, 116, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+.project-badge i {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+.project-badge span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.project-info p {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0;
+    text-align: right;
+}
+
+/* 版权信息区域 */
+.footer-copyright {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.copyright-text p {
+    font-size: 0.85rem;
+    color: #999;
+    margin: 0;
+}
+
+.copyright-sub {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.copyright-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.copyright-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.copyright-links a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.separator {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .footer-nav {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .footer-nav {
+        order: 3;
+        width: 100%;
+        gap: 1rem;
+    }
+    
+    .footer-project {
+        align-items: center;
+        text-align: center;
+    }
+    
+    .footer-copyright {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .copyright-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-nav {
+        gap: 0.8rem;
+    }
+    
+    .footer-nav a {
+        min-width: 45px;
+    }
+    
+    .footer-nav i {
+        font-size: 1.1rem;
+    }
+    
+    .footer-nav span {
+        font-size: 0.8rem;
+    }
+    
+    .copyright-text p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+}
+/* 动画效果 */
+.footer-nav a {
+    position: relative;
+}
+
+.footer-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.footer-nav a:hover::after {
+    width: 70%;
+}
+
+/* 打印样式 */
+@media print {
+    .footer-horizontal {
+        display: none;
+    }
+}
+	</style>
+<!-- 保留原有横版页脚样式，未作任何修改，但已在head中保留，无需重复 -->
+</body>
+</html>
